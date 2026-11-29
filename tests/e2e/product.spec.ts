@@ -30,6 +30,52 @@ test.describe("product page (T5)", () => {
     }
   });
 
+  // Owner review, 29 Nov 2026: the product's own cut-out on the night stage, no giant word, no plate or frame, and no
+  // empty band where the word was; the ticket starts on the header's edge, the product stands beside it.
+  for (const path of ["/product/f18", "/ar/product/f18", "/product/zkteco-barrier-gates-bgm-1060"]) {
+    test(`${path}: the product stands on the stage beside its ticket, with no word or plate`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(path);
+      const stage = page.locator("#product-stage");
+      await expect(stage.locator(".ps-word")).toHaveCount(0);
+      await expect(stage).not.toHaveAttribute("data-plate");
+      const img = stage.locator(".ps-device img");
+      await expect(img).toHaveAttribute("src", /product-cutouts/);
+      await expect(stage.locator(".ps-device")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+
+      const ar = path.startsWith("/ar");
+      const shell = await page.locator("header .wrap").first().boundingBox();
+      const copy = await stage.locator(".ps-copy").boundingBox();
+      const product = await stage.locator(".ps-rise").boundingBox();
+      if (!shell || !copy || !product) throw new Error(`the header, ticket and product must render on ${path}`);
+      expect(ar ? copy.x + copy.width : copy.x).toBeCloseTo(ar ? shell.x + shell.width : shell.x, 0);
+      // Side by side: the product on the end side of the ticket, and both on the first screen.
+      if (ar) expect(product.x + product.width).toBeLessThanOrEqual(copy.x);
+      else expect(product.x).toBeGreaterThanOrEqual(copy.x + copy.width);
+      expect(Math.max(copy.y + copy.height, product.y + product.height)).toBeLessThanOrEqual(900);
+      // No empty band: the stage is at most 12rem taller than its product, so the first panel follows soon after.
+      const inside = await stage.locator(".ps-inside").boundingBox();
+      const bottom = Math.max(copy.y + copy.height, product.y + product.height);
+      expect((inside?.y ?? 0) - bottom).toBeLessThanOrEqual(160);
+    });
+  }
+
+  test("the H1 is said once: no kicker or model line repeats the name, and the facts ticket holds only facts", async ({
+    page,
+  }) => {
+    await page.goto("/product/f18");
+    await expect(page.locator(".pt-kicker, .pt-model, .ps-head")).toHaveCount(0);
+    const facts = page.getByRole("region", { name: "Key specifications" });
+    await expect(facts).toBeVisible();
+    await expect(facts).not.toContainText("Brand");
+    // A product AIMS publishes no key facts for shows its summary alone, and no jump to a table it doesn't have.
+    await page.goto("/product/acm-100s");
+    await expect(page.getByRole("region", { name: "Key specifications" })).toHaveCount(0);
+    await expect(page.locator(".ps-prod-copy .in-lead")).toBeVisible();
+    await expect(page.getByRole("link", { name: "See the full specifications" })).toHaveCount(0);
+  });
+
   test("English product data keeps its order on Arabic pages (G4)", async ({ page }) => {
     await page.goto("/ar/product/f18");
     await expect(page.locator("h1 [lang='en'][dir='ltr']")).toHaveText("ZKTeco F18");

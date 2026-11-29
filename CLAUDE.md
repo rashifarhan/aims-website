@@ -33,7 +33,8 @@ approves them with the first mockups** (`docs/mockups/direction-2/`). Once appro
 
 ### Idea
 
-Every main page is a **stage**: one real AIMS product, cut out, stands in front of one giant word. On the home page
+Every main page is a **stage**: one real AIMS product, cut out, stands in front of one giant word (a product page has
+no word: its product stands beside its purchase ticket). On the home page
 only, scrolling flies the product at you until its screen fills the view and the content opens out of that screen
 (on phones and tablets too, run by the browser in CSS); every other stage stands still and its content follows it
 (owner reviews, 28 Nov 2026). Facts sit on cream
@@ -111,7 +112,9 @@ cream paper sections between them, one lime accent.
 - **AIMS's own product photographs, cut out** (`public/images/cutouts/`, lifted with Apple Vision and cleaned with
   `docs/handoff/lift/`; `docs/handoff/cutout.py` only as a fallback), checked on a dark ground for white fringes, big
   and whole (never cut by the stage's edge or zoomed into), a different product on every stage. Shadow is a separate soft
-  layer, never a filter on a moving product.
+  layer, never a filter on a moving product. **Every product page** stands its own photograph's cut-out
+  (`public/images/product-cutouts/`, all 162; sizes in the generated `src/content/productCutouts.ts`; how in
+  `docs/handoff/lift/README.md`) straight on the night ground: no plate, no frame, no reflection.
 - Licensed **stand-in photographs** only for places (Solutions), only inside screen frames, credited in the footer
   line and listed in README → Decisions; never shown as AIMS premises, staff or customers.
 - No icons drawn as fake logos, no emoji, no stock people.
@@ -132,7 +135,10 @@ cream paper sections between them, one lime accent.
   scroll; snapping is soft (to each item in a scrubbed list, ≤ 0.6 s, `power2.inOut`).
 - **Product-led pages** (product detail, each solution, each software platform, the ZKTeco location pages) open on a
   **still stage** (`PageStage`): no pin and no scrub; the page's first panel (the ticket of facts) follows it in the
-  flow. **Pages for choosing** (the products hub, the six families, the Solutions and Software hubs) have **no stage**:
+  flow. A **product page's stage has no word** (owner review, 29 Nov 2026): the purchase ticket (crumbs, H1, quantity,
+  Add to quote, WhatsApp) at the start, the product filling the end column, both centred; the stage is only as tall as
+  they need (at most a screen), so a small product leaves no empty band. On phones: product, then crumbs and ticket
+  (ticket first on a short phone). Nothing repeats the H1: every AIMS product name carries its brand and model. **Pages for choosing** (the products hub, the six families, the Solutions and Software hubs) have **no stage**:
   a short head (`src/components/inside/PageHead.tsx`: crumbs, H1, one line) and the choices on the first screen
   (client decision, 28 Nov 2026: no step between a click and what the visitor came for). Company pages (services,
   about, locations) open on a **word stage** (`src/components/word-stage/`): there is no product, so their facts sit
@@ -147,8 +153,7 @@ cream paper sections between them, one lime accent.
   photo 1.03; outline buttons step up 1px and take a lime (or green-50) wash.
 - Animate **transform, opacity and clip-path only**. Easings: `--ease-out` `cubic-bezier(.2,.8,.2,1)`,
   `--ease-stage` `cubic-bezier(.65,0,.35,1)`.
-- **A photograph still on studio white** (product detail, software) stands on a cream **plate** and multiplies onto
-  it.
+- **A photograph still on studio white** (software only) stands on a cream **plate** and multiplies onto it.
 - **The home dive, two engines, one look** (owner reviews, 28 Nov 2026: one screen, and smooth on a phone):
   - Desktop (≥ 1024 × 600, fine pointer, motion allowed: `DIVE_QUERY` in `DiveMotion.tsx`): GSAP ScrollTrigger and
     Lenis, as above.

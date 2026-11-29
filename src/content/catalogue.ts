@@ -1,6 +1,7 @@
 import "server-only";
 import productsJson from "../../content/products.json";
 import softwareJson from "../../content/software.json";
+import { PRODUCT_CUTOUTS } from "./productCutouts";
 import type { Product, Software } from "./schema";
 import type { FamilySlug } from "./taxonomy";
 
@@ -13,6 +14,21 @@ export const products = (): Product[] => all.filter((p) => !p.duplicateOf);
 export const productCount = () => products().length;
 export const productBySlug = (slug: string) => all.find((p) => p.slug === slug && !p.duplicateOf);
 export const productsInFamily = (family: FamilySlug) => products().filter((p) => p.family === family);
+
+/**
+ * The product's own photograph lifted off its studio white (public/images/product-cutouts; docs/handoff/lift), for a
+ * dark stage: the product stands on it with no plate or frame (owner review, 29 Nov 2026).
+ */
+export function productCutout(p: {
+  images: readonly { src: string }[];
+}): { src: string; w: number; h: number } | undefined {
+  const name = p.images[0]?.src
+    .split("/")
+    .pop()
+    ?.replace(/\.webp$/, "");
+  const size = name ? PRODUCT_CUTOUTS[name] : undefined;
+  return name && size ? { src: `/images/product-cutouts/${name}.webp`, w: size[0], h: size[1] } : undefined;
+}
 export const softwareList = (): Software[] => software;
 export const softwareBySlug = (slug: string) => software.find((s) => s.slug === slug);
 

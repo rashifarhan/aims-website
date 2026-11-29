@@ -20,7 +20,7 @@ import { ProductTicket } from "@/components/product-inside/ProductTicket";
 import { PageStage } from "@/components/products-inside/PageStage";
 import { ProductsClose } from "@/components/products-inside/ProductsClose";
 import { FAMILY_STAGES, type ProductStage } from "@/components/products-inside/stages";
-import { fittedWith, productBySlug, products, uniqueName } from "@/content/catalogue";
+import { fittedWith, productBySlug, productCutout, products, uniqueName } from "@/content/catalogue";
 import type { FamilySlug } from "@/content/taxonomy";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -55,6 +55,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   const family = p.family as FamilySlug;
   const familyName = t.families[family].name;
   const image = p.images[0];
+  const cutout = productCutout(p);
 
   const addLabels = {
     add: t.catalogue.add,
@@ -73,15 +74,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   const fitted = fittedWith(p);
   const grounds = productGrounds({ connects: hasConnects, fitted: fitted.length > 0 });
 
-  // AIMS's own photograph on its plate (the whole plate is the screen the dive flies into); a model without one
-  // shows its family's stage product, labelled "Shown", so no page stands empty and none passes off another photo.
-  const stage: ProductStage = image
-    ? {
-        model: p.model,
-        productSlug: p.slug,
-        image: { src: image.src, w: image.width, h: image.height },
-      }
-    : FAMILY_STAGES[family];
+  // AIMS's own photograph, lifted off its studio white, stands on the stage with no plate or frame (owner review,
+  // 29 Nov 2026); a model without one shows its family's stage product, labelled "Shown", so no page stands empty and
+  // none passes off another photo.
+  const stage: ProductStage = cutout ? { model: p.model, productSlug: p.slug, image: cutout } : FAMILY_STAGES[family];
   const crumbs = [
     { href: href("/"), label: t.common.home },
     { href: href(`/products/${family}`), label: familyName },
@@ -95,9 +91,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
       <PageStage
         id="product-stage"
         stage={stage}
-        plate={image ? { alt: image.alt } : undefined}
-        productHref={image ? undefined : href(`/product/${stage.productSlug}`)}
-        word={t.home.inside.families[family].word}
+        alt={cutout ? image?.alt : undefined}
+        productHref={cutout ? undefined : href(`/product/${stage.productSlug}`)}
         crumbs={crumbs}
         ground={family}
         copy={
@@ -105,7 +100,6 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             p={p}
             name={uniqueName(p)}
             titleId="product-stage-title"
-            familyName={familyName}
             quoteHref={href("/quote")}
             addLabels={addLabels}
             t={t}

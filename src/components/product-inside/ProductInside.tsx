@@ -21,26 +21,23 @@ const FACTS = 6;
 /**
  * The panel after the product's stage on its page (direction 2): the key specifications on a ticket, verbatim from
  * AIMS's spec table (CLAUDE.md, Truth), the product's own summary, and the ways on (the full table below, the family).
- * The model and brand always fill the ticket; the specifications section below says when AIMS publishes no rows.
+ * The name above already carries the brand and model, so the ticket holds only facts; a product with none shows its
+ * summary alone, and the specifications section below says AIMS publishes none.
  */
 export function ProductInside({ p, familyName, familyHref, t, data }: Props) {
   const s = t.productsStage;
   const facts = keyFacts(p, FACTS);
-  const rows = [
-    { label: t.product.model, value: <span dir="ltr">{p.model}</span> },
-    { label: t.product.brand, value: <span dir="ltr">{p.brand === "alpha" ? "Alpha" : "ZKTeco"}</span> },
-    ...facts.map((f) => ({ label: f.label, value: <span {...data}>{f.value}</span> })),
-  ];
+  const rows = facts.map((f) => ({ label: f.label, value: <span {...data}>{f.value}</span> }));
+  const hasSpecs = p.specs.some((g) => g.rows.length > 0);
   return (
     <div className="ps-glass ps-prod">
-      <p className="ps-head in-mono">
-        <span>{familyName}</span>
-      </p>
-      <div className="ps-prod-grid">
-        {/* A named region, so the key facts can be found by landmark (as the T5 hero's key specs were). */}
-        <section aria-labelledby="key-specs">
-          <Ticket title={t.product.keySpecs} titleAs="h2" titleId="key-specs" rows={rows} className="ps-ticket" />
-        </section>
+      <div className="ps-prod-grid" data-solo={rows.length ? undefined : ""}>
+        {rows.length > 0 && (
+          // A named region, so the key facts can be found by landmark (as the T5 hero's key specs were).
+          <section aria-labelledby="key-specs">
+            <Ticket title={t.product.keySpecs} titleAs="h2" titleId="key-specs" rows={rows} className="ps-ticket" />
+          </section>
+        )}
         <div className="ps-prod-copy">
           <p className="in-lead" {...data}>
             {p.summary}
@@ -52,9 +49,11 @@ export function ProductInside({ p, familyName, familyHref, t, data }: Props) {
           </p>
         </div>
       </div>
-      <div className="ps-bottom">
-        <StagePill href="#specs">{s.fullSpecs}</StagePill>
-      </div>
+      {hasSpecs && (
+        <div className="ps-bottom">
+          <StagePill href="#specs">{s.fullSpecs}</StagePill>
+        </div>
+      )}
     </div>
   );
 }

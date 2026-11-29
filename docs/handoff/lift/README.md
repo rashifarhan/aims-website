@@ -13,3 +13,30 @@ python3 finish.py raw.png ../../../public/images/cutouts/<name>.png [left|right|
 `finish.py` (numpy, Pillow) keeps one view when a photo shows two (`left`/`right`), removes the white the soft edge
 picked up from the background, and tightens the edge. Check each result on a dark ground before using it. Vision
 finds no subject in `inbio-pro-260`; that file is still the older cut.
+
+## Every product page (`public/images/product-cutouts/`)
+
+Each product page stands its product's own photograph on the night stage with no plate or frame (owner review,
+29 Nov 2026), so all 162 photographs are lifted. Run from the repository root; the Node scripts use `sharp` from
+`node_modules`, so no Python packages are needed:
+
+```bash
+swiftc -O docs/handoff/lift/lift.swift -o lift
+./lift public/images/products/<name>.webp raw.png
+node docs/handoff/lift/finish.mjs raw.png public/images/product-cutouts/<name>.webp
+```
+
+`finish.mjs` is `finish.py` for Node, writing WebP with alpha. Vision fails on 27 photographs: it finds no subject,
+takes the person on a face terminal's screen for the subject, drops a reader's grey plate, or keeps the mirror
+reflection under a product. Those are lifted with the flood-fill fallback instead, with the cut for the reflection
+listed in `fallback.txt` (a fraction of the height for a straight bottom edge, `col:<from>` for one shot at an angle):
+
+```bash
+while read name cut; do
+  node docs/handoff/lift/flood.mjs public/images/products/$name.webp public/images/product-cutouts/$name.webp $cut
+done < docs/handoff/lift/fallback.txt
+node docs/handoff/lift/manifest.mjs   # writes src/content/productCutouts.ts (each cut-out's size)
+```
+
+Check every result on the stage ground (`#143826`) before committing: no white rim, no reflection, nothing missing.
+A unit test (`src/content/productCutouts.test.ts`) fails if a product has no cut-out.

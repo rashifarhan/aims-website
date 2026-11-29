@@ -1,0 +1,27 @@
+al-20db 0.732
+fht2300 0.792
+fr1500 col:0.75
+g3 0.786
+inbio-460 0.696
+inbio-pro-160 0.726
+inbio-pro-260 0.737
+kr500 0.715
+kr501 0.712
+kr501-m 0.732
+kr502 0.742
+kr602 0.731
+omniac30-all-weather-outdoor-multi-tech-smart-standalone-terminal
+proface-x-p 0.820
+proface-x-ti 0.804
+proid10 col:0.74
+proid20 col:0.66
+proid30 col:0.66
+proid40 col:0.74
+speedface-v5l-ti 0.816
+tl300 col:0.72
+tl400 col:0.70
+uhf1-tag2 0.561
+x8-bt col:0.74
+zkteco-kr-502-wiegand-reader
+zkteco-kr500-m-rfid-reader 0.759
+zkteco-vt07-b0-w-smart-ip-video-indoor-monitor

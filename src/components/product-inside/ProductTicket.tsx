@@ -10,7 +10,6 @@ type Props = {
   p: Product;
   name: string;
   titleId: string;
-  familyName: string;
   quoteHref: string;
   addLabels: AddToQuoteLabels;
   t: Dictionary;
@@ -18,21 +17,16 @@ type Props = {
 };
 
 /**
- * A product page's first screen, bottom-start (direction 2): the purchase ticket. Cream, so the quantity, Add to quote
- * and WhatsApp keep their measured contrast; the H1 is the product's name, the model code in mono under it.
+ * A product page's first screen, beside the product (direction 2): the purchase ticket. Cream, so the quantity, Add to
+ * quote and WhatsApp keep their measured contrast. The H1 is the product's name, which already carries its brand and
+ * model code (every AIMS name does), so no line repeats them; the family is in the crumbs above.
  */
-export function ProductTicket({ p, name, titleId, familyName, quoteHref, addLabels, t, data }: Props) {
+export function ProductTicket({ p, name, titleId, quoteHref, addLabels, t, data }: Props) {
   return (
     <div className="in-ticket pt">
-      <p className="pt-kicker in-mono">
-        <span dir="ltr">{p.brand === "alpha" ? "Alpha" : "ZKTeco"}</span> · {familyName}
-      </p>
       <h1 id={titleId} className="pt-title">
         <span {...data}>{name}</span>
       </h1>
-      <p className="pt-model in-mono" dir="ltr" translate="no">
-        {p.model}
-      </p>
       <ProductPurchase
         slug={p.slug}
         name={p.name}

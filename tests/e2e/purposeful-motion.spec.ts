@@ -313,8 +313,12 @@ test("only the home hero dives; other stages stand still", async ({ page }) => {
     await page.goto(path, { waitUntil: "load" });
     await expect(page.locator(".ps-stage")).not.toHaveCSS("position", "sticky");
     await expect(page.locator(".ps-inside")).toHaveCSS("position", "relative");
-    const stage = await page.locator(".ps-hero").boundingBox();
+    // The panel starts below everything on the stage: the copy, the product and (where it lays out a box) the hero.
+    // A product page's hero lays out no box of its own (its copy and product stand side by side in the stage's grid).
+    const bottoms = await page.evaluate(() =>
+      [".ps-hero", ".ps-copy", ".ps-rise"].map((s) => document.querySelector(s)?.getBoundingClientRect().bottom ?? 0),
+    );
     const inside = await page.locator(".ps-inside").boundingBox();
-    expect(inside?.y ?? 0).toBeGreaterThanOrEqual((stage?.y ?? 0) + (stage?.height ?? 0) - 1);
+    expect(inside?.y ?? 0).toBeGreaterThanOrEqual(Math.max(...bottoms) - 1);
   }
 });

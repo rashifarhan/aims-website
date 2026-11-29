@@ -66,7 +66,8 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
       <PageStage
         id="software-detail-stage"
         stage={stage}
-        plate={software.image ? { alt: software.image.alt } : undefined}
+        plate={!!software.image}
+        alt={software.image?.alt}
         productHref={software.image ? undefined : href(`/product/${stage.productSlug}`)}
         word={SOFTWARE_STAGE[slug].word}
         ground={SOFTWARE_STAGE[slug].ground}

@@ -328,6 +328,29 @@ across the site.
   owner found it unnecessary. The band is now the word, the ask and its two actions. The iFace still leads the
   Time attendance family in the dive.
 
+### Direction 2: every product page stands its product on the stage (29 Nov 2026, owner review)
+
+- **No giant word, no plate.** The owner asked for the product page's stage to lose the word behind the product and the
+  cream plate around the photograph: the product should stand on the background with no frame. Each product page now
+  stands its own photograph's cut-out on the night ground, beside the purchase ticket; the stage's glow sits behind the
+  product, tinted by its family. Software pages keep their plate (their pictures are screenshots, not products).
+- **All 162 photographs lifted.** Apple Vision's subject lift for 135; the flood-fill fallback (`flood.mjs`, Node and
+  sharp, since this machine has no numpy) for 27 where Vision found nothing, took the person on a face terminal's screen
+  for the subject, dropped a reader's grey plate or kept the studio's mirror reflection. The cut for each reflection is
+  recorded in `docs/handoff/lift/fallback.txt`, and each result was checked on the stage ground. Some source photographs
+  are small (ZK-DF01, BioPro MH20 1, the POS models): those stand smaller, never enlarged past 1.6×, so they stay sharp.
+- **No empty space where the word was.** The stage is as tall as the product and ticket need, at most one screen, so a
+  small or wide product leaves no empty band, and the key-facts panel follows on the same ground (its own gradient
+  made a seam).
+- **Nothing said twice.** Every AIMS product name already carries its brand and model code, so the ticket's kicker
+  (brand · family) and the mono model line under the H1 are gone, and so is the facts panel's lone family label (the
+  crumbs and "More in …" name the family). The key-facts ticket now holds only facts; for the 54 products AIMS lists no
+  key facts for, the panel shows the summary alone, and "See the full specifications" appears only where there is a
+  table (41 products have none).
+- Tests: `product.spec.ts` checks the cut-out, no word or plate, the ticket on the header's edge with the product beside
+  it, and no repeats. The "only the home hero dives" test now measures the panel against the stage's copy and product,
+  since a product page's hero lays out no box of its own.
+
 ### Catalogue decisions (after the design review)
 
 1. **All 159 live products get a page** from the T5 template. The plan had 6 pages plus links back to aimsuae.me; with
