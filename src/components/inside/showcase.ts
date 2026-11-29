@@ -55,5 +55,4 @@ export const SHOWCASE: readonly ShowcaseFamily[] = [
 export const CUTOUTS = {
   speedface: cut("speedface-v5l", 352, 765),
   card: cut("id-card-thick", 626, 402),
-  iface: cut("zkteco-iface-990-plus", 672, 673),
 } as const;

@@ -776,7 +776,7 @@
   }
 }
 
-/* ---- Close: the giant QUOTE, the iFace, the ask ---- */
+/* ---- Close: the giant QUOTE and the ask ---- */
 .hc {
   min-block-size: calc(100svh - 4.5rem);
   padding: 0 var(--spacing-stage-edge) clamp(3rem, 8vh, 5rem);
@@ -790,18 +790,6 @@
   inset-block-start: 4%;
   text-align: center;
   font-size: min(22vw, 17rem);
-}
-.hc-device {
-  position: absolute;
-  inset-inline-end: 8%;
-  inset-block-start: 15%;
-  inline-size: min(26rem, 38vw);
-}
-.hc-device img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  filter: drop-shadow(var(--drop-shadow-product));
 }
 .hc-copy {
   position: relative;
@@ -823,13 +811,7 @@
   .hc-word {
     position: relative;
     inset: auto;
-    margin-block-start: 2.5rem;
+    margin-block: 2.5rem 2rem;
     font-size: 20vw;
-  }
-  .hc-device {
-    position: relative;
-    inset: auto;
-    inline-size: 70%;
-    margin: -6vw auto 1.5rem;
   }
 }

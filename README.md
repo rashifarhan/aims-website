@@ -322,6 +322,12 @@ across the site.
     also looked at the shadow layer and the screen's light, which the dive now fades; the photo itself still never
     fades.
 
+### Direction 2: no photograph in the home page's closing band (29 Nov 2026, owner review)
+
+- The closing band ("Send AIMS your model list or site plan") no longer shows the iFace 990 behind the giant QUOTE: the
+  owner found it unnecessary. The band is now the word, the ask and its two actions. The iFace still leads the
+  Time attendance family in the dive.
+
 ### Catalogue decisions (after the design review)
 
 1. **All 159 live products get a page** from the T5 template. The plan had 6 pages plus links back to aimsuae.me; with
