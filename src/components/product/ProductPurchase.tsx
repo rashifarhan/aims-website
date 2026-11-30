@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { ContactLink } from "@/components/contact/ContactLink";
 import { WhatsAppIcon } from "@/components/icons";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -24,6 +25,10 @@ type Labels = {
   askWhatsapp: string;
 };
 
+const noSubscribe = () => () => undefined;
+const isClient = () => true;
+const isServer = () => false;
+
 type Props = { slug: string; name: string; model: string; whatsappMessage: string; quoteHref: string; labels: Labels };
 
 /**
@@ -37,6 +42,9 @@ export function ProductPurchase({ slug, name, model, whatsappMessage, quoteHref,
   const line = useQuote().lines.find((l) => l.kind === "product" && l.slug === slug);
   const inline = useRef<HTMLDivElement>(null);
   const [showBar, setShowBar] = useState(false);
+  // The bar renders into <body> only on the client (there is no document on the server): false while rendering on
+  // the server and hydrating, true after.
+  const mounted = useSyncExternalStore(noSubscribe, isClient, isServer);
 
   useEffect(() => {
     // Position check rather than IntersectionObserver: a fast fling or jump
@@ -125,18 +133,25 @@ export function ProductPurchase({ slug, name, model, whatsappMessage, quoteHref,
         </p>
       </div>
 
-      {/* Mobile sticky bar (Design Doc 6) */}
-      <div
-        data-purchase-bar
-        aria-hidden={!showBar}
-        inert={!showBar}
-        className={`fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper/96 py-3 shadow-3 backdrop-blur-md lg:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
-      >
-        <div className="wrap flex items-center gap-2">
-          {stepper}
-          {addButton("min-w-0 flex-1 px-4")}
-        </div>
-      </div>
+      {/* Mobile sticky bar (Design Doc 6). Portalled to <body>: the product hero's entrance animation leaves a
+          transform on its wrapper, and a transformed ancestor makes `fixed` position against that wrapper instead of
+          the screen, which stranded the hidden bar over the description on phones (client report, 30 Nov 2026). */}
+      {mounted &&
+        createPortal(
+          <div
+            data-purchase-bar
+            data-on={showBar || undefined}
+            aria-hidden={!showBar}
+            inert={!showBar}
+            className={`fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper/96 py-3 shadow-3 backdrop-blur-md lg:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
+          >
+            <div className="wrap flex items-center gap-2">
+              {stepper}
+              {addButton("min-w-0 flex-1 px-4")}
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

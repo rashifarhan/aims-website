@@ -59,6 +59,13 @@
     inset-block-end: 6rem;
   }
 }
+/* Below 64rem the product page's quote bar spans the bottom once its own actions scroll away: the circles stand
+   above it, so they never cover its "Add to quote" (client report, 30 Nov 2026). */
+@media (width < 64rem) {
+  html:has([data-purchase-bar][data-on]) .float-contact {
+    inset-block-end: 6.25rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .float-contact,
   .float-contact-button {
