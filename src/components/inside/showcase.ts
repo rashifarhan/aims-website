@@ -28,7 +28,7 @@ export const SHOWCASE: readonly ShowcaseFamily[] = [
     slug: "time-attendance",
     model: "iFace 990 Plus",
     productSlug: "zkteco-iface-990-plus",
-    image: cut("zkteco-iface-990-plus", 672, 673),
+    image: cut("zkteco-iface-990-plus", 674, 674),
   },
   {
     slug: "entrance-control",
@@ -46,7 +46,7 @@ export const SHOWCASE: readonly ShowcaseFamily[] = [
     slug: "door-hardware",
     model: "AL 280D",
     productSlug: "al-280d-led-electric-magnetic-door-lock-model",
-    image: cut("al-280d-led-electric-magnetic-door-lock-model", 726, 392),
+    image: cut("al-280d-led-electric-magnetic-door-lock-model", 726, 395),
   },
   { slug: "pos", model: "ZKAIO1000", productSlug: "zkaio1000", image: cut("zkaio1000", 209, 268) },
 ];
@@ -54,5 +54,5 @@ export const SHOWCASE: readonly ShowcaseFamily[] = [
 /** The cut-outs the stages use outside the showcase. */
 export const CUTOUTS = {
   speedface: cut("speedface-v5l", 352, 765),
-  card: cut("id-card-thick", 626, 402),
+  card: cut("id-card-thick", 625, 400),
 } as const;

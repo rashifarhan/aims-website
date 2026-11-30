@@ -20,12 +20,12 @@ export const FAMILY_STAGES: Record<FamilySlug, ProductStage> = {
   "access-control": {
     model: "BioFace B1",
     productSlug: "bioface-b1",
-    image: cut("bioface-b1", 331, 697),
+    image: cut("bioface-b1", 324, 694),
   },
   "time-attendance": {
     model: "iFace 990 Plus",
     productSlug: "zkteco-iface-990-plus",
-    image: cut("zkteco-iface-990-plus", 672, 673),
+    image: cut("zkteco-iface-990-plus", 674, 674),
   },
   "entrance-control": {
     model: "MARS-B1200",
@@ -35,17 +35,17 @@ export const FAMILY_STAGES: Record<FamilySlug, ProductStage> = {
   "door-locks": {
     model: "TL800",
     productSlug: "zkteco-tl800-wi-fi-smart-digital-lock",
-    image: cut("zkteco-tl800", 145, 671),
+    image: cut("zkteco-tl800", 145, 669),
   },
   "door-hardware": {
     model: "ALF B21",
     productSlug: "alf-b21-exit-button",
-    image: cut("alf-b21-exit-button", 504, 509),
+    image: cut("alf-b21-exit-button", 506, 494),
   },
   pos: {
     model: "ZK1515",
     productSlug: "zk1515-series",
-    image: cut("zk1515-series", 200, 247),
+    image: cut("zk1515-series", 199, 248),
   },
 };
 
@@ -59,22 +59,22 @@ export const SOLUTION_STAGES: Record<SolutionSlug, ProductStage> = {
   "time-attendance": {
     model: "Horus H1",
     productSlug: "zkteco-horus-h1",
-    image: cut("zkteco-horus-h1", 331, 725),
+    image: cut("zkteco-horus-h1", 331, 727),
   },
   "access-control": {
     model: "KR600",
     productSlug: "kr600",
-    image: cut("kr600", 368, 570),
+    image: cut("kr600", 369, 570),
   },
   "entrance-parking": {
     model: "BGM 1060",
     productSlug: "zkteco-barrier-gates-bgm-1060",
-    image: cut("zkteco-barrier-gates-bgm-1060", 814, 282),
+    image: cut("zkteco-barrier-gates-bgm-1060", 813, 287),
   },
   "door-locks": {
     model: "LH6500",
     productSlug: "zkteco-lh6500-door-lock",
-    image: cut("zkteco-lh6500-door-lock", 404, 714),
+    image: cut("zkteco-lh6500-door-lock", 405, 714),
   },
   pos: {
     model: "ZKAIO1000",
@@ -94,16 +94,16 @@ export const LOCATION_STAGES: Record<LocationMarket, ProductStage> = {
   dubai: {
     model: "ProFace X",
     productSlug: "proface-x",
-    image: cut("proface-x", 446, 712),
+    image: cut("proface-x", 447, 714),
   },
   oman: {
     model: "SpeedFace V5L-P",
     productSlug: "speedface-v5l-p",
-    image: cut("speedface-v5l-p", 318, 725),
+    image: cut("speedface-v5l-p", 317, 728),
   },
   kenya: {
     model: "BioPro MH30",
     productSlug: "biopro-mh30",
-    image: cut("biopro-mh30", 596, 617),
+    image: cut("biopro-mh30", 527, 614),
   },
 };
