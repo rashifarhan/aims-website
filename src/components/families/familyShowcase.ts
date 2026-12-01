@@ -31,6 +31,7 @@ const CARD = c("id-card-thick", 629, 402);
 const READER = c("kr600", 371, 573);
 const EXIT = c("alf-b21-exit-button", 739, 738);
 const LOCK = c("acm-100s", 784, 516);
+const KEYPAD = c("kr602", 547, 551);
 const PANEL = c("inbio-pro-260", 753, 506);
 const BARRIER = c("zkteco-barrier-gates-bgm-1060", 816, 290);
 const HOTEL = c("zkteco-lh6500-door-lock", 409, 717);
@@ -137,13 +138,14 @@ export const FAMILY_SHOW: FamilyShow[] = [
     wordEm: 9.119,
     ground: FAMILY_GROUND["door-hardware"],
     hero: {
-      // The ACM-100S bolt lock leads: its cut-out has clean edges; the magnetic locks' have ragged white rims (1 Dec 2026).
-      ...LOCK,
-      model: "ACM 100S",
-      productSlug: "acm-100s",
-      x: 420,
-      y: 290,
-      width: 600,
+      // The ZKTeco KR602 keypad reader leads (owner's pick, 1 Dec 2026): every lock cut-out in the owner's catalogue has
+      // a pale, ragged rim at hero size; the KR602's edge is clean.
+      ...KEYPAD,
+      model: "KR602",
+      productSlug: "kr602",
+      x: 500,
+      y: 260,
+      width: 440,
     },
     tileWidth: 70,
     bits: [
