@@ -16,7 +16,7 @@ export const productBySlug = (slug: string) => all.find((p) => p.slug === slug &
 export const productsInFamily = (family: FamilySlug) => products().filter((p) => p.family === family);
 
 /**
- * The product's own photograph lifted off its studio white (public/images/product-cutouts; docs/handoff/lift), for a
+ * The product's own transparent image, trimmed to the product (public/images/product-cutouts; docs/handoff/lift), for a
  * dark stage: the product stands on it with no plate or frame (owner review, 29 Nov 2026).
  */
 export function productCutout(p: {

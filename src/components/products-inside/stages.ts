@@ -5,7 +5,7 @@ import type { LocationMarket } from "@/lib/locationPages";
 
 /**
  * The product each products page stands on its stage (direction 2: a different real AIMS product on every stage).
- * Photographs are AIMS's own, lifted off their studio white (docs/handoff/lift). Model codes are product data and
+ * Images are AIMS's own transparent product images (docs/handoff/lift). Model codes are product data and
  * stay as AIMS names them.
  */
 export type ProductStage = {
@@ -20,32 +20,32 @@ export const FAMILY_STAGES: Record<FamilySlug, ProductStage> = {
   "access-control": {
     model: "BioFace B1",
     productSlug: "bioface-b1",
-    image: cut("bioface-b1", 324, 694),
+    image: cut("bioface-b1", 159, 327),
   },
   "time-attendance": {
     model: "iFace 990 Plus",
     productSlug: "zkteco-iface-990-plus",
-    image: cut("zkteco-iface-990-plus", 674, 674),
+    image: cut("zkteco-iface-990-plus", 569, 593),
   },
   "entrance-control": {
     model: "MARS-B1200",
     productSlug: "zkteco-mars-b1200-double-swing-barrier-gate",
-    image: cut("zkteco-mars-b1200-double-swing-barrier-gate", 493, 581),
+    image: cut("zkteco-mars-b1200-double-swing-barrier-gate", 496, 586),
   },
   "door-locks": {
     model: "TL800",
     productSlug: "zkteco-tl800-wi-fi-smart-digital-lock",
-    image: cut("zkteco-tl800", 145, 669),
+    image: cut("zkteco-tl800", 400, 674),
   },
   "door-hardware": {
     model: "ALF B21",
     productSlug: "alf-b21-exit-button",
-    image: cut("alf-b21-exit-button", 506, 494),
+    image: cut("alf-b21-exit-button", 739, 738),
   },
   pos: {
     model: "ZK1515",
     productSlug: "zk1515-series",
-    image: cut("zk1515-series", 199, 248),
+    image: cut("zk1515-series", 1071, 1200),
   },
 };
 
@@ -59,27 +59,27 @@ export const SOLUTION_STAGES: Record<SolutionSlug, ProductStage> = {
   "time-attendance": {
     model: "Horus H1",
     productSlug: "zkteco-horus-h1",
-    image: cut("zkteco-horus-h1", 331, 727),
+    image: cut("zkteco-horus-h1", 514, 748),
   },
   "access-control": {
     model: "KR600",
     productSlug: "kr600",
-    image: cut("kr600", 369, 570),
+    image: cut("kr600", 371, 573),
   },
   "entrance-parking": {
     model: "BGM 1060",
     productSlug: "zkteco-barrier-gates-bgm-1060",
-    image: cut("zkteco-barrier-gates-bgm-1060", 813, 287),
+    image: cut("zkteco-barrier-gates-bgm-1060", 816, 290),
   },
   "door-locks": {
     model: "LH6500",
     productSlug: "zkteco-lh6500-door-lock",
-    image: cut("zkteco-lh6500-door-lock", 405, 714),
+    image: cut("zkteco-lh6500-door-lock", 409, 717),
   },
   pos: {
     model: "ZKAIO1000",
     productSlug: "zkaio1000",
-    image: cut("zkaio1000", 209, 268),
+    image: cut("zkaio1000", 442, 559),
   },
 };
 
@@ -94,7 +94,7 @@ export const LOCATION_STAGES: Record<LocationMarket, ProductStage> = {
   dubai: {
     model: "ProFace X",
     productSlug: "proface-x",
-    image: cut("proface-x", 447, 714),
+    image: cut("proface-x", 534, 1200),
   },
   oman: {
     model: "SpeedFace V5L-P",
@@ -104,6 +104,6 @@ export const LOCATION_STAGES: Record<LocationMarket, ProductStage> = {
   kenya: {
     model: "BioPro MH30",
     productSlug: "biopro-mh30",
-    image: cut("biopro-mh30", 527, 614),
+    image: cut("biopro-mh30", 676, 807),
   },
 };

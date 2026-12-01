@@ -2,8 +2,8 @@ import type { FamilySlug } from "@/content/taxonomy";
 
 /**
  * The six families as the home dive shows them inside the terminal's screen (direction 2; handoff, client order:
- * access control first, time attendance second). Each shows AIMS's own photograph of a real model, cut out of its
- * white studio background (public/images/cutouts, lifted with Apple's Vision subject lift: docs/handoff/lift). Words, lines and facts are copy
+ * access control first, time attendance second). Each shows AIMS's own transparent product image of a real model
+ * (public/images/cutouts; owner's catalogue, 1 Dec 2026: docs/handoff/lift). Words, lines and facts are copy
  * (messages: home.inside.families); counts come from the catalogue at render time. Nothing here is invented.
  */
 export type Cutout = { src: string; w: number; h: number };
@@ -28,31 +28,31 @@ export const SHOWCASE: readonly ShowcaseFamily[] = [
     slug: "time-attendance",
     model: "iFace 990 Plus",
     productSlug: "zkteco-iface-990-plus",
-    image: cut("zkteco-iface-990-plus", 674, 674),
+    image: cut("zkteco-iface-990-plus", 569, 593),
   },
   {
     slug: "entrance-control",
     model: "MARS-B1200",
     productSlug: "zkteco-mars-b1200-double-swing-barrier-gate",
-    image: cut("zkteco-mars-b1200-double-swing-barrier-gate", 493, 581),
+    image: cut("zkteco-mars-b1200-double-swing-barrier-gate", 496, 586),
   },
   {
     slug: "door-locks",
     model: "TL700",
     productSlug: "zkteco-tl700-fingerprint-smart-door-lock",
-    image: cut("zkteco-tl700-fingerprint-smart-door-lock", 734, 693),
+    image: cut("zkteco-tl700-fingerprint-smart-door-lock", 738, 697),
   },
   {
     slug: "door-hardware",
     model: "AL 280D",
     productSlug: "al-280d-led-electric-magnetic-door-lock-model",
-    image: cut("al-280d-led-electric-magnetic-door-lock-model", 726, 395),
+    image: cut("al-280d-led-electric-magnetic-door-lock-model", 728, 440),
   },
-  { slug: "pos", model: "ZKAIO1000", productSlug: "zkaio1000", image: cut("zkaio1000", 209, 268) },
+  { slug: "pos", model: "ZKAIO1000", productSlug: "zkaio1000", image: cut("zkaio1000", 442, 559) },
 ];
 
 /** The cut-outs the stages use outside the showcase. */
 export const CUTOUTS = {
   speedface: cut("speedface-v5l", 352, 765),
-  card: cut("id-card-thick", 625, 400),
+  card: cut("id-card-thick", 629, 402),
 } as const;

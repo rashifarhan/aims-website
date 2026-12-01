@@ -1,5 +1,13 @@
 # Product cut-outs (direction 2)
 
+**Current images (1 Dec 2026):** the owner supplied AIMS's product images as true-transparency PNGs, trimmed to the
+product (folder `AIMS-UAE-transparent-product-catalog/`, kept outside the repository). They replace every lifted
+cut-out below, because the lifted ones had soft, white-fringed edges on the dark grounds. `owner-images.mjs` writes
+them: stage cut-outs as PNG and product cut-outs as WebP, the long edge capped at 1200 px; the catalogue photos in
+`public/images/products` and `public/images/software` keep the size `content/*.json` records, with the transparent
+image placed where the product stood in the old studio photo. The SpeedFace (`speedface-v5l`, `speedface-v5l-p`,
+`zkteco-speedface-v5l-qr`) keeps its earlier cut at the owner's request. The method below is history.
+
 The stage photographs in `public/images/cutouts/` are AIMS's own product photos, lifted off their white studio
 backgrounds with Apple's Vision subject lift (the model behind "Lift subject" in Photos; on device, macOS 14+), then
 cleaned for a dark ground. It replaces `../cutout.py`, whose flood fill left a white rim and kept glass milky.
