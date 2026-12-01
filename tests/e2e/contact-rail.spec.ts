@@ -11,11 +11,12 @@ const PAGES = ["/", "/products", "/product/f18", "/software", "/contact", "/blog
 
 for (const locale of ["en", "ar"] as const) {
   const prefix = locale === "ar" ? "/ar" : "";
-  test(`${locale} contact rail shows on the first screen of every main page`, async ({ page }) => {
-    for (const path of PAGES) {
-      await page.goto(`${prefix}${path === "/" && prefix ? "" : path}`);
+  for (const path of PAGES) {
+    const url = path === "/" ? prefix || "/" : `${prefix}${path}`;
+    test(`${locale} contact rail shows on the first screen of ${url}`, async ({ page }) => {
+      await page.goto(url);
       const rail = page.getByRole("navigation", { name: locale === "en" ? "Contact AIMS" : "تواصل مع AIMS" });
-      await expect(rail, path).toBeInViewport();
+      await expect(rail).toBeInViewport();
       const links = rail.getByRole("link");
       await expect(links).toHaveCount(3);
       await expect(links.nth(0)).toHaveAttribute("href", new RegExp(`^https://wa\\.me/${CONTACT.whatsapp}\\?text=.+`));
@@ -35,8 +36,8 @@ for (const locale of ["en", "ar"] as const) {
         expect(b?.width ?? 0).toBeGreaterThanOrEqual(44);
         expect(b?.height ?? 0).toBeGreaterThanOrEqual(44);
       }
-    }
-  });
+    });
+  }
 
   test(`${locale} contact rail has no axe violations on the home page`, async ({ page }) => {
     await page.goto(prefix || "/");

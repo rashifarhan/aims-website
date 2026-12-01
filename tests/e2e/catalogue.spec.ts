@@ -191,11 +191,18 @@ test.describe("filters", () => {
 });
 
 test.describe("product pages", () => {
-  test("every live product page returns 200; duplicates 301 to the canonical", async ({ request, isMobile }) => {
+  // POS products 301 to the catalogue since the client removed POS (1 Dec 2026).
+  test("every live product page returns 200; duplicates 301 to the canonical; POS to the catalogue", async ({
+    request,
+    isMobile,
+  }) => {
     test.skip(isMobile, "one pass is enough");
-    for (const p of products as { slug: string; duplicateOf?: string }[]) {
+    for (const p of products as { slug: string; family: string; duplicateOf?: string }[]) {
       const res = await request.get(`/product/${p.slug}`, { maxRedirects: 0 });
-      if (p.duplicateOf) {
+      if (p.family === "pos") {
+        expect(res.status(), p.slug).toBe(301);
+        expect(new URL(res.headers().location, "http://x").pathname, p.slug).toBe("/products");
+      } else if (p.duplicateOf) {
         expect(res.status(), p.slug).toBe(301);
         expect(res.headers().location, p.slug).toContain(`/product/${p.duplicateOf}`);
       } else expect(res.status(), p.slug).toBe(200);
