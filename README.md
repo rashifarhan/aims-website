@@ -79,8 +79,8 @@ and pass axe with zero violations.
 ### Client feedback, 1 Dec 2026: Accessories, no POS, a contact rail on every page
 
 - **"Parts" becomes "Accessories".** The door-hardware family's giant word and chip read ACCESSORIES (the home dive's
-  chips, the products pages' closing words). The slug `door-hardware`, its URLs and the family name "Door hardware"
-  are unchanged. The Arabic page keeps the giant words in Latin capitals like the other four (ACCESS, TIME, ENTRY,
+  chips, the products pages' closing words). The family's name is "Accessories" too (Arabic الملحقات), because it
+  holds readers and cards as well as locks; the slug `door-hardware` and its URLs are unchanged. The Arabic page keeps the giant words in Latin capitals like the other four (ACCESS, TIME, ENTRY,
   LOCKS), so it reads ACCESSORIES too; screen readers hear the Arabic family name.
 - **POS removed: the Master Plan's six families become five.** AIMS no longer sells POS systems. `pos` moved from
   `FAMILIES` to `RETIRED_FAMILIES` (`src/content/taxonomy.ts`): the importer still files the six POS products there,

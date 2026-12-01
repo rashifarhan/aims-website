@@ -27,7 +27,8 @@ export const FAMILIES = [
   },
   {
     slug: "door-hardware",
-    name: "Door hardware & accessories",
+    // "Accessories" (client, 1 Dec 2026): the family holds readers and cards as well as locks, as on aimsuae.me.
+    name: "Accessories",
     summary: "EM locks, exit buttons, brackets, cards, power supplies and readers.",
   },
 ] as const;
