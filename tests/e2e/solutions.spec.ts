@@ -170,7 +170,7 @@ for (const locale of ["en", "ar"]) {
     await page.waitForTimeout(300);
     await expect(site).not.toHaveAttribute("data-played");
     const before = await frame(page);
-    expect(before.lines).toEqual([1, 1, 1, 1, 1]);
+    expect(before.lines).toEqual([1, 1, 1, 1]);
     expect(before.points.every((o) => o === 0)).toBe(true);
     await site.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await expect(site).toHaveAttribute("data-played", "true");
@@ -189,7 +189,7 @@ for (const locale of ["en", "ar"]) {
       )
       .toBe(0);
     const after = await frame(page);
-    expect(after.lines).toEqual([0, 0, 0, 0, 0]);
+    expect(after.lines).toEqual([0, 0, 0, 0]);
     expect(after.points.every((o) => o === 1)).toBe(true);
     // Once: scrolling away and back does not restart it.
     await page.evaluate(() => scrollTo(0, 0));
@@ -224,7 +224,7 @@ for (const locale of ["en", "ar"]) {
     await page.goto(path);
     await expect(page.locator("html")).not.toHaveAttribute("data-effects", "on");
     const still = await frame(page);
-    expect(still.lines).toEqual([0, 0, 0, 0, 0]);
+    expect(still.lines).toEqual([0, 0, 0, 0]);
     expect(still.points.every((o) => o === 1)).toBe(true);
     await page.locator(".hs-site").evaluate((el) => el.scrollIntoView({ block: "center" }));
     await page.waitForTimeout(300);

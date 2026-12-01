@@ -24,6 +24,16 @@ test("each button goes straight to its app", async ({ page }) => {
   await expect(rail(page).getByRole("link", { name: "Email AIMS" })).toHaveAttribute("href", "mailto:info@aimsuae.me");
 });
 
+// Plan risk R5 guards contact links behind a preview notice; the rail skips it by client request (no friction).
+test("a tap on WhatsApp opens the chat, with no preview notice", async ({ page, context }) => {
+  // The chat opens in a new tab; stop it at the network so the test never reaches WhatsApp.
+  await context.route(/wa\.me|whatsapp\.com/, (route) => route.fulfill({ status: 200, body: "" }));
+  await page.goto("/", { waitUntil: "load" });
+  const [chat] = await Promise.all([context.waitForEvent("page"), rail(page).getByRole("link").first().click()]);
+  await expect(chat).toHaveURL(/wa\.me|whatsapp\.com/);
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
 test("sits on the end edge, mirrored in Arabic, with 44px targets", async ({ page }) => {
   for (const [path, side] of [
     ["/", "end"],
@@ -63,9 +73,20 @@ for (const path of ["/", "/ar", "/product/f18", "/products", "/solutions", "/con
         if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
+        // A row that scrolls inside itself (the quick picks) clips its chips before the rail: measure what shows.
+        let clipLeft = 0;
+        let clipRight = innerWidth;
+        for (let a = el.parentElement; a; a = a.parentElement) {
+          if (getComputedStyle(a).overflowX === "visible") continue;
+          const r = a.getBoundingClientRect();
+          clipLeft = Math.max(clipLeft, r.left);
+          clipRight = Math.min(clipRight, r.right);
+        }
         for (const box of range.getClientRects()) {
-          if (box.width < 1 || box.left < 0 || box.right > innerWidth) continue;
-          if (rtl ? box.left < rail.right : box.right > rail.left) hits.push(node.textContent.trim().slice(0, 40));
+          const left = Math.max(box.left, clipLeft);
+          const right = Math.min(box.right, clipRight);
+          if (right - left < 1 || box.left < 0 || box.right > innerWidth) continue;
+          if (rtl ? left < rail.right : right > rail.left) hits.push(node.textContent.trim().slice(0, 40));
         }
       }
       return hits;

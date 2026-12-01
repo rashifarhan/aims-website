@@ -45,9 +45,10 @@ export const SHOWCASE: readonly ShowcaseFamily[] = [
   },
   {
     slug: "door-hardware",
-    model: "AL 280D",
-    productSlug: "al-280d-led-electric-magnetic-door-lock-model",
-    image: cut("al-280d-led-electric-magnetic-door-lock-model", 728, 440),
+    // The ACM-100S bolt lock leads: its cut-out has clean edges; the magnetic locks' have ragged white rims (1 Dec 2026).
+    model: "ACM 100S",
+    productSlug: "acm-100s",
+    image: cut("acm-100s", 784, 516),
   },
 ];
 

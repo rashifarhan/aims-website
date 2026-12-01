@@ -96,7 +96,8 @@ and pass axe with zero violations.
   centred below the header, as on aimsuae.me. **This overrides Design Doc 6, "no floating button in the first
   screen"** (client decision). It replaces the 28 Nov WhatsApp and Call corner dock. One tap opens the app: the links
   are plain, so they **skip the preview notice** (`ContactLink`, Plan risk R5) by client request ("no modals or extra
-  steps"); on a preview they reach AIMS's real lines. A server component with no script.
+  steps"), while every other contact link on the site stays guarded; on a preview the rail reaches AIMS's real
+  lines. A server component with no script; `contact-rail.spec.ts` checks a tap opens WhatsApp with no dialog.
 - **Text never sits under the rail** (client follow-up, 1 Dec 2026). Every `.wrap` and every stage now ends at
   `--spacing-stage-edge-end` (`globals.css`): the rail's footprint plus a gap (`--rail-space`, 60px on phones, 76px
   from 1024px) wherever that is wider than the gutter or the centred margin. **This deliberately breaks the equal left

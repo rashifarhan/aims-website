@@ -6,7 +6,8 @@ import "./contact-rail.css";
 /**
  * WhatsApp, Call and Email on the inline-end edge of every page, from the first screen (client feedback, 1 Dec 2026,
  * as on aimsuae.me; overrides Design Doc 6 "no floating button in the first screen", README → Decisions). One tap
- * opens the app: plain links, no notice, no form, no script. Call is the showroom line, as on AIMS's own rail.
+ * opens the app: plain links, not ContactLink, so the rail skips the preview notice (Plan risk R5) by client request
+ * while every other contact link stays guarded. No form, no script. Call is the showroom line, as on AIMS's own rail.
  */
 export async function ContactRail() {
   const t = (await getDictionary()).contactRail;

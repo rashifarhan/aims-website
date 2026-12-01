@@ -83,8 +83,11 @@ export function AddToQuote({ slug, name, labels, size = "sm", variant = "primary
               setStatus(fmt(labels.qtyAnnounce, { name, qty }));
             }}
           />
+          {/* In a card on a phone the column beside the contact rail fits the stepper and the tick, not the words:
+              the label goes visually hidden there so adding never wraps a third row (the card keeps its height). */}
           <span className="inline-flex items-center gap-1 text-sm font-semibold text-green-700">
-            <span aria-hidden="true">✓</span> {labels.inQuote}
+            <span aria-hidden="true">✓</span>{" "}
+            <span className={variant === "outline" ? "max-sm:sr-only" : undefined}>{labels.inQuote}</span>
           </span>
         </>
       ) : (

@@ -676,7 +676,8 @@
 }
 @media (max-width: 767px) {
   .dv {
-    --rise-size: 0.34;
+    /* 0.32, not 0.34: beside the contact rail the headline takes one more line, and the terminal stands clear of it. */
+    --rise-size: 0.32;
   }
   .dv-hero {
     padding-block-end: 1.5rem;
