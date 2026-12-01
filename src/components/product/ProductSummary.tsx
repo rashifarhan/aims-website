@@ -10,9 +10,6 @@ import type { DataAttrs } from "./englishData";
 import { KeySpecs } from "./KeySpecs";
 import { ModelChip } from "./ModelChip";
 import { ProductPurchase } from "./ProductPurchase";
-import { GiantWord } from "@/components/families/GiantWord";
-import type { CSSProperties } from "react";
-import "@/components/families/families.css";
 import "@/components/motion/entrance.css";
 
 type Props = {
@@ -24,8 +21,6 @@ type Props = {
   addLabels: AddToQuoteLabels;
   t: Dictionary;
   data: DataAttrs;
-  /** The product's family as the direction shows it: its ground and its giant word (CLAUDE.md → Design rules). */
-  show: { word: string; wordEm: number; ground: string };
 };
 
 /**
@@ -34,7 +29,7 @@ type Props = {
  * Add to quote, Ask on WhatsApp; CLAUDE.md §2 "at most two actions"). The datasheet, compare link and
  * install note sit lower on the page. It enters once on load and then stands (ui/sections.css .hero-enter).
  */
-export function ProductSummary({ p, name, familyName, crumbs, href, addLabels, t, data, show }: Props) {
+export function ProductSummary({ p, name, familyName, crumbs, href, addLabels, t, data }: Props) {
   const image = p.images[0];
   return (
     <section className="product-hero aims-hero" aria-labelledby="product-title" data-enter>
@@ -42,26 +37,21 @@ export function ProductSummary({ p, name, familyName, crumbs, href, addLabels, t
       <div className="wrap">
         <Breadcrumbs label={t.common.breadcrumb} items={crumbs} />
         <div className="product-hero-grid">
-          {/* Direction 3: the family's flood with its giant word, and AIMS's own photograph standing on a light
-            plinth in front, where its white studio ground multiplies away (as on the product cards). */}
-          <div
-            className="product-stage prod-flood hero-enter-media"
-            style={{ "--ground": show.ground } as CSSProperties}
-          >
-            <GiantWord word={show.word} em={show.wordEm} className="prod-word" />
-            <div className="prod-plinth">
-              {image && (
-                // The LCP element: the only preloaded image on the page (CLAUDE.md §5).
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  preload
-                  sizes="(min-width: 1024px) 34rem, 80vw"
-                  className="product-stage-photo"
-                />
-              )}
-            </div>
+          {/* AIMS's own photograph, large and whole on a plain paper panel of the page, where its white studio
+            ground multiplies away (as on the product cards). Inner pages stay calm: the home hero's giant word and
+            dark stage are the home page's alone (owner feedback, 1 Dec 2026). */}
+          <div className="product-stage hero-enter-media">
+            {image && (
+              // The LCP element: the only preloaded image on the page (CLAUDE.md §5).
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                preload
+                sizes="(min-width: 1024px) 34rem, 80vw"
+                className="product-stage-photo"
+              />
+            )}
           </div>
 
           {/* On phones the quantity and Add to quote follow the model chip, so the first action reaches the first

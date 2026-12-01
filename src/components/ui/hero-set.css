@@ -1,0 +1,49 @@
+/* ---------- A set of AIMS products in a page hero (ui/HeroProducts.tsx, ui/heroSets.ts) ---------- */
+/* The set is its own blend group, so every photo's white studio ground multiplies into the hero's light ground and
+   nothing else. */
+.hero-set {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+}
+/* Two classes, to outrank the single photo's sizing (ui/sections.css .page-hero-media img). */
+.hero-set .hero-set-piece {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  inset-inline-start: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.hero-set-shown {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  color: var(--color-ink-600);
+}
+.hero-set-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-flood-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-flood-label);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+:lang(ar) .hero-set-label {
+  letter-spacing: 0;
+}
+.hero-set-model {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) ease;
+}
+.hero-set-model:hover {
+  text-decoration-color: currentColor;
+}

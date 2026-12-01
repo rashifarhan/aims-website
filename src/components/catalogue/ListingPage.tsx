@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { Suspense, type CSSProperties } from "react";
+import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FamilyFlood } from "@/components/families/FamilyFlood";
 import { FAMILY_SHOW } from "@/components/families/familyShowcase";
-import { NextFamily } from "@/components/families/NextFamily";
 import { ArrowIcon } from "@/components/icons";
 import { products, productsInFamily } from "@/content/catalogue";
 import { toCard } from "@/content/cards";
@@ -16,10 +14,11 @@ import "@/components/families/flood.css";
 import "./catalogue.css";
 
 /**
- * The products hub and the family pages (direction 3). The hub opens on chalk with its heading, the search and the five
- * major categories, which filter the list in place; a family page opens on its own flood and ends on the next
- * family's. The interactive list reads the URL, so it sits in <Suspense>; the fallback is the same list unfiltered,
- * which is what crawlers and no-JS visitors get.
+ * The products hub and the family pages (direction 3). Both open calm on chalk (owner feedback, 1 Dec 2026: the home
+ * hero's flood, giant word and dark stage are the home page's alone): breadcrumb, h1 and count beside the search. The
+ * hub then shows the major categories, which filter the list in place; a family page shows the families as tabs.
+ * Then straight into the filters and the grid. The interactive list reads the URL, so it sits in <Suspense>; the
+ * fallback is the same list unfiltered, which is what crawlers and no-JS visitors get.
  */
 export async function ListingPage({ family }: { family?: FamilySlug }) {
   const t = await getDictionary();
@@ -31,11 +30,7 @@ export async function ListingPage({ family }: { family?: FamilySlug }) {
   const models = (count: number) => fmt(t.catalogue.models, { count });
 
   const install = (
-    <section
-      aria-labelledby="install-title"
-      className="lst-install flood"
-      style={{ "--ground": "var(--color-ground-access)" } as CSSProperties}
-    >
+    <section aria-labelledby="install-title" className="lst-install">
       <h2 id="install-title" className="lst-install-title">
         {t.product.needInstall}
       </h2>
@@ -62,7 +57,34 @@ export async function ListingPage({ family }: { family?: FamilySlug }) {
     },
     aside: install,
     ...(family
-      ? {}
+      ? {
+          intro: (
+            <div className="lst-intro">
+              <Breadcrumbs
+                label={t.common.breadcrumb}
+                items={[
+                  { href: href("/"), label: t.common.home },
+                  { href: href("/products"), label: t.catalogue.allTitle },
+                  { href: href(`/products/${family}`), label: familyNames[family] ?? "" },
+                ]}
+              />
+              <h1 className="lst-title">{familyNames[family]}</h1>
+              <p className="lst-lead">{fmt(t.catalogue.familyLead, { count: list.length })}</p>
+              <nav aria-label={t.home.stage.tabs} className="lst-tabs">
+                {FAMILY_SHOW.map((f) => (
+                  <Link
+                    key={f.slug}
+                    href={href(`/products/${f.slug}`)}
+                    className="lst-tab"
+                    aria-current={f.slug === family ? "page" : undefined}
+                  >
+                    {t.families[f.slug].name}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          ),
+        }
       : {
           intro: (
             <div className="lst-intro">
@@ -84,8 +106,6 @@ export async function ListingPage({ family }: { family?: FamilySlug }) {
               slug: f.slug,
               name: t.families[f.slug].name,
               count: models(productsInFamily(f.slug).length),
-              word: f.word,
-              wordEm: f.wordEm,
               ground: f.ground,
               hero: { src: f.hero.src, w: f.hero.w, h: f.hero.h },
               tileWidth: f.tileWidth,
@@ -96,7 +116,6 @@ export async function ListingPage({ family }: { family?: FamilySlug }) {
 
   return (
     <main id="main" className="flex-1">
-      {family && <FamilyFlood family={family} />}
       <div id="results" className="lst flood-chalk">
         <div className="wrap">
           <Suspense fallback={<ListingView {...props} />}>
@@ -104,7 +123,6 @@ export async function ListingPage({ family }: { family?: FamilySlug }) {
           </Suspense>
         </div>
       </div>
-      {family && <NextFamily family={family} />}
     </main>
   );
 }

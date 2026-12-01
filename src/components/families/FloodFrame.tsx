@@ -5,7 +5,7 @@ import { GiantWord } from "./GiantWord";
 
 /**
  * A family flood's drawing in the 1440 × 900 frame (families.css): the giant word, the floor shadow, AIMS's photograph
- * of the family's hero model and the floating accessories. Shared by the home slider's floods and the family pages.
+ * of the family's hero model and the floating accessories. The home slider's floods only.
  */
 export function FloodFrame({ show, alt, priority = false }: { show: FamilyShow; alt: string; priority?: boolean }) {
   const u = (v: number) => `calc(${v} * var(--u))`;

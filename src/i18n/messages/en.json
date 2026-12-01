@@ -250,9 +250,7 @@
     "familyPage": "{name} page",
     "allTypes": "All",
     "categories": "Product categories",
-    "models": "{count} models",
-    "nextFamily": "Next family",
-    "seeFamily": "See {name}"
+    "models": "{count} models"
   },
   "product": {
     "keySpecs": "Key specifications",

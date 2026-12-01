@@ -23,6 +23,15 @@
   color: var(--color-night-text);
   box-shadow: var(--shadow-3);
 }
+/* The contact rail (shell/contact-rail.css) owns a column at the inline-end edge: 3rem circles 1rem from the edge.
+   Where the tray is a centred bar it stays narrower than the page by that column on both sides, so it is never
+   under the rail, in either direction (owner feedback, 1 Dec 2026). Phones keep the full-width bar: there the rail
+   sits mid-screen, well above it (checked down to 320 × 568 and 844 × 390). */
+@media (width >= 40rem) {
+  .quote-tray[data-on] {
+    inline-size: min(42rem, 100% - 2 * (1rem + 3rem + 0.75rem));
+  }
+}
 .quote-tray-icon {
   display: grid;
   flex: none;

@@ -6,7 +6,6 @@ import { ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 import { AboutStory } from "@/components/company/AboutStory";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { PageHero } from "@/components/ui/PageHero";
-import { PAGE_FLOOD } from "@/components/families/pageFloods";
 import { ReachGlobe } from "@/components/reach/ReachGlobe";
 import { LocationCards } from "@/components/contact/LocationCards";
 import { HomeProof } from "@/components/home/HomeProof";
@@ -32,7 +31,6 @@ export default async function About() {
   return (
     <main id="main" className="co-about w-full flex-1">
       <PageHero
-        flood={PAGE_FLOOD.about}
         variant="split"
         crumbs={[
           { href: href("/"), label: t.common.home },

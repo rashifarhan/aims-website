@@ -250,9 +250,7 @@
     "familyPage": "صفحة {name}",
     "allTypes": "الكل",
     "categories": "فئات المنتجات",
-    "models": "{count} طرازاً",
-    "nextFamily": "الفئة التالية",
-    "seeFamily": "تصفح {name}"
+    "models": "{count} طرازاً"
   },
   "product": {
     "keySpecs": "المواصفات الرئيسية",

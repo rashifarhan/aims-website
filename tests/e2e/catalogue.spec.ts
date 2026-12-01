@@ -371,16 +371,18 @@ test.describe("categories", () => {
     await expect(page.locator("#results-heading")).toHaveText("All products");
   });
 
-  test("a family page opens on its own flood and ends on the next family", async ({ page }) => {
+  test("a family page opens on a calm header: breadcrumb, h1, count and family tabs", async ({ page }) => {
     await page.goto("/products/door-locks", { waitUntil: "load" });
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Smart & hotel locks");
-    // The family links are a desktop row (removed on a phone, Design rules → Layout).
-    await expect(page.locator('.fam-tabs a[aria-current="page"]')).toHaveText("Smart & hotel locks");
-    await expect(page.getByRole("link", { name: /Next: Accessories/ })).toHaveAttribute(
-      "href",
-      "/products/door-hardware",
-    );
-    await expect(page.getByRole("heading", { level: 2, name: "Accessories" })).toBeAttached();
+    await expect(
+      page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "All products" }),
+    ).toBeVisible();
+    const tabs = page.getByRole("navigation", { name: "Product families" });
+    await expect(tabs.locator('a[aria-current="page"]')).toHaveText("Smart & hotel locks");
+    await expect(tabs.getByRole("link", { name: "Accessories" })).toHaveAttribute("href", "/products/door-hardware");
+    // The home hero's treatments stay on the home page (owner feedback, 1 Dec 2026): no giant word, no flood stage.
+    await expect(page.locator("main .giant-word, main .fam-frame, main .flood")).toHaveCount(0);
+    await expect(page.getByRole("searchbox").first()).toBeVisible();
   });
 });
 

@@ -95,6 +95,32 @@ and pass axe with zero violations.
   links open WhatsApp, the dialler or the mail app in one tap even on previews; they skip the preview notice (Plan
   risk R5) that still guards the other contact links until `NEXT_PUBLIC_LIVE_CONTACT=true`.
 
+### Direction 3: inner pages drop the home hero's giant word and dark stage (owner feedback, 1 Dec 2026)
+
+The owner (product and UI/UX review): the home hero's signature, the giant word and the dark family stage, must not
+be reused on every page. Inner pages do a job (compare, read specs, request a quote) and stay calm, light and
+professional. This supersedes "Inner pages open on a flood" and "The product page stage" below, and the `CLAUDE.md`
+design rule that pages alternate floods and chalk, for every page but the home page.
+
+- **Home only:** the family slider (giant word, floating pieces, dark grounds), the families tiles and the closing
+  QUOTE band stay on `/` and `/ar`, unchanged.
+- **Product page:** AIMS's photograph stands large and whole on a plain paper panel on the page's chalk
+  (`--radius-card`), multiplied so its studio white disappears; no family ground, no giant word. Breadcrumb, h1,
+  facts, quantity, Add to quote and Ask on WhatsApp are unchanged; the photo is still the one preloaded LCP image.
+- **Family listings** (`/products/<family>`): a calm header on chalk, the same as the hub's: breadcrumb, h1, the count
+  line and the five families as tabs (links, `aria-current="page"`), beside the search, then straight into the filters
+  and grid. The opening flood and the next family's flood at the foot are gone. The hub's category tiles are light
+  paper tiles (photo, name, count) without the word or the ground; the install note beside "Can't find it?" is a light
+  panel too.
+- **Every other inner page** (`ui/PageHero.tsx`): the hero sits on the page's own light ground with dark text, as on
+  `main`; no family ground or header tone change. The closing band keeps its night ground (client request,
+  25 Nov 2026) without the giant QUOTE. `families/pageFloods.ts`, `FamilyFlood`, `NextFamily`, `FloodToneWrap` and
+  `ui/page-flood.css` are deleted; the hero product-set styles moved to `ui/hero-set.css`.
+- **Quote tray:** where it is a centred bar (40rem and up) it is now narrower than the page by the contact rail's
+  column on both sides, so it can never sit under the rail, in either direction. Phones keep the full-width bar; there
+  the rail sits mid-screen above it. Measured with an item in the quote at 1440×900, 1280×720, 1024×768, 768×1024,
+  390×844, 390×664, 320×568 and 844×390, en and ar: no overlap.
+
 ### Direction 3: product family slider, home page (branch `claude/direction-3-families`, 27 Nov 2026)
 
 The design rules are in `CLAUDE.md` → Design rules (approved by the owner with the home mockups, 27 Nov 2026).

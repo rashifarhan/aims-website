@@ -115,6 +115,7 @@ export function ListingView({
   const sel = (
     <SelectionHead
       title={chosen ? (familyNames[chosen] ?? t.allTitle) : t.allTitle}
+      titleHidden={Boolean(family)}
       link={
         pickerHas && chosen
           ? { href: `${hrefs.listing}/${chosen}`, label: fmt(t.familyPage, { name: familyNames[chosen] ?? "" }) }

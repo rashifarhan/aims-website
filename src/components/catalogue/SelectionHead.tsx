@@ -8,6 +8,9 @@ export type TypeChip = { value: string; label: string; count: number; pressed: b
 
 type Props = {
   title: string;
+  /** A family page's h1 already names the family just above, so the heading is kept for screen readers and for
+      pagination's focus, not shown twice. */
+  titleHidden?: boolean;
   /** The family page's own URL, offered when a category is picked on the hub. */
   link?: { href: string; label: string };
   /** A family's sub-types as one-click chips; "All" clears them. */
@@ -21,11 +24,11 @@ type Props = {
  * The heading over the results: the chosen category's name (it is the results heading that pagination focuses),
  * then its sub-types as chips, so a buyer goes category → type → product in two clicks (owner, 27 Nov 2026).
  */
-export function SelectionHead({ title, link, types, onType, children }: Props) {
+export function SelectionHead({ title, titleHidden = false, link, types, onType, children }: Props) {
   return (
     <div className="sel-head">
       <div className="sel-row">
-        <h2 id="results-heading" tabIndex={-1} className="sel-title scroll-mt-28">
+        <h2 id="results-heading" tabIndex={-1} className={titleHidden ? "sr-only" : "sel-title scroll-mt-28"}>
           {title}
         </h2>
         {link && (

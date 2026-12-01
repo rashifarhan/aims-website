@@ -2,15 +2,12 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { GiantWord } from "@/components/families/GiantWord";
 import type { FamilySlug } from "@/content/taxonomy";
 
 export type PickerItem = {
   slug: FamilySlug;
   name: string;
   count: string;
-  word: string;
-  wordEm: number;
   ground: string;
   hero: { src: string; w: number; h: number };
   tileWidth: number;
@@ -26,8 +23,10 @@ type Props = {
 
 /**
  * The hub's five major categories (owner, 27 Nov 2026: "pick a category and see the products under it"): a row of
- * family tiles that filter the list below in place. They are toggle buttons (`aria-pressed`), and the choice lives in
- * the URL (`?family=`), so Back and a shared link restore it. The family pages stay the categories' own URLs.
+ * light tiles, AIMS's photograph of each family's lead model with its name and count, that filter the list below in
+ * place (no giant word or family ground: those are the home hero's, owner feedback 1 Dec 2026). They are toggle
+ * buttons (`aria-pressed`), and the choice lives in the URL (`?family=`), so Back and a shared link restore it. The
+ * family pages stay the categories' own URLs.
  */
 export function CategoryPicker({ label, all, items, selected, onSelect }: Props) {
   return (
@@ -58,9 +57,8 @@ export function CategoryPicker({ label, all, items, selected, onSelect }: Props)
               className="cat-tile"
               aria-pressed={selected === f.slug}
               onClick={() => onSelect(selected === f.slug ? undefined : f.slug)}
-              style={{ "--ground": f.ground, "--w": `${f.tileWidth}%` } as CSSProperties}
+              style={{ "--w": `${f.tileWidth}%` } as CSSProperties}
             >
-              <GiantWord word={f.word} em={f.wordEm} className="cat-word" />
               <span className="cat-product" aria-hidden="true">
                 <Image
                   src={f.hero.src}

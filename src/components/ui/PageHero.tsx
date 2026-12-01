@@ -8,11 +8,8 @@ import type { HeroSetName } from "./heroSets";
 import { Magnetic } from "./Magnetic";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import { FloodToneWrap } from "@/components/families/FloodToneWrap";
-import type { PageFlood } from "@/components/families/pageFloods";
 import "@/components/motion/entrance.css";
-import "@/components/families/families.css";
-import "./page-flood.css";
+import "./hero-set.css";
 
 type Action = { href: string; label: string };
 type Photo = { src: string; alt: string; width: number; height: number };
@@ -38,8 +35,6 @@ type Props = {
   framed?: boolean;
   /** The h1's id, which names the hero's region; one hero per page. */
   id?: string;
-  /** The page's ground and giant word (families/pageFloods.ts). */
-  flood: PageFlood;
 };
 
 /**
@@ -49,20 +44,7 @@ type Props = {
  * the rest of the copy in turn while the photograph settles; reduced motion rests.
  */
 export async function PageHero(props: Props) {
-  const {
-    variant,
-    crumbs,
-    eyebrow,
-    title,
-    titleLang,
-    lead,
-    fact,
-    photo,
-    framed,
-    set,
-    flood,
-    id = "hero-title",
-  } = props;
+  const { variant, crumbs, eyebrow, title, titleLang, lead, fact, photo, framed, set, id = "hero-title" } = props;
   const t = await getDictionary();
   const locale = await getLocale();
   const copy = (
@@ -86,59 +68,48 @@ export async function PageHero(props: Props) {
     </div>
   );
   return (
-    // Direction 3 (CLAUDE.md → Design rules): every inner page opens on a family ground (no giant word: owner, 28 Nov 2026); a product photograph stands on a light plinth, where its white studio ground multiplies away.
-    <FloodToneWrap>
-      <section
-        className={`page-hero page-hero-${variant} page-flood flood aims-hero`}
-        aria-labelledby={id}
-        data-enter
-        style={{ "--ground": flood.ground, "--em": flood.em } as CSSProperties}
-      >
-        {/* One in-flow .wrap, the content line every section shares (layout-v4.md 2, SR-6). */}
-        <div className="wrap">
-          <Breadcrumbs label={t.common.breadcrumb} items={crumbs} />
-          {variant === "compact" ? (
-            copy
-          ) : (
-            <div className="page-hero-grid">
-              {copy}
-              {set && (
-                <div className="page-hero-media page-hero-set hero-enter-media">
-                  <div className="page-flood-plinth">
-                    <HeroProducts name={set} shown={t.home.stage.shown} href={(p) => localePath(locale, p)} />
-                  </div>
-                </div>
-              )}
-              {!set && photo && (
-                // The photo's own pixel width caps how large it is shown, so no AIMS photograph is upscaled
-                // (taste photo-upscale; POS photographs are 262–350px wide). Data, not a design value.
-                <div
-                  // A cut-out product photograph stands in the still studio light (motion/entrance.css); a framed
-                  // screen capture keeps its plain white panel.
-                  className={
-                    framed
-                      ? "page-hero-media hero-enter-media page-hero-framed"
-                      : "page-hero-media hero-enter-media page-flood-plinth"
-                  }
-                  style={{ "--photo-width": `${photo.width}px` } as CSSProperties}
-                >
-                  {/* The LCP element on desktop: preloaded, sized, never shifts (CLAUDE.md §5). */}
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    // The width it is shown at: its column, never past its own pixels (the cap above).
-                    sizes={`(min-width: 1024px) min(30rem, 42vw, ${photo.width}px), min(16rem, ${photo.width}px)`}
-                    preload
-                  />
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
-    </FloodToneWrap>
+    // Inner pages open calm and light (owner feedback, 1 Dec 2026): the home hero's dark family ground and giant
+    // word are the home page's alone. The photograph multiplies onto the page's own light ground.
+    <section className={`page-hero page-hero-${variant} aims-hero`} aria-labelledby={id} data-enter>
+      {/* One in-flow .wrap, the content line every section shares (layout-v4.md 2, SR-6). */}
+      <div className="wrap">
+        <Breadcrumbs label={t.common.breadcrumb} items={crumbs} />
+        {variant === "compact" ? (
+          copy
+        ) : (
+          <div className="page-hero-grid">
+            {copy}
+            {set && (
+              <div className="page-hero-media page-hero-set hero-enter-media">
+                <HeroProducts name={set} shown={t.home.stage.shown} href={(p) => localePath(locale, p)} />
+              </div>
+            )}
+            {!set && photo && (
+              // The photo's own pixel width caps how large it is shown, so no AIMS photograph is upscaled
+              // (taste photo-upscale; POS photographs are 262–350px wide). Data, not a design value.
+              <div
+                // A product photograph stands on the page; a framed screen capture keeps its plain white panel.
+                className={
+                  framed ? "page-hero-media hero-enter-media page-hero-framed" : "page-hero-media hero-enter-media"
+                }
+                style={{ "--photo-width": `${photo.width}px` } as CSSProperties}
+              >
+                {/* The LCP element on desktop: preloaded, sized, never shifts (CLAUDE.md §5). */}
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  // The width it is shown at: its column, never past its own pixels (the cap above).
+                  sizes={`(min-width: 1024px) min(30rem, 42vw, ${photo.width}px), min(16rem, ${photo.width}px)`}
+                  preload
+                />
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 

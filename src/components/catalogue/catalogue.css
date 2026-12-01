@@ -7,9 +7,6 @@
 .lst {
   padding-block: 2.5rem 8rem;
 }
-.fam-wrap + .lst {
-  padding-block-start: 5rem;
-}
 .lst-head {
   display: flex;
   flex-wrap: wrap;
@@ -40,6 +37,49 @@
 :lang(ar) .lst-title {
   letter-spacing: 0;
   line-height: 1.3;
+}
+
+/* A family page's tabs: the families as links, the current one inked (ListingPage). */
+.lst-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 1.5rem;
+}
+.lst-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border: 1px solid var(--color-chalk-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color var(--duration-fast) ease;
+}
+.lst-tab:hover {
+  border-color: var(--color-ink);
+}
+.lst-tab[aria-current="page"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.lst-tab:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+@media (width < 40rem) {
+  .lst-tabs {
+    flex-wrap: nowrap;
+    margin-inline: -0.25rem;
+    padding: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }
 
 /* The search: a white pill with an ink ring (Inputs never below 16px). */
@@ -89,18 +129,14 @@
   width: 100%;
   height: 13.25rem;
   overflow: clip;
-  border-radius: 22px;
-  background: var(--ground);
-  color: var(--color-paper);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-chalk-line);
+  color: var(--color-ink);
   text-align: start;
   container-type: inline-size;
   cursor: pointer;
   transition: translate var(--duration-card) var(--ease-flood);
-}
-.cat-all {
-  background: #fff;
-  color: var(--color-ink);
-  box-shadow: inset 0 0 0 1px var(--color-chalk-line);
 }
 .cat-swatches {
   position: absolute;
@@ -113,22 +149,12 @@
   aspect-ratio: 1.3;
   border-radius: 0.5rem;
 }
-.cat-word {
-  --u: 1cqw;
-  --fit: 84cqw;
-  --cap: 30cqw;
-  position: absolute;
-  inset-inline: 0;
-  top: 34%;
-  translate: 0 -50%;
-}
 .cat-product {
   position: absolute;
   left: 50%;
   top: 36%;
   width: var(--w);
   translate: -50% -50%;
-  filter: drop-shadow(0 10px 12px var(--color-stage-shadow));
   transition: translate var(--duration-card) var(--ease-flood);
 }
 .cat-product img {
@@ -155,7 +181,7 @@
   font-family: var(--font-mono);
   font-size: 0.78125rem;
   font-variant-numeric: tabular-nums;
-  opacity: 0.85;
+  color: var(--color-ink-600);
 }
 :lang(ar) .cat-name {
   font-family: var(--font-sans);
@@ -558,11 +584,12 @@
   background: #fff;
   padding: 2rem;
 }
+/* A light panel beside "Can't find it?" (owner feedback, 1 Dec 2026: inner pages stay light). */
 .lst-install {
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   padding: 2rem;
-  background: var(--ground);
-  color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 .lst-install-title {
   margin: 0;
@@ -580,14 +607,11 @@
 .lst-install p {
   margin: 0.75rem 0 1.75rem;
   line-height: 1.55;
-  opacity: 0.86;
+  color: var(--color-ink-600);
 }
 @media (width < 40rem) {
   .lst {
     padding-block: 1.5rem 5.5rem;
-  }
-  .fam-wrap + .lst {
-    padding-block-start: 3.5rem;
   }
   .lst-search-input {
     height: 3.5rem;

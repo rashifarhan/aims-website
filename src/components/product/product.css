@@ -21,14 +21,19 @@
   gap: 1.5rem 4rem;
   margin-block-start: 0.5rem;
 }
-/* The stage opens the studio box's isolation (motion/entrance.css .aims-studio), so its light (z-index -1) and the
-   rings join the hero's stacking context and the photograph blends with the hero's whole ground. */
+/* A plain paper panel on the page's chalk (owner feedback, 1 Dec 2026: inner pages are calm and light, the home
+   hero's dark stage stays on the home page). The panel is its own blend group, so the photograph's white studio
+   ground multiplies into the paper only: clean edges, no box inside the box. */
 .product-stage {
   position: relative;
   aspect-ratio: 4 / 3;
-  isolation: auto;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
 }
 .product-stage-photo {
+  padding: 6%;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
@@ -233,58 +238,5 @@
   }
   .product-stage {
     height: 24svh;
-  }
-}
-
-/* ---------- Direction 3: the stage is the family's flood (CLAUDE.md → Design rules) ---------- */
-/* The family ground with its giant white word along the foot, sized to the stage so it is never clipped, and a
-   light plinth in front holding the photograph. The plinth is its own blend group, so the photo's white studio
-   ground multiplies into the plinth only: clean edges, no halo, on any ground. */
-.product-stage.prod-flood {
-  container-type: inline-size;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--ground);
-}
-.giant-word.prod-word {
-  --u: 1px;
-  position: absolute;
-  inset-inline: 0;
-  bottom: -0.1em;
-  font-size: calc(92cqi / var(--em));
-}
-.prod-plinth {
-  position: absolute;
-  isolation: isolate;
-  inset: 9% 16% 22%;
-  border-radius: 24px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ground) 5%, #f7f6f1),
-    color-mix(in srgb, var(--ground) 13%, #e9e8e1)
-  );
-  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.55);
-}
-.prod-plinth .product-stage-photo {
-  padding: 8%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .product-stage.prod-flood .prod-word {
-    animation: prod-word-in 1000ms 120ms var(--ease-flood) both;
-  }
-}
-:root[data-motion-rest="true"] .prod-word {
-  animation: none;
-}
-@keyframes prod-word-in {
-  from {
-    opacity: 0;
-    translate: 0.6em 0;
-  }
-}
-@media (max-width: 1023px) {
-  .prod-plinth {
-    inset: 7% 14% 24%;
-    border-radius: 18px;
   }
 }
