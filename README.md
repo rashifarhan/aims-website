@@ -96,8 +96,13 @@ and pass axe with zero violations.
   centred below the header, as on aimsuae.me. **This overrides Design Doc 6, "no floating button in the first
   screen"** (client decision). It replaces the 28 Nov WhatsApp and Call corner dock. One tap opens the app: the links
   are plain, so they **skip the preview notice** (`ContactLink`, Plan risk R5) by client request ("no modals or extra
-  steps"); on a preview they reach AIMS's real lines. A server component with no script. On a short screen (a phone on
-  its side, 400% zoom) the three sit in a row at the foot, above any bar pinned there.
+  steps"); on a preview they reach AIMS's real lines. A server component with no script.
+- **Text never sits under the rail** (client follow-up, 1 Dec 2026). Every `.wrap` and every stage now ends at
+  `--spacing-stage-edge-end` (`globals.css`): the rail's footprint plus a gap (`--rail-space`, 60px on phones, 76px
+  from 1024px) wherever that is wider than the gutter or the centred margin. **This deliberately breaks the equal left
+  and right edges** below about 1430px: the inline-end edge is wider (mirrored in Arabic). The header follows the same
+  edges, so header and page still align. Horizontal rows bleed only to the start edge; ticket rows wrap a long value;
+  at 320px long heading words hyphenate. On a short screen the rail stays a tighter column on the same edge.
 
 ### Direction 2 "Step inside the terminal": home page (branch `claude/direction-2-step-inside`, 27 Nov 2026)
 

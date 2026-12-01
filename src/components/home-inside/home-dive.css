@@ -56,7 +56,8 @@
 .dv-claim {
   position: absolute;
   z-index: 3;
-  inset-inline: 0;
+  /* Centred between the stage edges, so on a narrow phone it wraps before the contact rail rather than under it. */
+  inset-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   inset-block-start: 6%;
   inline-size: fit-content;
   margin: 0 auto;
@@ -168,7 +169,7 @@
 .dv-cue {
   position: absolute;
   z-index: 4;
-  inset-inline-end: var(--spacing-stage-edge);
+  inset-inline-end: var(--spacing-stage-edge-end);
   inset-block-end: 3.75rem;
   display: flex;
   align-items: center;
@@ -306,7 +307,8 @@
   grid-template-columns: minmax(18rem, 30rem) 1fr;
   grid-template-rows: 1fr auto;
   gap: 1.5rem 3rem;
-  padding: 6rem var(--spacing-stage-edge) 2.75rem;
+  padding-block: 6rem 2.75rem;
+  padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   opacity: var(--o);
 }
 .dv-slide:first-child {
@@ -375,7 +377,7 @@
   position: absolute;
   z-index: 2;
   inset-block-start: 2.25rem;
-  inset-inline-end: var(--spacing-stage-edge);
+  inset-inline-end: var(--spacing-stage-edge-end);
   display: flex;
   gap: 0.6rem;
 }
@@ -383,13 +385,13 @@
   position: absolute;
   z-index: 2;
   inset-block-end: 2rem;
-  inset-inline-end: var(--spacing-stage-edge);
+  inset-inline-end: var(--spacing-stage-edge-end);
   display: flex;
   gap: 0.4rem;
 }
 .dv-progress {
   position: absolute;
-  inset-inline: var(--spacing-stage-edge);
+  inset-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   inset-block-end: 0;
   block-size: 2px;
   background: color-mix(in srgb, var(--color-paper) 12%, transparent);
@@ -494,6 +496,9 @@
   .dv-claim {
     inset-block-start: 8%;
     font-size: var(--text-claim-phone);
+    /* On the narrowest phones it takes two lines, centred, rather than run under the contact rail. */
+    white-space: normal;
+    text-align: center;
   }
   .dv-badge,
   .dv-cue {
@@ -615,7 +620,7 @@
   }
   .dv-head {
     position: static;
-    padding-inline: var(--spacing-stage-edge);
+    padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   }
   .dv-slide {
     position: relative;
@@ -651,7 +656,7 @@
     block-size: auto;
     min-block-size: var(--stage-h);
     padding-block: calc(var(--stage-h) * var(--rise-top) + 3rem) 2rem;
-    padding-inline: var(--spacing-stage-edge);
+    padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   }
   .dv-copy {
     position: relative;
@@ -744,7 +749,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 0.4rem;
-    padding-inline: var(--spacing-stage-edge);
+    padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
     overflow: visible;
   }
   /* The chips read LTR (their words are English), but in Arabic they line up with the ticket on the right. */
@@ -754,7 +759,8 @@
 }
 @media (max-width: 767px) {
   .dv-slide {
-    padding: 1rem var(--spacing-stage-edge) 1.5rem;
+    padding-block: 1rem 1.5rem;
+    padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   }
   .dv-product img {
     block-size: 26svh;
@@ -922,7 +928,8 @@
       flex: 0 0 100%;
       block-size: 100%;
       opacity: 1;
-      padding: 6rem var(--spacing-stage-edge) 5.5rem;
+      padding-block: 6rem 5.5rem;
+      padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
       scroll-snap-align: none;
     }
     .dv-product {
@@ -957,7 +964,8 @@
     /* A phone's families: ticket, photograph, line and link in one column; the chips give way to the arrows. */
     .dv-slide {
       grid-template-rows: auto minmax(0, 1fr) auto;
-      padding: 4.25rem var(--spacing-stage-edge) 1.5rem;
+      padding-block: 4.25rem 1.5rem;
+      padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
     }
     .dv-product img {
       block-size: min(26svh, var(--native, 24rem));

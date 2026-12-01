@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { builtRoutes } from "../../src/lib/routes";
 import { CONTACT, CUSTOMER_REVIEWS, LIVE_AIMS, ZKTECO_AUTHORIZATION_CONFIRMED } from "../../src/lib/site";
 import catalogue from "../../content/products.json";
+import { isRetiredFamily } from "../../src/content/taxonomy";
 
 /*
  * The home page, direction 2 "Step inside the terminal" (CLAUDE.md → Design rules; rewritten for the new design on
@@ -9,7 +10,9 @@ import catalogue from "../../content/products.json";
  * places, software, the job ticket, the branches and the close, night and paper alternating.
  */
 
-const shown = catalogue.filter((p) => !("duplicateOf" in p && p.duplicateOf)).length;
+// The products the site shows: no duplicates, no retired family (POS, removed by the client on 1 Dec 2026).
+const live = catalogue.filter((p) => !("duplicateOf" in p && p.duplicateOf) && !isRetiredFamily(p.family));
+const shown = live.length;
 
 for (const locale of ["en", "ar"] as const) {
   const home = locale === "en" ? "/" : "/ar";
@@ -45,9 +48,7 @@ for (const locale of ["en", "ar"] as const) {
       .evaluateAll((links) =>
         links.map((link) => new URL((link as HTMLAnchorElement).href).pathname.replace(/^\/ar(?=\/|$)/, "") || "/"),
       );
-    const productPages = catalogue
-      .filter((p) => !("duplicateOf" in p && p.duplicateOf))
-      .map((p) => `/product/${p.slug}`);
+    const productPages = live.map((p) => `/product/${p.slug}`);
     const available = new Set([...builtRoutes().map((route) => route.path), ...productPages]);
     expect([...new Set(localLinks)].filter((path) => !available.has(path))).toEqual([]);
     const data = await page.locator('script[type="application/ld+json"]').textContent();
@@ -214,13 +215,13 @@ test.describe("keyboard", () => {
     await page.locator("body").click({ position: { x: 5, y: 300 } });
     await page.keyboard.press("PageDown");
     await expect(page.locator(".dv")).toHaveAttribute("data-inside", "", { timeout: 8000 });
-    await expect(page.locator(".dv-counter")).toHaveText("01 / 06");
+    await expect(page.locator(".dv-counter")).toHaveText("01 / 05");
     await page.waitForTimeout(1400);
     await page.keyboard.press("ArrowDown");
-    await expect(page.locator(".dv-counter")).toHaveText("02 / 06", { timeout: 8000 });
+    await expect(page.locator(".dv-counter")).toHaveText("02 / 05", { timeout: 8000 });
     await page.waitForTimeout(1400);
     await page.keyboard.press("ArrowUp");
-    await expect(page.locator(".dv-counter")).toHaveText("01 / 06", { timeout: 8000 });
+    await expect(page.locator(".dv-counter")).toHaveText("01 / 05", { timeout: 8000 });
     await page.waitForTimeout(1400);
     await page.keyboard.press("ArrowUp");
     await expect(page.locator(".dv")).not.toHaveAttribute("data-inside", { timeout: 8000 });
@@ -273,14 +274,14 @@ test.describe("phones and tablets", () => {
     await expect(page.locator(".dv-inside")).toBeHidden();
     // Scrolled into the second family's stretch: it is in front, and the counter and chips agree.
     await diveTo(page, 0.42);
-    await expect(page.locator(".dv-counter")).toHaveText("02 / 06");
+    await expect(page.locator(".dv-counter")).toHaveText("02 / 05");
     await expect(page.locator(".dv-chips button[aria-current='true']")).toHaveText("TIME");
     await expect(page.locator(".dv-slide").nth(1)).not.toHaveAttribute("inert");
     await expect(page.locator(".dv-slide").nth(1).locator(".dv-ticket")).toBeInViewport({ ratio: 0.9 });
     await expect(page.locator("#home-title")).toBeHidden();
     // The arrows move the scroll to the next family.
     await page.getByRole("button", { name: "Next" }).click();
-    await expect(page.locator(".dv-counter")).toHaveText("03 / 06", { timeout: 6000 });
+    await expect(page.locator(".dv-counter")).toHaveText("03 / 05", { timeout: 6000 });
     await expect(page.locator(".dv-slide").nth(2).locator(".dv-ticket")).toBeInViewport({ ratio: 0.9 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(section).not.toHaveAttribute("style", /.+/);
@@ -303,7 +304,7 @@ test.describe("phones and tablets", () => {
     });
     const y = await page.evaluate(() => scrollY);
     await page.getByRole("button", { name: "Next" }).click();
-    await expect(page.locator(".dv-counter")).toHaveText("02 / 06");
+    await expect(page.locator(".dv-counter")).toHaveText("02 / 05");
     await expect(page.locator(".dv-chips button[aria-current='true']")).toHaveText("TIME");
     expect(await page.evaluate(() => scrollY)).toBe(y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

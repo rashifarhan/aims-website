@@ -43,7 +43,8 @@
 }
 .ps[data-side] .ps-copy {
   order: 2;
-  margin: 2rem var(--spacing-stage-edge) 2.5rem;
+  margin-block: 2rem 2.5rem;
+  margin-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
 }
 .ps[data-side] .ps-inside {
   order: 3;
@@ -74,7 +75,7 @@
   /* The edges are tracks, so the copy starts on the header's content edge (a margin's % would read the cell's width). */
   .ps[data-side] .ps-stage {
     display: grid;
-    grid-template-columns: var(--spacing-stage-edge) minmax(0, 34rem) 4rem minmax(0, 1fr) var(--spacing-stage-edge);
+    grid-template-columns: var(--spacing-stage-edge) minmax(0, 34rem) 4rem minmax(0, 1fr) var(--spacing-stage-edge-end);
     grid-template-rows: minmax(min(var(--stage-h), calc(var(--rise-h) + 12rem)), auto) auto;
     align-items: center;
   }
@@ -115,7 +116,7 @@
   /* The plate stands in front of the word, like every stage's product; the copy is clear of it at the start. */
   .ps[data-plate] .ps-rise {
     z-index: 3;
-    inset-inline: auto var(--spacing-stage-edge);
+    inset-inline: auto var(--spacing-stage-edge-end);
     margin-inline: 0;
   }
 }
@@ -212,7 +213,8 @@
   }
   .ps[data-plate] .ps-copy {
     order: 2;
-    margin: 1.75rem var(--spacing-stage-edge) 2.5rem;
+    margin-block: 1.75rem 2.5rem;
+    margin-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   }
   .ps[data-plate] .ps-inside {
     order: 3;

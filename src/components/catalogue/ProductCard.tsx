@@ -94,7 +94,7 @@ export function ProductCard({ card, href, subtitle, labels, compare, preset, eag
               // the row wraps under its label and, in Arabic, lines up with the card's end edge (Design Doc 13).
               <div key={f.label} dir="ltr" lang="en" className="flex flex-wrap gap-x-1.5 rtl:justify-end">
                 <dt className="text-ink-600">{f.label}</dt>
-                <dd className="min-w-0 font-medium text-ink tabular-nums rtl:text-end">{f.value}</dd>
+                <dd className="min-w-0 font-medium wrap-anywhere text-ink tabular-nums rtl:text-end">{f.value}</dd>
               </div>
             ))}
           </dl>

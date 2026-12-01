@@ -231,6 +231,17 @@
   --color-family-door-hardware: #32453c;
 }
 
+/*
+ * The inline-end edge keeps clear of the contact rail (shell/contact-rail.css; client, 1 Dec 2026: text never sits
+ * under it): the rail's footprint plus a 0.5rem gap (inset 0.5rem + 2.75rem round; 1rem + 3.25rem from 1024px),
+ * wherever that is wider than the gutter or the centred margin. "static", because only plain CSS reads them.
+ */
+@theme static {
+  --rail-space: 3.75rem;
+  --page-gutter-end: max(var(--page-gutter), var(--rail-space));
+  --spacing-stage-edge-end: max(var(--page-gutter-end), (100% - var(--container-page)) / 2 + var(--page-gutter));
+}
+
 /* One grid for the shell and every page; mobile gutters are 24px. Named `wrap` because the design-taste-frontend
    skill's checker measures content edges from that class (its container contract): the box itself is the content
    line, so the gutter is margin outside it, not padding inside it (layout-v4.md 2, SR-6 "one container"). */
@@ -238,16 +249,21 @@
    finds, and a stale build cache on Vercel kept the old scan (it still emitted `page-container`), so production
    shipped without `.wrap` and every page lost its margins (23 Nov 2026). A plain rule is always emitted. */
 @layer utilities {
+  /* The same edges as the stages: centred on wide screens; the end edge clears the contact rail. */
   .wrap {
-    width: calc(100% - 2 * var(--page-gutter));
-    max-width: calc(var(--container-page) - 2 * var(--page-gutter));
-    margin-inline: auto;
+    width: calc(100% - var(--spacing-stage-edge) - var(--spacing-stage-edge-end));
+    margin-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   }
 }
 
 @media (min-width: 640px) {
   :root {
     --page-gutter: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --rail-space: 4.75rem;
   }
 }
 
@@ -263,6 +279,15 @@
   li,
   dd {
     text-wrap: pretty;
+  }
+  /* At 320px the column beside the contact rail is 236px: a long heading word hyphenates rather than run under it. */
+  @media (max-width: 359px) {
+    h1,
+    h2,
+    h3 {
+      hyphens: auto;
+      overflow-wrap: break-word;
+    }
   }
   html {
     -webkit-text-size-adjust: 100%;

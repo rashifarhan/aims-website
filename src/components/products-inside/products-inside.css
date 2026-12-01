@@ -57,7 +57,7 @@
 .ps-shown {
   position: absolute;
   z-index: 4;
-  inset-inline-end: var(--spacing-stage-edge);
+  inset-inline-end: var(--spacing-stage-edge-end);
   inset-block-start: 1rem;
   margin: 0;
 }
@@ -74,7 +74,7 @@
 .ps-copy {
   position: absolute;
   z-index: 4;
-  inset-inline: var(--spacing-stage-edge);
+  inset-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   inset-block-end: 1.75rem;
   max-inline-size: 32rem;
 }
@@ -141,7 +141,8 @@
   grid-template-rows: auto 1fr auto;
   gap: 1.5rem;
   min-block-size: 100%;
-  padding: 2.5rem var(--spacing-stage-edge) 3rem;
+  padding-block: 2.5rem 3rem;
+  padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   color: var(--color-word);
   background: radial-gradient(80% 90% at 70% 40%, var(--color-stage-screen), var(--color-stage-900));
 }
@@ -241,7 +242,7 @@
     --fit-w: 50vw;
   }
   .ps[data-wide] .ps-rise {
-    inset-inline: auto var(--spacing-stage-edge);
+    inset-inline: auto var(--spacing-stage-edge-end);
     margin-inline: 0;
   }
   .ps-glass {
@@ -333,7 +334,8 @@
 
 /* The close on night. */
 .pc {
-  padding: 5rem var(--spacing-stage-edge) 0;
+  padding-block: 5rem 0;
+  padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   overflow: clip;
 }
 .pc-copy {

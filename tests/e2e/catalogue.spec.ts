@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { restMotion } from "./rest";
 import products from "../../content/products.json";
+import { isRetiredFamily } from "../../src/content/taxonomy";
 
 const quoteLines = (page: Page) =>
   page.evaluate(
@@ -191,11 +192,15 @@ test.describe("filters", () => {
 });
 
 test.describe("product pages", () => {
-  test("every live product page returns 200; duplicates 301 to the canonical", async ({ request, isMobile }) => {
+  test("every live product page returns 200; duplicates and POS products 301", async ({ request, isMobile }) => {
     test.skip(isMobile, "one pass is enough");
-    for (const p of products as { slug: string; duplicateOf?: string }[]) {
+    for (const p of products as { slug: string; family: string; duplicateOf?: string }[]) {
       const res = await request.get(`/product/${p.slug}`, { maxRedirects: 0 });
-      if (p.duplicateOf) {
+      // POS products left the site (client, 1 Dec 2026): their pages 301 to the catalogue.
+      if (isRetiredFamily(p.family) && !p.duplicateOf) {
+        expect(res.status(), p.slug).toBe(301);
+        expect(new URL(res.headers().location ?? "", "http://x").pathname, p.slug).toBe("/products");
+      } else if (p.duplicateOf) {
         expect(res.status(), p.slug).toBe(301);
         expect(res.headers().location, p.slug).toContain(`/product/${p.duplicateOf}`);
       } else expect(res.status(), p.slug).toBe(200);
@@ -234,12 +239,12 @@ test.describe("pagination and sort", () => {
   test("12 products a page; Next shows the next 12 and Back returns to page 1", async ({ page }) => {
     await page.goto("/products", { waitUntil: "load" });
     await expect(cards(page)).toHaveCount(12);
-    await expect(pagination(page).getByText("Showing 1–12 of 159")).toBeVisible();
+    await expect(pagination(page).getByText("Showing 1–12 of 153")).toBeVisible();
     const first = await slugs(page, 12);
 
     await pagination(page).getByRole("link", { name: "Next" }).click();
     await expect(page).toHaveURL(/page=2/);
-    await expect(pagination(page).getByText("Showing 13–24 of 159")).toBeVisible();
+    await expect(pagination(page).getByText("Showing 13–24 of 153")).toBeVisible();
     expect(await slugs(page, 12)).not.toEqual(first);
 
     await page.goBack();
@@ -249,9 +254,10 @@ test.describe("pagination and sort", () => {
 
   test("a page past the end clamps to the last page", async ({ page }) => {
     await page.goto("/products?page=99", { waitUntil: "load" });
-    await expect(pagination(page).getByText("Showing 157–159 of 159")).toBeVisible();
-    await expect(cards(page)).toHaveCount(3);
-    await expect(page).toHaveURL(/page=14/);
+    // 153 products since POS left (client, 1 Dec 2026): 13 pages, the last holding 9.
+    await expect(pagination(page).getByText("Showing 145–153 of 153")).toBeVisible();
+    await expect(cards(page)).toHaveCount(9);
+    await expect(page).toHaveURL(/page=13/);
   });
 
   test("searching from page 3 lands on page 1 with results", async ({ page }) => {
@@ -283,8 +289,8 @@ test.describe("pagination and sort", () => {
       await page.getByLabel("Sort").selectOption("name");
       await expect(page).toHaveURL(/sort=name/, { timeout: 1000 });
     }).toPass();
-    const expected = (products as { slug: string; name: string; duplicateOf?: string }[])
-      .filter((p) => !p.duplicateOf)
+    const expected = (products as { slug: string; name: string; family: string; duplicateOf?: string }[])
+      .filter((p) => !p.duplicateOf && !isRetiredFamily(p.family))
       .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
       .slice(0, 3)
       .map((p) => p.slug);

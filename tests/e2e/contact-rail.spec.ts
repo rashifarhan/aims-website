@@ -31,7 +31,8 @@ test("sits on the end edge, mirrored in Arabic, with 44px targets", async ({ pag
   ] as const) {
     await page.goto(path, { waitUntil: "load" });
     const width = page.viewportSize()?.width ?? 0;
-    const links = rail(page).getByRole("link");
+    // The Arabic page names the rail in Arabic, so find it by its class here.
+    const links = page.locator(".contact-rail a");
     await expect(links).toHaveCount(3);
     for (const box of await links.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))) {
       expect(box.width).toBeGreaterThanOrEqual(44);
@@ -41,3 +42,34 @@ test("sits on the end edge, mirrored in Arabic, with 44px targets", async ({ pag
     }
   }
 });
+
+// Client, 1 Dec 2026: text never sits under the rail. The page column ends before it (globals.css --rail-space), so
+// no text in the viewport's width crosses the rail's column, whatever the scroll position.
+for (const path of ["/", "/ar", "/product/f18", "/products", "/solutions", "/contact"]) {
+  test(`no text runs under the rail on ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path, { waitUntil: "load" });
+    const under = await page.evaluate(() => {
+      const rail = document.querySelector(".contact-rail")?.getBoundingClientRect();
+      if (!rail) return ["no rail"];
+      const rtl = document.documentElement.dir === "rtl";
+      const hits: string[] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const el = node.parentElement;
+        if (!node.textContent?.trim() || !el) continue;
+        // The header sits above the rail; decorative giant words are art behind the product, not text to read.
+        if (el.closest("header, .contact-rail, dialog, .sr-only, [aria-hidden='true'], [inert]")) continue;
+        if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const box of range.getClientRects()) {
+          if (box.width < 1 || box.left < 0 || box.right > innerWidth) continue;
+          if (rtl ? box.left < rail.right : box.right > rail.left) hits.push(node.textContent.trim().slice(0, 40));
+        }
+      }
+      return hits;
+    });
+    expect(under).toEqual([]);
+  });
+}

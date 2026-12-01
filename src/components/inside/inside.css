@@ -25,7 +25,8 @@
 /* A section is one screen tall at 1440×900 (one idea per screen), its content on the stage edges. */
 .in-section {
   min-height: calc(100svh - 4.5rem);
-  padding: clamp(3rem, 7vh, 5rem) var(--spacing-stage-edge);
+  padding-block: clamp(3rem, 7vh, 5rem);
+  padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   display: grid;
   align-content: center;
 }
@@ -254,6 +255,8 @@
 }
 .in-ticket-rows > div {
   display: flex;
+  /* A long label lets its value drop to the next line (still at the end) rather than run past the ticket. */
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   padding-block: 0.6rem;
@@ -263,7 +266,10 @@
   flex: none;
 }
 .in-ticket-rows dd {
+  min-inline-size: 0;
   margin: 0;
+  margin-inline-start: auto;
+  overflow-wrap: anywhere;
   text-align: end;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
