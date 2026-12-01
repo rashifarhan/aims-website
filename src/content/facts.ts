@@ -41,7 +41,6 @@ export const FACT_LABELS: Record<FamilySlug, string[]> = {
     "Power supply",
     "Material",
   ],
-  pos: ["Operating system", "Display", "Touch screen", "Processor", "CPU", "System memory", "Memory"],
 };
 
 /**

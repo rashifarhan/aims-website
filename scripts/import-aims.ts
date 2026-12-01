@@ -25,7 +25,7 @@ import {
   CATEGORY_TO_FAMILY,
   OLD_CATEGORIES,
   SWCATEGORY_TO_TYPE,
-  type FamilySlug,
+  type ImportedFamily,
   type SoftwareType,
 } from "../src/content/taxonomy";
 import {
@@ -205,7 +205,7 @@ function tableSpecs($: cheerio.CheerioAPI, root: string) {
 }
 
 type RawProduct = Omit<Product, "images" | "family"> & {
-  family: FamilySlug | null;
+  family: ImportedFamily | null;
   imageUrls: string[];
 };
 
@@ -256,7 +256,7 @@ function parseProduct(slug: string, html: string, categories: string[]): RawProd
 
   const brochure = $('a[href*="/product/brochure/"]').first().attr("href");
   const brand = deriveBrand(rawName, categories);
-  const family = categories.map((c) => CATEGORY_TO_FAMILY[c]).find((f): f is FamilySlug => !!f) ?? null;
+  const family = categories.map((c) => CATEGORY_TO_FAMILY[c]).find((f): f is ImportedFamily => !!f) ?? null;
 
   return {
     slug,

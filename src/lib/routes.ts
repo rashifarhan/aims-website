@@ -1,14 +1,15 @@
 /**
- * Route registry: the 35 designed routes from Master Plan v2.0 ch. 12.
+ * Route registry: the designed routes from Master Plan v2.0 ch. 12, less the
+ * POS pages the client removed on 1 Dec 2026 (they 301 to /products).
  *
  * `status` drives CI: every "built" route must return 200 and pass axe;
  * navigation may only link to built routes, valid filtered states, or an
  * explicit external link. Flip a route to "built" in the same commit that
  * adds its page.
  *
- * Product pages are generated for all 159 live products from one template
- * (review decision 6); the six product entries below are the ones reviewed
- * by hand. Listings for all six families exist (three were added in the
+ * Product pages are generated for every live product from one template
+ * (review decision 6); the product entries below are the ones reviewed
+ * by hand. Listings for all five families exist (some were added in the
  * build because the Products menu links every family).
  */
 
@@ -115,7 +116,6 @@ export const ROUTES: RouteEntry[] = [
     status: "built",
   },
   { path: "/solutions/door-locks", title: "Door locks", template: "T3 Solution", priority: "P1", status: "built" },
-  { path: "/solutions/pos", title: "POS systems", template: "T3 Solution", priority: "P1", status: "built" },
 
   // Listings
   {
@@ -132,7 +132,7 @@ export const ROUTES: RouteEntry[] = [
     priority: "P1",
     status: "built",
   },
-  // Added in the build: same template; the Products menu links all six families.
+  // Added in the build: same template; the Products menu links all five families.
   {
     path: "/products/access-control",
     title: "Access control products",
@@ -147,7 +147,6 @@ export const ROUTES: RouteEntry[] = [
     priority: "P1",
     status: "built",
   },
-  { path: "/products/pos", title: "POS systems", template: "T4 Listing", priority: "P2", status: "built" },
   // Review decision 3: compare as its own page, so Back returns to the same results.
   { path: "/products/compare", title: "Compare products", template: "T4 Listing", priority: "P0", status: "built" },
   {
@@ -182,7 +181,6 @@ export const ROUTES: RouteEntry[] = [
     status: "built",
   },
   { path: "/product/al-m280", title: "Alpha AL-M280", template: "T5 Product", priority: "P1", status: "built" },
-  { path: "/product/zkaio1000", title: "ZKTeco ZKAIO1000", template: "T5 Product", priority: "P2", status: "built" },
 
   // Software (URLs unchanged)
   { path: "/software/biotime-9-5", title: "BioTime 9.5", template: "T6 Software", priority: "P0", status: "built" },

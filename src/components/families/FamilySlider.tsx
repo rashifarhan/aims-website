@@ -23,7 +23,7 @@ export type SliderLabels = {
 
 /**
  * The home hero, direction 3's family slider (CLAUDE.md → Design rules; MotionSites "Smoothie Slider"). Server
- * render and reduced motion: the six families stand as six full-screen floods, one after another, every one readable.
+ * render and reduced motion: the five families stand as five full-screen floods, one after another, every one readable.
  * With motion and a mouse or trackpad, the scroll engine (stageMotion.ts, loaded lazily) pins the section and the
  * scroll moves from family to family; on touch screens the floods become a swipe carousel (swipeStage.ts). The tabs,
  * the arrows and ← → move to a family; on the pinned stage ↑ ↓, Page Up/Down and Space step too. Nothing runs on a

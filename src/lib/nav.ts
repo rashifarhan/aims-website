@@ -5,7 +5,7 @@
  */
 import { FAMILIES, type FamilySlug } from "@/content/taxonomy";
 
-export const SOLUTIONS = ["time-attendance", "access-control", "entrance-parking", "door-locks", "pos"] as const;
+export const SOLUTIONS = ["time-attendance", "access-control", "entrance-parking", "door-locks"] as const;
 export type SolutionSlug = (typeof SOLUTIONS)[number];
 
 export const familyPath = (slug: FamilySlug) => `/products/${slug}`;

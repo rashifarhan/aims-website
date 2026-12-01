@@ -10,8 +10,9 @@ describe("preview navigation", () => {
   it("keeps catalogue paths and URL state unchanged", () => {
     expect(navigationHref("/ar/products?verify=face")).toBe("/ar/products?verify=face");
   });
-  it("keeps the hub and all five built solution pages local", () => {
-    for (const slug of ["time-attendance", "access-control", "entrance-parking", "door-locks", "pos"])
+  // Four since the client removed POS (1 Dec 2026).
+  it("keeps the hub and all four built solution pages local", () => {
+    for (const slug of ["time-attendance", "access-control", "entrance-parking", "door-locks"])
       expect(navigationHref(`/ar/solutions/${slug}`)).toBe(`/ar/solutions/${slug}`);
     expect(navigationHref("/solutions")).toBe("/solutions");
     expect(navigationHref("/ar/solutions")).toBe("/ar/solutions");

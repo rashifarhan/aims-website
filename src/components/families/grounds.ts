@@ -7,5 +7,4 @@ export const FAMILY_GROUND: Record<FamilySlug, string> = {
   "entrance-control": "var(--color-ground-entry)",
   "door-locks": "var(--color-ground-locks)",
   "door-hardware": "var(--color-ground-parts)",
-  pos: "var(--color-ground-pos)",
 };

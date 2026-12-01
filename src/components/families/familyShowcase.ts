@@ -2,7 +2,7 @@ import type { FamilySlug } from "@/content/taxonomy";
 import { FAMILY_GROUND } from "./grounds";
 
 /**
- * The six product families as direction 3 stages them (CLAUDE.md → Design rules; after MotionSites "Smoothie
+ * The five product families as direction 3 stages them (POS left the site, client 1 Dec 2026) (CLAUDE.md → Design rules; after MotionSites "Smoothie
  * Slider"), access control first and time attendance second at the client's request: one giant word, one ground
  * token, AIMS's own photograph of a real model in that family (cut out of its white studio background,
  * public/images/cutouts) and real accessories that float around it. Names, summaries, counts and range lines come
@@ -34,7 +34,6 @@ const MAG = c("al-280d-led-electric-magnetic-door-lock-model", 728, 440);
 const PANEL = c("inbio-pro-260", 753, 506);
 const BARRIER = c("zkteco-barrier-gates-bgm-1060", 816, 290);
 const HOTEL = c("zkteco-lh6500-door-lock", 409, 717);
-const POS2 = c("zk1515-series", 1071, 1200);
 
 /* Positions are in the 1440 × 900 design frame. The headline owns the top-left corner (x < 460, y < 330), so no
    piece sits there. Depth sets how far a piece drifts with the pointer. */
@@ -133,8 +132,9 @@ export const FAMILY_SHOW: FamilyShow[] = [
   },
   {
     slug: "door-hardware",
-    word: "PARTS",
-    wordEm: 4.266,
+    // "Parts" became "Accessories" (client feedback, 1 Dec 2026); measured the same way as the other words.
+    word: "ACCESSORIES",
+    wordEm: 9.119,
     ground: FAMILY_GROUND["door-hardware"],
     hero: {
       ...c("al-280d-led-electric-magnetic-door-lock-model", 728, 440),
@@ -152,29 +152,6 @@ export const FAMILY_SHOW: FamilyShow[] = [
       { img: MAG, x: 980, y: 630, width: 210, rotate: -10, depth: 0.7 },
       { img: EXIT, x: -20, y: 620, width: 230, rotate: 16, depth: 1.4, blur: true },
       { img: READER, x: 1290, y: 40, width: 170, rotate: -12, depth: 1.3, blur: true },
-    ],
-  },
-  {
-    slug: "pos",
-    word: "POS",
-    wordEm: 2.65,
-    ground: FAMILY_GROUND["pos"],
-    hero: {
-      ...c("zkaio1000", 442, 559),
-      model: "ZKAIO1000",
-      productSlug: "zkaio1000",
-      x: 540,
-      y: 220,
-      width: 360,
-    },
-    tileWidth: 36,
-    bits: [
-      { img: POS2, x: 290, y: 330, width: 150, rotate: -10, depth: 0.6 },
-      { img: CARD, x: 1030, y: 230, width: 150, rotate: 12, depth: 0.8 },
-      { img: READER, x: 300, y: 580, width: 105, rotate: -8, depth: 0.5 },
-      { img: POS2, x: 1010, y: 600, width: 160, rotate: 10, depth: 0.7 },
-      { img: CARD, x: -40, y: 640, width: 280, rotate: 18, depth: 1.4, blur: true },
-      { img: POS2, x: 1290, y: 40, width: 170, rotate: -12, depth: 1.3, blur: true },
     ],
   },
 ];

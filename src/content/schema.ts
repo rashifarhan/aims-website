@@ -1,7 +1,9 @@
 import { z } from "zod";
-import { FAMILIES, SOFTWARE_TYPES } from "./taxonomy";
+import { FAMILIES, RETIRED_FAMILIES, SOFTWARE_TYPES } from "./taxonomy";
 
-const familySlugs = FAMILIES.map((f) => f.slug) as [string, ...string[]];
+// Retired families still validate, so the import keeps generating them; src/content/catalogue.ts drops them.
+const importedFamilies: string[] = [...FAMILIES.map((f) => f.slug), ...RETIRED_FAMILIES];
+const familySlugs = importedFamilies as [string, ...string[]];
 
 export const METHODS = ["face", "palm", "fingerprint", "card", "qr", "pin", "mobile"] as const;
 export const CONNECTIVITY = ["tcp-ip", "wifi", "4g", "poe", "rs485", "usb", "wiegand", "bluetooth"] as const;

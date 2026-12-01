@@ -76,6 +76,24 @@ serves.
 in the commit that adds its page. From then on the e2e suite requires it to return 200, have one `h1`, allow zoom,
 and pass axe with zero violations.
 
+### Client feedback, 1 Dec 2026: Accessories, no POS, the contact rail
+
+- **POS removed; the Master Plan's six families become five.** AIMS no longer sells POS systems. The `pos` family
+  left `FAMILIES` (`src/content/taxonomy.ts`) and with it the slider's POS slide (the counters read "/ 05"), the
+  menus, footer, tiles, filters, quick picks, sitemap, search, the solutions hub's site plan and `/solutions/pos`.
+  The import still assigns `pos` (listed as a retired family, so `content/*.json` stays generated);
+  `src/content/catalogue.ts` drops those six products. `/solutions/pos`, `/products/pos`, each POS product page and
+  the old `/blog/zkteco--pos-point-of-sales` 301 straight to `/products` (`/ar/...` to `/ar/products`). The live
+  catalogue is 153 products. AIMS's POS blog articles keep their URLs and now lead to the solutions hub.
+- **"Parts" is "Accessories".** The door-hardware slide's giant word is ACCESSORIES (`wordEm` 9.119, measured like the
+  others); the slug, URLs and the "Door hardware" tab label are unchanged.
+- **A contact rail on every page, from the first screen** (`shell/ContactRail.tsx`), as on aimsuae.me: WhatsApp (with
+  a pre-filled message), the showroom line and email, fixed at the inline-end edge and centred vertically. This
+  overrides Design Doc 6 ("no floating button in the first screen") by client decision, and replaces the earlier
+  floating WhatsApp/call buttons that waited for the first scroll. The links still go through the preview notice
+  (Plan risk R5) until `NEXT_PUBLIC_LIVE_CONTACT=true`; in production they open WhatsApp, the dialler or the mail app
+  in one tap.
+
 ### Direction 3: product family slider, home page (branch `claude/direction-3-families`, 27 Nov 2026)
 
 The design rules are in `CLAUDE.md` → Design rules (approved by the owner with the home mockups, 27 Nov 2026).

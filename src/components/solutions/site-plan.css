@@ -63,8 +63,7 @@
   .hs-ring,
 .hs-site:has(.hs-link[data-point="access-control"]:is(:hover, :focus-visible)) [data-point="access-control"] .hs-ring,
 .hs-site:has(.hs-link[data-point="time-attendance"]:is(:hover, :focus-visible)) [data-point="time-attendance"] .hs-ring,
-.hs-site:has(.hs-link[data-point="door-locks"]:is(:hover, :focus-visible)) [data-point="door-locks"] .hs-ring,
-.hs-site:has(.hs-link[data-point="pos"]:is(:hover, :focus-visible)) [data-point="pos"] .hs-ring {
+.hs-site:has(.hs-link[data-point="door-locks"]:is(:hover, :focus-visible)) [data-point="door-locks"] .hs-ring {
   opacity: 1;
 }
 

@@ -93,6 +93,12 @@ test.describe("SEO guards", () => {
       ["/getaquote", "/quote"],
       ["/enquiry", "/contact"],
       ["/product/f18-1", "/product/f18"],
+      // POS is no longer sold (client, 1 Dec 2026): its pages and products go straight to the catalogue.
+      ["/solutions/pos", "/products"],
+      ["/ar/solutions/pos", "/ar/products"],
+      ["/products/pos", "/products"],
+      ["/product/zkaio1000", "/products"],
+      ["/blog/zkteco--pos-point-of-sales", "/products"],
     ];
     for (const [from, to] of cases) {
       const res = await request.get(from, { maxRedirects: 0 });

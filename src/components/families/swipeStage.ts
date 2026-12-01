@@ -1,6 +1,6 @@
 /**
  * The family slider on touch screens (CLAUDE.md → Design rules → Motion; owner, 28 Nov 2026: the pinned scroll did
- * not perform on phones). Nothing pins and nothing takes over the page's scroll: the hero is one screen, and the six
+ * not perform on phones). Nothing pins and nothing takes over the page's scroll: the hero is one screen, and the five
  * floods sit side by side in a native scroll-snap carousel, one family per swipe. Scrolling runs on the browser's
  * own thread; this reads where the carousel is once a frame, moves each flood's layers by their depth (only
  * transform), keeps the hidden families inert and moves the carousel for the tabs, arrows and keys. No GSAP and no

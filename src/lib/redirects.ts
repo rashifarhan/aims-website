@@ -4,7 +4,7 @@
  * Consumed by next.config.ts and tested in redirects.test.ts.
  */
 import products from "../../content/products.json";
-import { OLD_CATEGORIES, SWCATEGORY_TO_TYPE, categoryRedirectTarget } from "../content/taxonomy";
+import { OLD_CATEGORIES, SWCATEGORY_TO_TYPE, categoryRedirectTarget, isRetiredFamily } from "../content/taxonomy";
 
 /** 301 (not Next's default 308) to match the plan and legacy clients. */
 export type Redirect = { source: string; destination: string; statusCode: 301 };
@@ -28,7 +28,16 @@ export function buildRedirects(): Redirect[] {
     r("/faq", "/support#faq"),
     r("/zkteco-warranty-policy", "/support#warranty"),
 
-    // 16 overlapping categories → 6 families (or a filtered view)
+    // POS is no longer sold (client, 1 Dec 2026): its pages and every POS product go to the catalogue, in both languages.
+    r("/solutions/pos", "/products"),
+    r("/ar/solutions/pos", "/ar/products"),
+    r("/products/pos", "/products"),
+    r("/ar/products/pos", "/ar/products"),
+    ...(products as { slug: string; family: string }[])
+      .filter((p) => isRetiredFamily(p.family))
+      .flatMap((p) => [r(`/product/${p.slug}`, "/products"), r(`/ar/product/${p.slug}`, "/ar/products")]),
+
+    // 16 overlapping categories → 5 families (or a filtered view)
     ...OLD_CATEGORIES.map((slug) => r(`/category/${slug}`, categoryRedirectTarget(slug))),
 
     // Software categories → Download Centre filter
@@ -50,7 +59,7 @@ export function buildRedirects(): Redirect[] {
     r("/blog/notus", "/products/entrance-control"),
     r("/blog/zk-teco--abu-dhabi", "/locations"),
     r("/blog/zkteco--mars", "/products/entrance-control"),
-    r("/blog/zkteco--pos-point-of-sales", "/solutions/pos"),
+    r("/blog/zkteco--pos-point-of-sales", "/products"),
     r("/blog/zkteco--proface-x", "/product/proface-x"),
   ];
 }

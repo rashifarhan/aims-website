@@ -22,7 +22,8 @@ const card = (slug: string, patch: Partial<ProductCard>): ProductCard => ({
 const preset = (id: string) => QUICK_PICKS.find((p) => p.id === id)!.preset;
 
 describe("quick picks", () => {
-  it("lists the eight picks in the design-note order", () => {
+  // Seven since the client removed POS (1 Dec 2026): the POS pick went with its family.
+  it("lists the seven picks in the design-note order", () => {
     expect(QUICK_PICKS.map((p) => p.id)).toEqual([
       "face",
       "fingerprint",
@@ -31,7 +32,6 @@ describe("quick picks", () => {
       "panels",
       "smart",
       "hotel",
-      "pos",
     ]);
   });
 
@@ -44,7 +44,7 @@ describe("quick picks", () => {
       brand: "alpha",
       conn: "wifi",
       outdoor: "1",
-      family: "pos",
+      family: "door-locks",
     });
     const after = applyPreset(before, preset("turnstiles"));
     expect(after).toMatchObject({
@@ -61,8 +61,11 @@ describe("quick picks", () => {
     });
   });
 
-  it("the POS pick sets the family rather than a type", () => {
-    expect(applyPreset(parseFilters({}), preset("pos"))).toMatchObject({ family: "pos", type: [] });
+  it("a family preset sets the family rather than a type", () => {
+    expect(applyPreset(parseFilters({ type: "hotel" }), { family: "door-locks" })).toMatchObject({
+      family: "door-locks",
+      type: [],
+    });
   });
 
   it("isPresetActive is true right after applyPreset and false once another filter is added", () => {
@@ -77,13 +80,13 @@ describe("quick picks", () => {
     const cards = [
       card("a", { verify: ["face"], types: ["panel"] }),
       card("b", { verify: ["face", "fingerprint"] }),
-      card("c", { family: "pos", types: ["windows"] }),
+      card("c", { family: "door-locks", types: ["smart"] }),
     ];
     const counts = quickPickCounts(cards);
     expect(counts.get("face")).toBe(2);
     expect(counts.get("fingerprint")).toBe(1);
     expect(counts.get("panels")).toBe(1);
-    expect(counts.get("pos")).toBe(1);
+    expect(counts.get("smart")).toBe(1);
     expect(counts.get("hotel")).toBe(0);
   });
 });

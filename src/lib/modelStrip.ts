@@ -12,7 +12,7 @@ export const STRIP_SLUGS = [
   "bio-pro-sa20",
   "barrier-gates-bgm-1045",
   "al-m280",
-  "zkaio1000",
+  "zkteco-mars-b1200-double-swing-barrier-gate",
   "sface-lite",
   "bioface-b1",
   "iface900",

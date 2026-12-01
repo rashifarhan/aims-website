@@ -148,7 +148,7 @@ test("T3-based heroes share the AIMS entrance, the header edges and a whole prod
     "/ar/solutions/time-attendance",
     "/solutions/entrance-parking",
     "/solutions/door-locks",
-    "/ar/solutions/pos",
+    "/ar/solutions/door-locks",
     "/zkteco-distributor-in-oman",
     "/about",
   ]) {

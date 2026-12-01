@@ -31,7 +31,9 @@ describe("navigation model", () => {
     expect(fixed.filter((p) => !routePaths.has(p))).toEqual([]);
   });
 
-  it("family listings use the six family slugs", () => {
-    expect(FAMILY_SLUGS.map(familyPath)).toHaveLength(6);
+  // Five since the client removed POS (1 Dec 2026).
+  it("family listings use the five family slugs", () => {
+    expect(FAMILY_SLUGS.map(familyPath)).toHaveLength(5);
+    expect(FAMILY_SLUGS).not.toContain("pos");
   });
 });

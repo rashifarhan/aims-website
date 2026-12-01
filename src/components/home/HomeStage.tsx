@@ -2,7 +2,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { FamilySlider } from "@/components/families/FamilySlider";
 import { familySlides } from "@/components/families/familySlides";
 
-/** The home hero: the six family floods, access control first (CLAUDE.md → Design rules; client, 27 Nov 2026). */
+/** The home hero: the five family floods, access control first (CLAUDE.md → Design rules; client, 27 Nov 2026). */
 export async function HomeStage() {
   const t = await getDictionary();
   const locale = await getLocale();

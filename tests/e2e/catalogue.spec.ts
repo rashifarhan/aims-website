@@ -231,15 +231,16 @@ test.describe("pagination and sort", () => {
         n,
       );
 
+  // 153 products since the client removed the six POS models (1 Dec 2026).
   test("12 products a page; Next shows the next 12 and Back returns to page 1", async ({ page }) => {
     await page.goto("/products", { waitUntil: "load" });
     await expect(cards(page)).toHaveCount(12);
-    await expect(pagination(page).getByText("Showing 1–12 of 159")).toBeVisible();
+    await expect(pagination(page).getByText("Showing 1–12 of 153")).toBeVisible();
     const first = await slugs(page, 12);
 
     await pagination(page).getByRole("link", { name: "Next" }).click();
     await expect(page).toHaveURL(/page=2/);
-    await expect(pagination(page).getByText("Showing 13–24 of 159")).toBeVisible();
+    await expect(pagination(page).getByText("Showing 13–24 of 153")).toBeVisible();
     expect(await slugs(page, 12)).not.toEqual(first);
 
     await page.goBack();
@@ -249,9 +250,9 @@ test.describe("pagination and sort", () => {
 
   test("a page past the end clamps to the last page", async ({ page }) => {
     await page.goto("/products?page=99", { waitUntil: "load" });
-    await expect(pagination(page).getByText("Showing 157–159 of 159")).toBeVisible();
-    await expect(cards(page)).toHaveCount(3);
-    await expect(page).toHaveURL(/page=14/);
+    await expect(pagination(page).getByText("Showing 145–153 of 153")).toBeVisible();
+    await expect(cards(page)).toHaveCount(9);
+    await expect(page).toHaveURL(/page=13/);
   });
 
   test("searching from page 3 lands on page 1 with results", async ({ page }) => {

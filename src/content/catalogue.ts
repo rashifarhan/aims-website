@@ -2,10 +2,13 @@ import "server-only";
 import productsJson from "../../content/products.json";
 import softwareJson from "../../content/software.json";
 import type { Product, Software } from "./schema";
-import type { FamilySlug } from "./taxonomy";
+import { isRetiredFamily, type FamilySlug } from "./taxonomy";
 
-/** Typed access to the imported catalogue (validated at import time). */
-const all = productsJson as Product[];
+/**
+ * Typed access to the imported catalogue (validated at import time). Products in a retired family (POS, client
+ * 1 Dec 2026) are dropped here, so no listing, search, menu, sitemap or related list can show them; their URLs 301.
+ */
+const all = (productsJson as Product[]).filter((p) => !isRetiredFamily(p.family));
 const software = softwareJson as Software[];
 
 /** Products shown on the site: duplicates are hidden (they 301 to the canonical). */

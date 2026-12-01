@@ -16,7 +16,7 @@ import "@/components/families/flood.css";
 import "./catalogue.css";
 
 /**
- * The products hub and the family pages (direction 3). The hub opens on chalk with its heading, the search and the six
+ * The products hub and the family pages (direction 3). The hub opens on chalk with its heading, the search and the five
  * major categories, which filter the list in place; a family page opens on its own flood and ends on the next
  * family's. The interactive list reads the URL, so it sits in <Suspense>; the fallback is the same list unfiltered,
  * which is what crawlers and no-JS visitors get.

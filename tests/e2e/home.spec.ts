@@ -9,8 +9,9 @@ import catalogue from "../../content/products.json";
  * reading sections alternating chalk and family grounds, each previewing a header menu item and ending on its page.
  */
 
-const FAMILIES = ["access-control", "time-attendance", "entrance-control", "door-locks", "door-hardware", "pos"];
-const COUNTS = [34, 20, 29, 15, 55, 6];
+// Five families since the client removed POS (1 Dec 2026).
+const FAMILIES = ["access-control", "time-attendance", "entrance-control", "door-locks", "door-hardware"];
+const COUNTS = [34, 20, 29, 15, 55];
 
 for (const locale of ["en", "ar"] as const) {
   const home = locale === "en" ? "/" : "/ar";
@@ -25,7 +26,7 @@ for (const locale of ["en", "ar"] as const) {
     await expect(page.locator("html")).toHaveAttribute("dir", locale === "en" ? "ltr" : "rtl");
     // Every family tile links to its family page and reads its count from the catalogue.
     const tiles = main.locator("#families a.fam-tile");
-    await expect(tiles).toHaveCount(6);
+    await expect(tiles).toHaveCount(5);
     for (const [index, slug] of FAMILIES.entries()) {
       const tile = main.locator(`#families a.fam-tile[href="${prefix}/products/${slug}"]`);
       await expect(tile).toContainText(String(COUNTS[index]));
@@ -196,11 +197,13 @@ const stageState = (page: Page) =>
     inert: root.querySelectorAll(".fam-slide[inert]").length,
   }));
 
-test("reduced motion: the six families stand as six whole floods, nothing pinned, nothing moving", async ({ page }) => {
+test("reduced motion: the five families stand as five whole floods, nothing pinned, nothing moving", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const slides = page.locator(".fam-slide");
-  await expect(slides).toHaveCount(6);
+  await expect(slides).toHaveCount(5);
   expect(await stageState(page)).toEqual({ mode: null, shown: -1, inert: 0 });
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
   await expect(page.locator(".fam-tabs")).toHaveCount(0);
@@ -224,17 +227,17 @@ test("desktop: the stage pins and the scroll moves through the families in order
   test.skip(isMobile, "the desktop engine (Lenis on a fine pointer)");
   await page.goto("/", { waitUntil: "networkidle" });
   await expect.poll(async () => (await stageState(page)).mode).toBe("pinned");
-  expect(await stageState(page)).toEqual({ mode: "pinned", shown: 0, inert: 5 });
+  expect(await stageState(page)).toEqual({ mode: "pinned", shown: 0, inert: 4 });
   const tabs = page.getByRole("navigation", { name: /famil/i }).getByRole("button");
-  await expect(tabs).toHaveCount(6);
+  await expect(tabs).toHaveCount(5);
   await expect(tabs.first()).toHaveAttribute("aria-current", "true");
   // Each family owns one stretch of scroll; resting on it shows that family alone.
   const pin = await page.locator(".pin-spacer").evaluate((el) => ({
     start: el.getBoundingClientRect().top + scrollY,
     length: (el as HTMLElement).offsetHeight - innerHeight,
   }));
-  for (let k = 1; k < 6; k += 1) {
-    await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), pin.start + (pin.length * k) / stageUnits(6));
+  for (let k = 1; k < 5; k += 1) {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), pin.start + (pin.length * k) / stageUnits(5));
     await expect.poll(async () => (await stageState(page)).shown).toBe(k);
   }
   // Past the stage the page carries on to the figures.
@@ -246,26 +249,26 @@ test("desktop: tabs, arrows and the arrow keys jump the scroll to a family", asy
   test.skip(isMobile, "tabs and arrows are hidden on phones");
   await page.goto("/", { waitUntil: "networkidle" });
   await expect.poll(async () => (await stageState(page)).mode).toBe("pinned");
-  await page.getByRole("button", { name: "POS systems", exact: true }).click();
-  await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(5);
+  await page.getByRole("button", { name: "Door hardware", exact: true }).click();
+  await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(4);
   const before = await page.evaluate(() => scrollY);
   expect(before).toBeGreaterThan(0);
   // The arrow names the family it goes to, and the keys move one family at a time.
-  const previous = page.getByRole("button", { name: /Door hardware/ }).and(page.locator(".fam-arrow"));
+  const previous = page.getByRole("button", { name: /Smart & hotel locks/ }).and(page.locator(".fam-arrow"));
   await previous.click();
-  await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(4);
-  await page.keyboard.press("ArrowLeft");
   await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(3);
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(2);
   // ↑ ↓, Page Up/Down and Space step one family too (owner, 28 Nov 2026).
   await page.keyboard.press("ArrowUp");
-  await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(2);
+  await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(1);
   await page.keyboard.press("PageDown");
-  await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(3);
+  await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(2);
   // Focus never lands on a hidden family: only the shown slide's links are reachable.
   const reachable = await page
     .locator(".fam-slide:not([inert]) a")
     .evaluateAll((links) => links.map((a) => a.closest(".fam-slide")?.id));
-  expect(new Set(reachable)).toEqual(new Set(["family-door-locks"]));
+  expect(new Set(reachable)).toEqual(new Set(["family-entrance-control"]));
 });
 
 // Owner, 28 Nov 2026: on touch screens nothing pins. The hero is one screen and the families are a native swipe
@@ -274,7 +277,7 @@ test("phone: the families swipe one at a time and the page scrolls natively", as
   test.skip(!isMobile, "the touch engine");
   await page.goto("/", { waitUntil: "networkidle" });
   await expect.poll(async () => (await stageState(page)).mode).toBe("swipe");
-  expect(await stageState(page)).toEqual({ mode: "swipe", shown: 0, inert: 5 });
+  expect(await stageState(page)).toEqual({ mode: "swipe", shown: 0, inert: 4 });
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
   const cdp = await context.newCDPSession(page);
   const { width, height } = page.viewportSize() ?? { width: 390, height: 800 };

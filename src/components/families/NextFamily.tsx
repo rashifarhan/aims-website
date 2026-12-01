@@ -8,7 +8,7 @@ import { familySlides } from "./familySlides";
 import { FloodFrame } from "./FloodFrame";
 
 /**
- * The end of a family page: the next family's flood, so a buyer can walk the six families page by page the way the
+ * The end of a family page: the next family's flood, so a buyer can walk the five families page by page the way the
  * home slider walks them by scroll (CLAUDE.md → Design rules: floods and chalk alternate).
  */
 export async function NextFamily({ family }: { family: FamilySlug }) {

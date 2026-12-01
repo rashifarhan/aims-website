@@ -52,7 +52,6 @@ export function articleDate(iso: string, locale: Locale): string {
  * that ends on "access control" stays on entrance control. No match: the solutions hub.
  */
 const TOPICS: [RegExp, SolutionSlug][] = [
-  [/\bpos\b|point-of-sales/, "pos"],
   [/turnstile|speed-gates|gate-barriers|\bmars\b/, "entrance-parking"],
   [/time-attendance|\bm6\b/, "time-attendance"],
   [/access-control|rfid|fingerprint|facial|unauthorised-access/, "access-control"],

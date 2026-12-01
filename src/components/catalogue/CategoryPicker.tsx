@@ -25,7 +25,7 @@ type Props = {
 };
 
 /**
- * The hub's six major categories (owner, 27 Nov 2026: "pick a category and see the products under it"): a row of
+ * The hub's five major categories (owner, 27 Nov 2026: "pick a category and see the products under it"): a row of
  * family tiles that filter the list below in place. They are toggle buttons (`aria-pressed`), and the choice lives in
  * the URL (`?family=`), so Back and a shared link restore it. The family pages stay the categories' own URLs.
  */

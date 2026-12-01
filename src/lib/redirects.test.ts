@@ -45,6 +45,22 @@ describe("redirect map (AT-13)", () => {
     expect(redirects.find((r) => r.source === "/product/f18-1")?.destination).toBe("/product/f18");
   });
 
+  it("sends the removed POS pages and products to the catalogue in one hop (client, 1 Dec 2026)", () => {
+    const to = (source: string) => redirects.find((r) => r.source === source)?.destination;
+    expect(to("/solutions/pos")).toBe("/products");
+    expect(to("/ar/solutions/pos")).toBe("/ar/products");
+    expect(to("/products/pos")).toBe("/products");
+    expect(to("/ar/products/pos")).toBe("/ar/products");
+    expect(to("/blog/zkteco--pos-point-of-sales")).toBe("/products");
+    expect(to("/category/zkteco-pos")).toBe("/products");
+    const pos = (products as { slug: string; family: string }[]).filter((p) => p.family === "pos");
+    expect(pos.length).toBeGreaterThan(0);
+    for (const p of pos) {
+      expect(to(`/product/${p.slug}`)).toBe("/products");
+      expect(to(`/ar/product/${p.slug}`)).toBe("/ar/products");
+    }
+  });
+
   it("does not redirect product, software or location URLs that keep their address", () => {
     const kept = ROUTES.map((r) => r.path).filter((p) => /^\/(product|software)\/|^\/zkteco-/.test(p));
     expect(redirects.filter((r) => kept.includes(r.source))).toEqual([]);

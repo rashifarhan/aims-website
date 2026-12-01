@@ -6,7 +6,7 @@ import { FloodHead } from "@/components/families/FloodHead";
 import { FloodSection } from "@/components/families/FloodSection";
 import { familySlides } from "@/components/families/familySlides";
 
-/** The six families as tiles on chalk, each on its own ground and linking to its family page (Products menu). */
+/** The five families as tiles on chalk, each on its own ground and linking to its family page (Products menu). */
 export async function HomeFamilies() {
   const t = await getDictionary();
   const locale = await getLocale();

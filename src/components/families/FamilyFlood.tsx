@@ -14,7 +14,7 @@ import "./families.css";
 
 /**
  * A family page's opening (HANDOFF: "a family page opens on its own ground and word"): the family's flood as the home
- * slider shows it, still rather than pinned, with the page's breadcrumb and h1, the six families as links, the
+ * slider shows it, still rather than pinned, with the page's breadcrumb and h1, the five families as links, the
  * neighbouring families on the circle arrows and the model count leading down to the list.
  */
 export async function FamilyFlood({ family }: { family: FamilySlug }) {

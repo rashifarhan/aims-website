@@ -24,7 +24,7 @@ export const HERO_SETS = {
   company: [
     { slug: "zkteco-iface-990-plus", ...HERO },
     { slug: "zkteco-tl700-fingerprint-smart-door-lock", ...FRONT_START },
-    { slug: "zkaio1000", ...FRONT_END },
+    { slug: "zkteco-mars-b1200-double-swing-barrier-gate", ...FRONT_END },
   ],
   // The showroom and the offices: what a visitor sees and what ships from them.
   offices: [

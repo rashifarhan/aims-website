@@ -3,7 +3,7 @@
     "siteName": "AIMS Security Systems",
     "titleTemplate": "%s | AIMS Security Systems",
     "defaultTitle": "AIMS Security Systems | Access control & time attendance in the UAE",
-    "defaultDescription": "ZKTeco access control, time attendance, entrance control and POS systems, supplied and installed across the UAE by AIMS Security Systems Trading LLC."
+    "defaultDescription": "ZKTeco access control, time attendance, entrance control and door locks, supplied and installed across the UAE by AIMS Security Systems Trading LLC."
   },
   "nav": {
     "products": "Products",
@@ -84,10 +84,6 @@
     "door-hardware": {
       "name": "Door hardware",
       "summary": "EM locks, exit buttons, cards, power"
-    },
-    "pos": {
-      "name": "POS systems",
-      "summary": "Windows and Android POS terminals"
     }
   },
   "solutions": {
@@ -106,10 +102,6 @@
     "door-locks": {
       "name": "Door locks",
       "summary": "Homes, offices and hotels"
-    },
-    "pos": {
-      "name": "POS systems",
-      "summary": "Restaurants and retail"
     }
   },
   "footer": {
@@ -187,8 +179,7 @@
       "parking": "Parking barriers",
       "panels": "Control panels",
       "smart": "Smart locks",
-      "hotel": "Hotel locks",
-      "pos": "POS terminals"
+      "hotel": "Hotel locks"
     },
     "clearAll": "Clear all",
     "closeFilters": "Close filters",
@@ -206,9 +197,7 @@
       "pedestrian": "Turnstiles & gates",
       "parking": "Parking barriers",
       "smart": "Smart locks",
-      "hotel": "Hotel locks",
-      "windows": "Windows POS",
-      "android": "Android POS"
+      "hotel": "Hotel locks"
     },
     "verify": {
       "face": "Face",
@@ -333,8 +322,8 @@
     "metaTitle": "ZKTeco Distributor in Dubai & UAE",
     "metaDescription": "ZKTeco distributor in Dubai and Abu Dhabi: time attendance machines, face recognition attendance, access control systems, turnstiles, gates and BioTime software.",
     "families": {
-      "heading": "{count} models in six product families",
-      "lead": "ZKTeco biometric devices and Alpha hardware: time attendance machines, access control readers and controllers, locks, turnstiles and POS, each with its published specifications.",
+      "heading": "{count} models in five product families",
+      "lead": "ZKTeco biometric devices and Alpha hardware: time attendance machines, access control readers and controllers, locks and turnstiles, each with its published specifications.",
       "count": "products",
       "all": "See all products"
     },
@@ -503,8 +492,7 @@
         "time-attendance": "Face · fingerprint · card",
         "entrance-control": "Turnstiles · swing barriers · parking barriers",
         "door-locks": "Smart locks · hotel locks",
-        "door-hardware": "EM locks · exit buttons · readers",
-        "pos": "All-in-one and Android POS terminals"
+        "door-hardware": "EM locks · exit buttons · readers"
       }
     }
   },
@@ -519,7 +507,7 @@
   },
   "solutionsHub": {
     "metaTitle": "Solutions for your business",
-    "metaDescription": "Explore AIMS systems for time attendance, access control, entrances, door locks and POS. Start with your needs and browse the relevant products.",
+    "metaDescription": "Explore AIMS systems for time attendance, access control, entrances and door locks. Start with your needs and browse the relevant products.",
     "title": "Start with what you need.",
     "lead": "From recording working hours to managing who comes through the door. Find the right starting point for your site.",
     "components": "Explore the components",
@@ -527,8 +515,8 @@
     "productCount": "{count} products",
     "pictured": "Pictured:",
     "site": {
-      "title": "One site, five systems.",
-      "lead": "Each system has its place, from the gate to the counter. Find yours on the plan, then open its page."
+      "title": "One site, four systems.",
+      "lead": "Each system has its place, from the gate to the office door. Find yours on the plan, then open its page."
     },
     "cards": {
       "time-attendance": {
@@ -554,12 +542,6 @@
         "description": "Browse smart locks for homes and offices, and card-operated locks for hotels. Confirm the fit for your door before choosing.",
         "includes": ["Smart door locks", "Hotel lock systems"],
         "action": "See which lock fits each door"
-      },
-      "pos": {
-        "outcome": "Equip your point of sale",
-        "description": "Explore point-of-sale hardware for a shop, café or restaurant. Check the operating system and connections against your software requirements.",
-        "includes": ["Windows and Android terminals", "Biometric POS terminals"],
-        "action": "See how POS works at your counter"
       }
     },
     "industries": {
@@ -580,7 +562,7 @@
         },
         {
           "name": "Shops & restaurants",
-          "needs": "Point-of-sale hardware"
+          "needs": "Staff attendance and stockroom doors"
         }
       ]
     },
@@ -1490,136 +1472,6 @@
       "secondary": "Browse door locks"
     }
   },
-  "solutionPos": {
-    "metaTitle": "POS terminals for shops, UAE",
-    "metaDescription": "ZKTeco Windows, Android and fingerprint POS terminals, a handheld POS and receipt printers, supplied and set up by AIMS for shops and restaurants in the UAE.",
-    "title": "POS terminals for shops, cafés and restaurants.",
-    "lead": "Windows and Android touchscreen terminals, a handheld with a built-in printer, and a terminal with fingerprint verification. Choose by the software your counter runs.",
-    "primary": "Get a quote",
-    "secondary": "Browse {count} POS terminals",
-    "counter": {
-      "heading": "From sign-in to receipt.",
-      "lead": "Four things happen at the counter with every sale.",
-      "label": "How a POS counter works",
-      "alt": "A fingerprint verifies the cashier, the sale is entered on the touchscreen, the customer display lights up and a receipt prints",
-      "sample": "Illustration",
-      "terminalTag": "Fingerprint POS",
-      "printerTag": "Receipt printer",
-      "steps": [
-        {
-          "title": "Staff verify",
-          "body": "On the ZKBio900 series, a fingerprint verifies the cashier before a sale."
-        },
-        {
-          "title": "Ring up the sale",
-          "body": "On a 10.1- or 15-inch touchscreen, or the 5.5-inch handheld."
-        },
-        {
-          "title": "The customer sees the total",
-          "body": "Customer displays range from an LED digit display to a second screen, by model."
-        },
-        {
-          "title": "Print the receipt",
-          "body": "The ZKAIO1000 and ZKH300 have a 58 mm printer built in; other terminals pair with a printer such as the ZKP8001."
-        }
-      ]
-    },
-    "methods": {
-      "heading": "Choose by your software and counter.",
-      "lead": "Start with the software you run. Counts are terminals in the AIMS catalogue.",
-      "count": "{count} terminals",
-      "countOne": "1 terminal",
-      "handheldLink": "See the ZKH300",
-      "fingerprintLink": "See the ZKBio900 series",
-      "items": {
-        "windows": {
-          "title": "Windows POS",
-          "body": "15-inch touchscreen terminals for Windows till software."
-        },
-        "android": {
-          "title": "Android POS",
-          "body": "For Android apps, with a 58 mm receipt printer built in."
-        },
-        "handheld": {
-          "title": "Handheld",
-          "body": "The ZKH300 takes orders and prints at the table or on delivery, over 4G, Wi-Fi or Bluetooth."
-        },
-        "fingerprint": {
-          "title": "Fingerprint verification",
-          "body": "The ZKBio900 series verifies staff by fingerprint."
-        }
-      }
-    },
-    "products": {
-      "heading": "Terminals to start with.",
-      "lead": "Windows, Android and handheld terminals. Add the ones you want, with quantities, to your quote.",
-      "all": "All {count} POS terminals",
-      "methods": "Verification"
-    },
-    "process": {
-      "heading": "From your counter to the first sale.",
-      "lead": "Who does what, from your first message to a working till.",
-      "owner": "Who",
-      "steps": [
-        {
-          "title": "Tell us about the counter",
-          "body": "Tills, the POS software you run, and printers or scanners.",
-          "owner": "You"
-        },
-        {
-          "title": "Terminal plan and quote",
-          "body": "AIMS suggests terminals and printers to match your software, and sends a quotation.",
-          "owner": "AIMS"
-        },
-        {
-          "title": "Delivery",
-          "body": "Terminals are delivered and connected at each counter.",
-          "owner": "AIMS"
-        },
-        {
-          "title": "Setup",
-          "body": "Terminals and printers are configured, ready for your POS software.",
-          "owner": "AIMS with your team"
-        },
-        {
-          "title": "Support",
-          "body": "Ask AIMS when you add tills or branches.",
-          "owner": "AIMS"
-        }
-      ]
-    },
-    "faq": {
-      "heading": "POS terminal questions.",
-      "items": [
-        {
-          "q": "Will my POS software run on it?",
-          "a": "Choose by the software you run: Windows terminals for Windows POS software, Android terminals for Android apps. Share your software's requirements with AIMS before you order."
-        },
-        {
-          "q": "Is there a POS with a fingerprint reader?",
-          "a": "Yes. The ZKBio900 series (ZKBio910, ZKBio930 and ZKBio950) has built-in fingerprint verification for staff."
-        },
-        {
-          "q": "Which terminals print receipts?",
-          "a": "The ZKAIO1000 and ZKH300 have a 58 mm thermal printer built in. Other terminals pair with a printer such as the ZKP8001, which has an auto cutter."
-        },
-        {
-          "q": "Is there a handheld POS?",
-          "a": "Yes. The ZKH300 has a 5.5-inch touchscreen, 4G, Wi-Fi and Bluetooth, a 5600 mAh battery and a camera that scans barcodes and QR codes."
-        },
-        {
-          "q": "Can customers see the total?",
-          "a": "Yes, on a customer display: an LED digit display on the ZK15, ZK1515, ZKBio900 and ZKAIO1000, and a 4.3-inch LCD option on the ZKAIO1000."
-        }
-      ]
-    },
-    "cta": {
-      "heading": "Equip your counter.",
-      "body": "Tell AIMS how many tills you run and which POS software you use. You'll get a terminal plan and a quotation.",
-      "action": "Get a quote",
-      "secondary": "Browse POS terminals"
-    }
-  },
   "locations": {
     "common": {
       "officesHeading": "Visit or call in the UAE",
@@ -1850,16 +1702,16 @@
   },
   "blog": {
     "metaTitle": "Guides from AIMS",
-    "metaDescription": "Articles from AIMS on ZKTeco access control, time attendance, turnstiles and POS systems in the UAE.",
+    "metaDescription": "Articles from AIMS on ZKTeco access control, time attendance and turnstiles in the UAE.",
     "crumb": "Blog",
-    "title": "Access control and POS guides from AIMS",
-    "lead": "{count} articles from AIMS on access control, time attendance, entrance control and POS in the UAE.",
+    "title": "Access control and attendance guides from AIMS",
+    "lead": "{count} articles from AIMS on access control, time attendance and entrance control in the UAE.",
     "published": "Published {date}",
     "nextHeading": "Plan it with AIMS",
     "nextBody": "See the products and how they fit together, or send AIMS your site details for a quotation.",
     "solutionLabel": "Related solution",
     "hub": "All solutions",
-    "hubSummary": "Time attendance, access control, entrance, locks and POS",
+    "hubSummary": "Time attendance, access control, entrance and locks",
     "quote": "Request a quote",
     "moreHeading": "More articles from AIMS",
     "all": "All articles",
@@ -1873,12 +1725,12 @@
     "metaDescription": "AIMS Security Systems Trading LLC supplies, installs and supports ZKTeco systems from a head office and showroom in Deira, Dubai, and an office in Abu Dhabi.",
     "crumb": "About",
     "title": "About AIMS, ZKTeco security across the UAE",
-    "lead": "AIMS supplies, installs and supports ZKTeco access control, time attendance, entrance control, locks and POS, from Dubai and Abu Dhabi.",
+    "lead": "AIMS supplies, installs and supports ZKTeco access control, time attendance, entrance control and locks, from Dubai and Abu Dhabi.",
     "primary": "Visit the showroom",
     "secondary": "Request a quote",
     "storyHeading": "A ZKTeco distributor that also installs",
     "story": [
-      "AIMS Security Systems Trading LLC distributes and installs ZKTeco security products across the UAE: attendance terminals, access control readers and panels, turnstiles and barriers, smart and hotel locks, and POS hardware.",
+      "AIMS Security Systems Trading LLC distributes and installs ZKTeco security products across the UAE: attendance terminals, access control readers and panels, turnstiles and barriers, and smart and hotel locks.",
       "Its team covers sales, sales engineering and after-sales technical support, so the people who quote a system can also install it and look after it.",
       "AIMS works from a head office and a showroom in Deira, Dubai, and an office in Abu Dhabi, and fills project and export orders for GCC countries and East Africa."
     ],
@@ -1913,7 +1765,7 @@
     "items": {
       "supply": {
         "title": "Supply",
-        "body": "ZKTeco terminals, readers, locks, turnstiles and POS hardware, quoted by model.",
+        "body": "ZKTeco terminals, readers, locks and turnstiles, quoted by model.",
         "action": "Browse products"
       },
       "design": {
@@ -2023,10 +1875,11 @@
     "office": "AIMS office",
     "export": "Export destination"
   },
-  "floatingContact": {
+  "contactRail": {
     "label": "Contact AIMS",
     "whatsapp": "Chat with AIMS on WhatsApp",
-    "call": "Call AIMS",
-    "message": "Hi AIMS, I need more details about your products."
+    "call": "Call AIMS showroom",
+    "email": "Email AIMS",
+    "message": "Hi AIMS, I visited your website and I'd like more details about your products."
   }
 }
