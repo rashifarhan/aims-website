@@ -53,7 +53,7 @@ export async function PageStage(props: Props) {
   const s = t.productsStage;
   const style = {
     "--ratio": String(stage.image.w / stage.image.h),
-    // Small source photographs (the POS models) stand smaller, so they never blur.
+    // Small source photographs stand smaller, so they never blur.
     "--native": `${Math.round(stage.image.h * 1.6)}px`,
     ...(word ? { "--letters": String(word.length) } : {}),
     ...(ground ? { "--ground": `var(--color-family-${ground})` } : {}),

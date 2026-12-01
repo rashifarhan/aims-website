@@ -50,7 +50,7 @@ describe("default listing order (T5)", () => {
   it("a card missing only its photo, or only its facts, counts as incomplete", () => {
     const noPhoto = { ...card("no-photo", "time-attendance", true), image: null };
     const noFacts = { ...card("no-facts", "time-attendance", true), facts: [] };
-    const full = card("full", "pos", true);
+    const full = card("full", "door-hardware", true);
     expect(defaultOrder([noPhoto, noFacts, full]).map((c) => c.slug)).toEqual(["full", "no-photo", "no-facts"]);
   });
 
@@ -125,10 +125,10 @@ describe("relaxations (zero-results recovery)", () => {
   });
 
   it("counts the family and outdoor filters too", () => {
-    const s = parseFilters({ family: "pos", outdoor: "1" });
-    const out = relaxations([withProps("d", { outdoor: true }), withProps("e", { family: "pos" })], s, null);
+    const s = parseFilters({ family: "door-locks", outdoor: "1" });
+    const out = relaxations([withProps("d", { outdoor: true }), withProps("e", { family: "door-locks" })], s, null);
     expect(out).toEqual([
-      { group: "family", value: "pos", count: 1 },
+      { group: "family", value: "door-locks", count: 1 },
       { group: "outdoor", value: "1", count: 1 },
     ]);
   });

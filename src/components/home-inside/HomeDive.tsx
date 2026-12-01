@@ -27,7 +27,7 @@ export async function HomeDive() {
   // Where the scroll rests on a touch screen: the hero, then each family (home-dive.css, .dv-stops).
   const stops = [0, ...SHOWCASE.map((_, index) => familyProgress(index, SHOWCASE.length))];
   return (
-    <section id="home-dive" className="dv" aria-labelledby="home-title" data-dock-clear>
+    <section id="home-dive" className="dv" aria-labelledby="home-title">
       <div className="dv-stage in-stage">
         <div className="dv-hero">
           <div className="dv-word-in" aria-hidden="true">

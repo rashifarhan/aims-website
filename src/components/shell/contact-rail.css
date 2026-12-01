@@ -1,0 +1,81 @@
+/* The contact rail (ContactRail.tsx): three rounds (44px on a phone, 52px from 1024px) stacked at the inline-end edge (right in English, left in
+   Arabic), centred in the screen below the sticky header. WhatsApp in its button green (5.01:1 with its white glyph),
+   Call and Email as the direction's ink rounds with a lime glyph (7.5:1). A hairline paper ring and a soft shadow keep
+   them readable on night and on paper. Under the header and the quote tray (z-index 30), above the page. */
+.contact-rail {
+  position: fixed;
+  z-index: 25;
+  inset-inline-end: 0.5rem;
+  inset-block-start: calc(50% + 1.875rem); /* half the 3.75rem header: centred in what the header leaves */
+  display: grid;
+  gap: 0.625rem;
+  translate: 0 -50%;
+}
+.contact-rail-button {
+  display: grid;
+  place-items: center;
+  /* 44px, the smallest touch target (CLAUDE.md §4): on a phone it covers as little of the page as it can. */
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ticket-ink);
+  color: var(--color-lime);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-paper) 22%, transparent),
+    var(--shadow-3);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.contact-rail-whatsapp {
+  background: var(--color-whatsapp);
+  color: var(--color-paper);
+}
+/* The hover and press layer (CLAUDE.md §3): a 1px step up, then a press. */
+.contact-rail-button:hover {
+  transform: translateY(-1px);
+}
+.contact-rail-button:active {
+  transform: translateY(0) scale(0.96);
+}
+/* Two tones, so the ring shows on paper (ink outline) and on night (the paper gap inside it). */
+.contact-rail-button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--color-paper),
+    var(--shadow-3);
+}
+@media (min-width: 1024px) {
+  .contact-rail {
+    inset-inline-end: 1rem;
+    inset-block-start: calc(50% + 2.25rem); /* half the 4.5rem desktop header */
+  }
+  .contact-rail-button {
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+  }
+}
+/* A short screen (a phone on its side, 400% zoom): the three sit in a row at the block-end corner instead, so they
+   never cover the header, and rise above any bar pinned to the foot while one shows (quote tray, compare tray, the
+   purchase and review bars mark themselves data-bottom-bar). Still 44px each. */
+@media (max-height: 30rem) {
+  .contact-rail {
+    inset-block-start: auto;
+    inset-block-end: 0.75rem;
+    grid-auto-flow: column;
+    gap: 0.5rem;
+    translate: none;
+  }
+  .contact-rail-button {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+  body:has([data-bottom-bar]:not([hidden], [aria-hidden="true"])) .contact-rail {
+    inset-block-end: 5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-rail-button:hover,
+  .contact-rail-button:active {
+    transform: none;
+  }
+}

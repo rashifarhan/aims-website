@@ -44,7 +44,7 @@
   overflow: clip;
 }
 
-/* The word: always left to right, sized to its length so ACCESS and POS both fill the stage's width. */
+/* The word: always left to right, sized to its length so ACCESS and LOCKS both fill the stage's width. */
 .ps-word-in {
   position: absolute;
   inset-inline: 0;
@@ -369,8 +369,9 @@
   font-family: var(--font-display);
   font-weight: 900;
   font-stretch: 125%;
-  /* Six words, 28 letters: at 3.3vw they share one row from 1024px to the 1344px container. */
-  font-size: clamp(2rem, 3.3vw, 3.6rem);
+  /* Five words, 31 letters (ACCESSORIES, client 1 Dec 2026, the longest): at 2.8vw, capped at 2.6rem, they share one
+     row from 1024px to the 1344px container (measured); below 1024px they wrap. */
+  font-size: clamp(2rem, 2.8vw, 2.6rem);
   letter-spacing: -0.045em;
   line-height: 0.95;
   /* Dimmed, yet at least 3:1 on stage-900 (large text, WCAG 1.4.3). */

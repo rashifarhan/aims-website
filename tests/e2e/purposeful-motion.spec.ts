@@ -145,7 +145,6 @@ test("first screens share the header edges and show their product, word or scene
     "/ar/solutions/time-attendance",
     "/solutions/entrance-parking",
     "/solutions/door-locks",
-    "/ar/solutions/pos",
     "/zkteco-distributor-in-oman",
     "/about",
   ]) {

@@ -94,13 +94,6 @@ export const DocumentIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M14.5 3v4h4M9 12h6.5M9 16h4.5" />
   </Icon>
 );
-export const TruckIcon = (p: SVGProps<SVGSVGElement>) => (
-  <Icon {...p} className={`rtl:-scale-x-100 ${p.className ?? ""}`}>
-    <path d="M2.5 6.5h11V16h-11ZM13.5 9.5h4l3 3.2V16h-7" />
-    <circle cx="6.5" cy="17.5" r="1.8" />
-    <circle cx="17" cy="17.5" r="1.8" />
-  </Icon>
-);
 export const ToolIcon = (p: SVGProps<SVGSVGElement>) => (
   <Icon {...p}>
     <path d="M14.7 3.6a4.5 4.5 0 0 0-4.4 5.9l-6.7 6.7a1.9 1.9 0 0 0 0 2.7l1.5 1.5a1.9 1.9 0 0 0 2.7 0l6.7-6.7a4.5 4.5 0 0 0 5.9-4.4l-2.8 2.8-3-.8-.8-3Z" />

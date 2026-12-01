@@ -42,18 +42,13 @@ export const FAMILY_STAGES: Record<FamilySlug, ProductStage> = {
     productSlug: "alf-b21-exit-button",
     image: cut("alf-b21-exit-button", 739, 738),
   },
-  pos: {
-    model: "ZK1515",
-    productSlug: "zk1515-series",
-    image: cut("zk1515-series", 1071, 1200),
-  },
 };
 
 /** /solutions: the InBio Pro 260 controller, the box every install wires back to; the dive flies into its face. */
 /**
  * The solution pages' stages: again a product no other stage shows (direction 2), each one a part of that need's
  * install: the Horus H1 clocking in, a KR600 reader at the door, the BGM 1060 barrier (it dives into its cabinet's
- * face), the LH6500 hotel lock (its reader panel) and the ZKAIO1000 counter.
+ * face) and the LH6500 hotel lock (its reader panel).
  */
 export const SOLUTION_STAGES: Record<SolutionSlug, ProductStage> = {
   "time-attendance": {
@@ -75,11 +70,6 @@ export const SOLUTION_STAGES: Record<SolutionSlug, ProductStage> = {
     model: "LH6500",
     productSlug: "zkteco-lh6500-door-lock",
     image: cut("zkteco-lh6500-door-lock", 409, 717),
-  },
-  pos: {
-    model: "ZKAIO1000",
-    productSlug: "zkaio1000",
-    image: cut("zkaio1000", 442, 559),
   },
 };
 

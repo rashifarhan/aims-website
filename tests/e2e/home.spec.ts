@@ -23,9 +23,11 @@ for (const locale of ["en", "ar"] as const) {
       locale === "en" ? "ZKTeco access control" : "أنظمة ZKTeco للتحكم في الدخول",
     );
     await expect(page.locator("html")).toHaveAttribute("dir", locale === "en" ? "ltr" : "rtl");
-    // The six families inside the terminal's screen, each with its catalogue count and its family page.
+    // The five families inside the terminal's screen (six until the client removed POS, 1 Dec 2026), each with its
+    // catalogue count and its family page; door hardware's chip reads ACCESSORIES (client, 1 Dec 2026).
     const slides = main.locator(".dv-slide");
-    await expect(slides).toHaveCount(6);
+    await expect(slides).toHaveCount(5);
+    await expect(main.locator(".dv-chips button").last()).toHaveText("ACCESSORIES");
     const counts = { "access-control": 34, "time-attendance": 20, "entrance-control": 29, "door-locks": 15 };
     for (const [slug, count] of Object.entries(counts))
       await expect(main.locator(`.dv-slide a[href="${prefix}/products/${slug}"]`)).toContainText(String(count));
@@ -167,7 +169,7 @@ test.describe("the dive", () => {
     // The terminal has flown forward: its screen now fills the stage's height.
     await expect.poll(() => deviceScale(page)).toBeGreaterThan(1.5);
     await expect(page.locator(".dv")).toHaveAttribute("data-inside", "");
-    await expect(page.locator(".dv-counter")).toHaveText("01 / 06");
+    await expect(page.locator(".dv-counter")).toHaveText("01 / 05");
     // Only the family in front takes focus and clicks; the others are inert.
     await expect(page.locator(".dv-slide:not([inert])")).toHaveCount(1);
     await expect(page.locator(".dv-chips button[aria-current='true']")).toHaveText("ACCESS");
@@ -178,13 +180,13 @@ test.describe("the dive", () => {
     await expect(page.locator(".dv")).toHaveAttribute("style", /--clip/);
     await expect(page.locator("html")).toHaveClass(/lenis/);
     await diveTo(page, 0.3);
-    await expect(page.locator(".dv-counter")).toHaveText("01 / 06");
+    await expect(page.locator(".dv-counter")).toHaveText("01 / 05");
     await page.getByRole("button", { name: "Next" }).click();
-    await expect(page.locator(".dv-counter")).toHaveText("02 / 06", { timeout: 4000 });
-    await page.locator(".dv-chips button").filter({ hasText: "POS" }).click();
-    await expect(page.locator(".dv-counter")).toHaveText("06 / 06", { timeout: 4000 });
-    await expect(page.locator(".dv-slide").nth(5)).not.toHaveAttribute("inert");
-    await expect(page.locator(".dv-slide").nth(5).locator(".dv-ticket")).toBeInViewport();
+    await expect(page.locator(".dv-counter")).toHaveText("02 / 05", { timeout: 4000 });
+    await page.locator(".dv-chips button").filter({ hasText: "ACCESSORIES" }).click();
+    await expect(page.locator(".dv-counter")).toHaveText("05 / 05", { timeout: 4000 });
+    await expect(page.locator(".dv-slide").nth(4)).not.toHaveAttribute("inert");
+    await expect(page.locator(".dv-slide").nth(4).locator(".dv-ticket")).toBeInViewport();
   });
 
   test("tabbing into the families opens the screen; tabbing back returns to the hero", async ({ page }) => {

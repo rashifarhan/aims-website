@@ -12,7 +12,7 @@ import { Ticket } from "@/components/inside/Ticket";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Inside the terminal's screen: the six product families, each a ticket, AIMS's photograph of a real model, one line
+ * Inside the terminal's screen: the five product families, each a ticket, AIMS's photograph of a real model, one line
  * and a link to the family. Counts are read from the catalogue (CLAUDE.md, Truth). The arrows and word chips move the
  * scroll to a family (DiveMotion); the counter repeats the list, so it is hidden from screen readers.
  */
@@ -34,7 +34,7 @@ export async function DiveShowcase() {
           {SHOWCASE.map((f, index) => {
             const copy = i.families[f.slug];
             const count = productsInFamily(f.slug).length;
-            // --native caps the photograph near its own height, so a small source (the ZKAIO1000) never blurs.
+            // --native caps the photograph near its own height, so a small source never blurs.
             const ground = {
               "--ground": `var(--color-family-${f.slug})`,
               "--native": `${Math.round(f.image.h * 1.5)}px`,

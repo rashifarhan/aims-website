@@ -7,7 +7,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 
 /**
  * The products pages' close on night (direction 2 rhythm: paper list, then night): supply and installation with the
- * way to the quote, and the six families as their giant words, each a link to its page (the current one in lime).
+ * way to the quote, and the five families as their giant words, each a link to its page (the current one in lime).
  */
 export async function ProductsClose({ current }: { current?: FamilySlug }) {
   const t = await getDictionary();

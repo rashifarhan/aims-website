@@ -43,7 +43,8 @@ describe("article dates", () => {
 
 describe("article to solution", () => {
   it("leads each article to the trade its slug names", () => {
-    expect(articleSolution("how-to-choose-the-right-pos-system")).toBe("pos");
+    // No POS solution since the client removed POS (1 Dec 2026): a POS article leads to the hub.
+    expect(articleSolution("how-to-choose-the-right-pos-system")).toBeNull();
     expect(articleSolution("types-of-turnstile-gates-a-complete-guide-to-modern-access-control")).toBe(
       "entrance-parking",
     );
@@ -54,7 +55,11 @@ describe("article to solution", () => {
     expect(articleSolution("zkteco-mars")).toBe("entrance-parking");
     expect(articleSolution("something-else")).toBeNull();
   });
-  it("finds a trade for every imported article", () => {
-    for (const a of pages.articles) expect(articleSolution(a.slug), a.slug).not.toBeNull();
+  // POS articles have no solution page since the client removed POS (1 Dec 2026); they lead to the solutions hub.
+  it("finds a trade for every imported article but the POS ones", () => {
+    for (const a of pages.articles) {
+      const pos = /\bpos\b|point-of-sales/.test(a.slug);
+      expect(articleSolution(a.slug) === null, a.slug).toBe(pos);
+    }
   });
 });

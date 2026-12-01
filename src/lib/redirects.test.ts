@@ -2,12 +2,14 @@ import { describe, expect, it } from "vitest";
 import products from "../../content/products.json";
 import { buildRedirects } from "./redirects";
 import { ROUTES } from "./routes";
-import { FAMILIES } from "@/content/taxonomy";
+import { FAMILIES, isRetiredFamily } from "@/content/taxonomy";
 
 const redirects = buildRedirects();
 const routePaths = new Set(ROUTES.map((r) => r.path));
 const productSlugs = new Set(
-  (products as { slug: string; duplicateOf?: string }[]).filter((p) => !p.duplicateOf).map((p) => p.slug),
+  (products as { slug: string; family: string; duplicateOf?: string }[])
+    .filter((p) => !p.duplicateOf && !isRetiredFamily(p.family))
+    .map((p) => p.slug),
 );
 const familyPaths = new Set(FAMILIES.map((f) => `/products/${f.slug}`));
 
@@ -43,6 +45,23 @@ describe("redirect map (AT-13)", () => {
   it("covers all 16 old categories and the duplicate products", () => {
     expect(redirects.filter((r) => r.source.startsWith("/category/"))).toHaveLength(16);
     expect(redirects.find((r) => r.source === "/product/f18-1")?.destination).toBe("/product/f18");
+  });
+
+  it("sends the removed POS pages and every POS product straight to /products (client, 1 Dec 2026)", () => {
+    const to = (source: string) => redirects.find((r) => r.source === source)?.destination;
+    for (const path of ["/solutions/pos", "/products/pos", "/blog/zkteco--pos-point-of-sales"])
+      expect(to(path), path).toBe("/products");
+    expect(to("/ar/solutions/pos")).toBe("/ar/products");
+    expect(to("/ar/products/pos")).toBe("/ar/products");
+    const pos = (products as { slug: string; family: string; duplicateOf?: string }[]).filter(
+      (p) => p.family === "pos" && !p.duplicateOf,
+    );
+    expect(pos.length).toBeGreaterThan(0);
+    for (const p of pos) {
+      expect(to(`/product/${p.slug}`), p.slug).toBe("/products");
+      expect(to(`/ar/product/${p.slug}`), p.slug).toBe("/ar/products");
+    }
+    expect(to("/category/pos-windows")).toBe("/products");
   });
 
   it("does not redirect product, software or location URLs that keep their address", () => {

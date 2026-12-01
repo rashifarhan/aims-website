@@ -16,18 +16,9 @@ const ICONS: readonly ReactNode[] = [
 
 /**
  * T3 row 5: installation and support process with owners (Plan 14), in the one process design (ui/JourneySteps).
- * No durations: AIMS hasn't published any. `icons` replaces the shared set where a page's steps differ (POS
- * delivers its terminals rather than installing them).
+ * No durations: AIMS hasn't published any.
  */
-export async function SolutionProcess({
-  idPrefix,
-  copy,
-  icons = ICONS,
-}: {
-  idPrefix: string;
-  copy: ProcessCopy;
-  icons?: readonly ReactNode[];
-}) {
+export async function SolutionProcess({ idPrefix, copy }: { idPrefix: string; copy: ProcessCopy }) {
   const { common } = await getDictionary();
   return (
     <Section labelledBy={`${idPrefix}-process-title`}>
@@ -35,7 +26,7 @@ export async function SolutionProcess({
         heading={{ id: `${idPrefix}-process-title`, title: copy.heading, lead: copy.lead }}
         done={common.journeyDone}
         ownerLabel={copy.owner}
-        steps={copy.steps.map((step, i) => ({ ...step, icon: icons[i] }))}
+        steps={copy.steps.map((step, i) => ({ ...step, icon: ICONS[i] }))}
       />
     </Section>
   );

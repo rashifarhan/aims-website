@@ -3,7 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { restMotion } from "./rest";
 import type { Page } from "@playwright/test";
 
-const SLUGS = ["entrance-parking", "access-control", "time-attendance", "door-locks", "pos"];
+// Four since the client removed POS (1 Dec 2026); /solutions/pos now 301s to /products.
+const SLUGS = ["entrance-parking", "access-control", "time-attendance", "door-locks"];
 
 /** Bring the site plan to its final frame, then wait until no finite animation of any kind is running. */
 async function settle(page: Page) {
@@ -38,20 +39,20 @@ const frame = (page: Page) =>
 
 for (const locale of ["en", "ar"]) {
   const path = locale === "en" ? "/solutions" : "/ar/solutions";
-  test(`${locale} solutions hub connects five needs to working destinations`, async ({ page, request, isMobile }) => {
+  test(`${locale} solutions hub connects four needs to working destinations`, async ({ page, request, isMobile }) => {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     expect((await page.title()).length).toBeLessThanOrEqual(60);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${path}$`));
     await expect(page.locator("html")).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
-    await expect(page.locator(".solution-card")).toHaveCount(5);
+    await expect(page.locator(".solution-card")).toHaveCount(4);
     const cards = page.locator(".solution-card-action");
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(4);
     // T11: the shared card, a Plex Mono model chip and the family's product count on every card.
-    await expect(page.locator(".solution-card.ui-card.ui-card-interactive")).toHaveCount(5);
-    await expect(page.locator(".solution-card .ui-card-photo img")).toHaveCount(5);
-    await expect(page.locator(".solution-model")).toHaveCount(5);
+    await expect(page.locator(".solution-card.ui-card.ui-card-interactive")).toHaveCount(4);
+    await expect(page.locator(".solution-card .ui-card-photo img")).toHaveCount(4);
+    await expect(page.locator(".solution-model")).toHaveCount(4);
     await expect(page.locator(".solution-model").first()).toContainText("F18");
     expect(
       await page
@@ -64,9 +65,9 @@ for (const locale of ["en", "ar"]) {
     for (const card of await cards.all()) await expect(card).not.toContainText(locale === "en" ? "products" : "منتجات");
     // Each card is one heading link (stretched over the card): its name is the title only.
     const links = page.locator(".solution-card h2 a");
-    await expect(links).toHaveCount(5);
+    await expect(links).toHaveCount(4);
     for (const href of await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")))) {
-      // All five T3 pages are built, so no card falls back to a catalogue listing (navigationHref).
+      // All four T3 pages are built, so no card falls back to a catalogue listing (navigationHref).
       expect(href).toMatch(new RegExp(`^${locale === "ar" ? "/ar" : ""}/solutions/`));
       expect((await request.get(href ?? "")).status()).toBe(200);
     }
@@ -109,7 +110,7 @@ for (const locale of ["en", "ar"]) {
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
-      await expect(page.locator(".solution-card")).toHaveCount(5);
+      await expect(page.locator(".solution-card")).toHaveCount(4);
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const edges = await page.locator("header > div, main .wrap").evaluateAll((nodes) =>
@@ -138,7 +139,6 @@ test("component lines match the catalogue and the solution pages", async ({ page
     ["/products/time-attendance?type=portable", /./],
     ["/products/access-control?verify=face", /./],
     ["/products/entrance-control?type=pedestrian", /swing|turnstile/i],
-    ["/products/pos", /Biometric POS/],
   ];
   for (const [url, pattern] of expectations) {
     await page.goto(url);
@@ -150,7 +150,6 @@ test("component lines match the catalogue and the solution pages", async ({ page
     ["/solutions/access-control", [/controller/i, /Face/]],
     ["/solutions/entrance-parking", [/turnstile/i, /swing barrier/i, /Parking barrier/]],
     ["/solutions/door-locks", [/Home or office door/, /Hotel room/]],
-    ["/solutions/pos", [/Windows POS/, /Android POS/, /Fingerprint verification/]],
   ];
   for (const [url, patterns] of pages) {
     await page.goto(url);
@@ -158,7 +157,7 @@ test("component lines match the catalogue and the solution pages", async ({ page
   }
 });
 
-// The dealt moment (CLAUDE.md §3): "One site, five systems" waits for its section, plays once, then stands.
+// The dealt moment (CLAUDE.md §3): "One site, four systems" waits for its section, plays once, then stands.
 for (const locale of ["en", "ar"]) {
   const path = locale === "en" ? "/solutions" : "/ar/solutions";
   const prefix = locale === "ar" ? "/ar" : "";
@@ -241,7 +240,7 @@ for (const locale of ["en", "ar"]) {
     ).toBe(0);
   });
 
-  test(`${locale} site plan: five keyboard links, one per solution page, and the plan is decorative`, async ({
+  test(`${locale} site plan: four keyboard links, one per solution page, and the plan is decorative`, async ({
     page,
     request,
   }) => {
@@ -251,8 +250,8 @@ for (const locale of ["en", "ar"]) {
     await expect(site.locator(".hs-plan")).toHaveAttribute("aria-hidden", "true");
     await expect(site.locator(".hs-plan")).toHaveAttribute("direction", "ltr");
     const links = site.locator("ol a");
-    await expect(links).toHaveCount(5);
-    // The order of a visit, gate to counter, matching the plan's numbers.
+    await expect(links).toHaveCount(4);
+    // The order of a visit, gate to office door, matching the plan's numbers.
     expect(await links.evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")))).toEqual(
       SLUGS.map((slug) => `${prefix}/solutions/${slug}`),
     );
@@ -267,13 +266,13 @@ for (const locale of ["en", "ar"]) {
     }
     // Keyboard: the links take focus in order with a visible outline, and Enter opens the page.
     await links.first().focus();
-    for (let i = 1; i < 5; i += 1) {
+    for (let i = 1; i < 4; i += 1) {
       await page.keyboard.press("Tab");
       await expect(links.nth(i)).toBeFocused();
       expect(await links.nth(i).evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none");
     }
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(new RegExp(`${prefix}/solutions/pos$`));
+    await expect(page).toHaveURL(new RegExp(`${prefix}/solutions/door-locks$`));
   });
 
   test(`${locale} site plan fits without horizontal scroll from 320 to 1440`, async ({ page }) => {
@@ -294,13 +293,13 @@ for (const locale of ["en", "ar"]) {
   });
 }
 
-test("the solutions hub opens on the five needs, with no stage before them", async ({ page }) => {
+test("the solutions hub opens on the four needs, with no stage before them", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/solutions", { waitUntil: "load" });
-  // Client decision, 28 Nov 2026: a short head, then the five cards on the first screen.
+  // Client decision, 28 Nov 2026: a short head, then the cards (four since POS left, 1 Dec 2026) on the first screen.
   await expect(page.locator(".ps-device")).toHaveCount(0);
   const cards = page.locator("#needs .solution-card");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(4);
   expect((await cards.first().boundingBox())?.y ?? 900).toBeLessThan(900 - 200);
   expect(
     await cards.locator("a.solution-card-link").evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
@@ -309,6 +308,5 @@ test("the solutions hub opens on the five needs, with no stage before them", asy
     "/solutions/access-control",
     "/solutions/entrance-parking",
     "/solutions/door-locks",
-    "/solutions/pos",
   ]);
 });

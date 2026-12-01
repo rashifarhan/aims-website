@@ -1,6 +1,6 @@
 /*
  * The home families on phones and tablets (DiveMotion loads it lazily; owner review, 28 Nov 2026: scrolling must be
- * smooth on a phone). No pin and no scrub: the hero stands, and the six families sit in one row that the visitor swipes,
+ * smooth on a phone). No pin and no scrub: the hero stands, and the five families sit in one row that the visitor swipes,
  * snapped by CSS (home-dive.css), so the browser scrolls it on its own fast path. This only keeps the arrows, chips and
  * counter in step with the row: no GSAP, no per-frame writes.
  */

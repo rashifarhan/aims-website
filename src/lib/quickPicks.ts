@@ -5,7 +5,8 @@ import { applyFilters, parseFilters, type FilterState } from "./filters";
  * Quick picks (design note: "Popular"): one-click presets for the needs buyers name most, built only from the
  * existing facet values, so each one is a normal, shareable filter URL.
  */
-export type QuickPickId = "face" | "fingerprint" | "turnstiles" | "parking" | "panels" | "smart" | "hotel" | "pos";
+// The POS pick left with the POS family (client feedback, 1 Dec 2026).
+export type QuickPickId = "face" | "fingerprint" | "turnstiles" | "parking" | "panels" | "smart" | "hotel";
 
 export type QuickPickPreset = Partial<Pick<FilterState, "family" | "type" | "verify">>;
 
@@ -17,7 +18,6 @@ export const QUICK_PICKS: { id: QuickPickId; preset: QuickPickPreset }[] = [
   { id: "panels", preset: { type: ["panel"] } },
   { id: "smart", preset: { type: ["smart"] } },
   { id: "hotel", preset: { type: ["hotel"] } },
-  { id: "pos", preset: { family: "pos" } },
 ];
 
 const FILTER_FIELDS = ["family", "type", "brand", "verify", "conn", "outdoor"] as const;

@@ -1,10 +1,11 @@
 import type { FamilySlug } from "@/content/taxonomy";
 
 /**
- * The six families as the home dive shows them inside the terminal's screen (direction 2; handoff, client order:
+ * The five families as the home dive shows them inside the terminal's screen (direction 2; handoff, client order:
  * access control first, time attendance second). Each shows AIMS's own transparent product image of a real model
  * (public/images/cutouts; owner's catalogue, 1 Dec 2026: docs/handoff/lift). Words, lines and facts are copy
- * (messages: home.inside.families); counts come from the catalogue at render time. Nothing here is invented.
+ * (messages: home.inside.families); counts come from the catalogue at render time. Nothing here is invented. POS was
+ * the sixth until the client removed it (1 Dec 2026).
  */
 export type Cutout = { src: string; w: number; h: number };
 
@@ -48,7 +49,6 @@ export const SHOWCASE: readonly ShowcaseFamily[] = [
     productSlug: "al-280d-led-electric-magnetic-door-lock-model",
     image: cut("al-280d-led-electric-magnetic-door-lock-model", 728, 440),
   },
-  { slug: "pos", model: "ZKAIO1000", productSlug: "zkaio1000", image: cut("zkaio1000", 442, 559) },
 ];
 
 /** The cut-outs the stages use outside the showcase. */

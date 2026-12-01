@@ -4,12 +4,19 @@
  * Consumed by next.config.ts and tested in redirects.test.ts.
  */
 import products from "../../content/products.json";
-import { OLD_CATEGORIES, SWCATEGORY_TO_TYPE, categoryRedirectTarget } from "../content/taxonomy";
+import { OLD_CATEGORIES, SWCATEGORY_TO_TYPE, categoryRedirectTarget, isRetiredFamily } from "../content/taxonomy";
 
 /** 301 (not Next's default 308) to match the plan and legacy clients. */
 export type Redirect = { source: string; destination: string; statusCode: 301 };
 
 const r = (source: string, destination: string): Redirect => ({ source, destination, statusCode: 301 });
+
+type ImportedProduct = { slug: string; family: string; duplicateOf?: string };
+const imported = products as ImportedProduct[];
+const retired = new Set(imported.filter((p) => isRetiredFamily(p.family)).map((p) => p.slug));
+
+/** A retired page and its Arabic mirror, both straight to the target (no chains). */
+const both = (source: string, destination: string) => [r(source, destination), r(`/ar${source}`, `/ar${destination}`)];
 
 export function buildRedirects(): Redirect[] {
   return [
@@ -28,7 +35,7 @@ export function buildRedirects(): Redirect[] {
     r("/faq", "/support#faq"),
     r("/zkteco-warranty-policy", "/support#warranty"),
 
-    // 16 overlapping categories → 6 families (or a filtered view)
+    // 16 overlapping categories → 5 families (or a filtered view)
     ...OLD_CATEGORIES.map((slug) => r(`/category/${slug}`, categoryRedirectTarget(slug))),
 
     // Software categories → Download Centre filter
@@ -36,10 +43,23 @@ export function buildRedirects(): Redirect[] {
       r(`/swcategory/${slug}`, type ? `/software?type=${type}` : "/software"),
     ),
 
-    // The same product published twice (detected by the content import)
-    ...(products as { slug: string; duplicateOf?: string }[])
+    // The same product published twice (detected by the content import); a retired original goes to /products.
+    ...imported
       .filter((p) => p.duplicateOf)
-      .map((p) => r(`/product/${p.slug}`, `/product/${p.duplicateOf}`)),
+      .map((p) =>
+        r(
+          `/product/${p.slug}`,
+          p.duplicateOf && retired.has(p.duplicateOf) ? "/products" : `/product/${p.duplicateOf}`,
+        ),
+      ),
+
+    // AIMS no longer sells POS systems (client feedback, 1 Dec 2026): the POS pages and every POS product go to the
+    // catalogue, in both languages.
+    ...both("/solutions/pos", "/products"),
+    ...both("/products/pos", "/products"),
+    ...imported
+      .filter((p) => !p.duplicateOf && retired.has(p.slug))
+      .flatMap((p) => both(`/product/${p.slug}`, "/products")),
 
     // Dead blog URLs listed in the current sitemap → closest live page
     r("/blog/biotime-cloud", "/software/biotimecloud"),
@@ -50,7 +70,7 @@ export function buildRedirects(): Redirect[] {
     r("/blog/notus", "/products/entrance-control"),
     r("/blog/zk-teco--abu-dhabi", "/locations"),
     r("/blog/zkteco--mars", "/products/entrance-control"),
-    r("/blog/zkteco--pos-point-of-sales", "/solutions/pos"),
+    r("/blog/zkteco--pos-point-of-sales", "/products"),
     r("/blog/zkteco--proface-x", "/product/proface-x"),
   ];
 }

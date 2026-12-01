@@ -1,7 +1,7 @@
 /*
  * The home dive's scroll maths (direction 2; CLAUDE.md → Design rules, Motion). One progress value p, 0 at the top of
  * the pinned section and 1 at its end, drives three phases: the terminal flies forward (DIVE), the screen opens to the
- * whole stage (OPEN), then the six families each take an equal stretch (SHOW). Plain functions, unit tested.
+ * whole stage (OPEN), then the families each take an equal stretch (SHOW). Plain functions, unit tested.
  */
 export type Span = readonly [number, number];
 

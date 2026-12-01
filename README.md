@@ -72,9 +72,32 @@ serves.
 **404.** Because the root layout sits under a dynamic `[lang]` segment, unmatched URLs use `global-not-found.tsx`
 (the Next docs recommend this for that case).
 
-**Route registry.** `src/lib/routes.ts` lists the 35 designed routes, each with a `status`. A route moves to `"built"`
+**Route registry.** `src/lib/routes.ts` lists the 35 designed routes (32 since POS left, 1 Dec 2026), each with a `status`. A route moves to `"built"`
 in the commit that adds its page. From then on the e2e suite requires it to return 200, have one `h1`, allow zoom,
 and pass axe with zero violations.
+
+### Client feedback, 1 Dec 2026: Accessories, no POS, a contact rail on every page
+
+- **"Parts" becomes "Accessories".** The door-hardware family's giant word and chip read ACCESSORIES (the home dive's
+  chips, the products pages' closing words). The slug `door-hardware`, its URLs and the family name "Door hardware"
+  are unchanged. The Arabic page keeps the giant words in Latin capitals like the other four (ACCESS, TIME, ENTRY,
+  LOCKS), so it reads ACCESSORIES too; screen readers hear the Arabic family name.
+- **POS removed: the Master Plan's six families become five.** AIMS no longer sells POS systems. `pos` moved from
+  `FAMILIES` to `RETIRED_FAMILIES` (`src/content/taxonomy.ts`): the importer still files the six POS products there,
+  so `content/*.json` stays generated, and `src/content/catalogue.ts` never shows them (listings, search, related
+  products, menus, sitemap, quote). The home dive has five families; the solutions hub four needs. `/solutions/pos`
+  and `/products/pos` left the route registry with `/product/zkaio1000`, their pages were deleted, and they 301 to
+  `/products` (Arabic `/ar/...` to `/ar/products`), as do every POS product page, `/category/pos-windows`,
+  `/category/android`, `/category/zkteco-pos` and `/blog/zkteco--pos-point-of-sales` (straight there, no chain). The
+  POS quick pick and the Windows/Android product types went with it. AIMS's POS blog articles stay published and now
+  lead to the solutions hub.
+- **Contact rail on every page, from the first screen** (`shell/ContactRail.tsx`): WhatsApp (pre-filled message, a
+  translated key), Call (the showroom line, `CONTACT.lines.showroom`) and Email, stacked at the inline-end edge and
+  centred below the header, as on aimsuae.me. **This overrides Design Doc 6, "no floating button in the first
+  screen"** (client decision). It replaces the 28 Nov WhatsApp and Call corner dock. One tap opens the app: the links
+  are plain, so they **skip the preview notice** (`ContactLink`, Plan risk R5) by client request ("no modals or extra
+  steps"); on a preview they reach AIMS's real lines. A server component with no script. On a short screen (a phone on
+  its side, 400% zoom) the three sit in a row at the foot, above any bar pinned there.
 
 ### Direction 2 "Step inside the terminal": home page (branch `claude/direction-2-step-inside`, 27 Nov 2026)
 
@@ -241,6 +264,8 @@ across the site.
   product, a solution, a software platform and a location page. Comments that described the dive are updated.
 
 ### Direction 2: WhatsApp and Call in the corner (28 Nov 2026, owner request)
+
+_Replaced on 1 Dec 2026 by the contact rail (see "Client feedback, 1 Dec 2026" above)._
 
 - As on AIMS's own site, every page now has a WhatsApp button and a Call button in the end corner
   (`shell/FloatingContact`). Both go to the mobile line that AIMS's site-wide chat uses (`site.ts` `NEED_CHANNELS.sales`,

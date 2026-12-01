@@ -15,9 +15,9 @@ type SitePoint = {
 export const HUB = { x: 560, y: 220 } as const;
 
 /**
- * A visit in order, from the gate to the counter (the link list follows it): entrance and parking at
- * the gate, the controlled main door, the attendance terminal at the staff entry, an office door's
- * lock and the shop counter. Positions only; nothing here is a model, a count or a claim (CLAUDE.md §1).
+ * A visit in order, from the gate to the office (the link list follows it): entrance and parking at
+ * the gate, the controlled main door, the attendance terminal at the staff entry and an office door's
+ * lock (the shop counter left with POS, client feedback 1 Dec 2026). Positions only; nothing here is a model, a count or a claim (CLAUDE.md §1).
  */
 export const SITE_POINTS: readonly SitePoint[] = [
   {
@@ -47,12 +47,5 @@ export const SITE_POINTS: readonly SitePoint[] = [
     y: 200,
     label: { x: 420, y: 146, anchor: "middle" },
     line: "M560 220C510 230 460 214 420 200",
-  },
-  {
-    slug: "pos",
-    x: 680,
-    y: 286,
-    label: { x: 680, y: 344, anchor: "middle" },
-    line: "M560 220C610 224 650 250 680 286",
   },
 ];

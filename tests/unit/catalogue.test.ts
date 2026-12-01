@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import productsJson from "../../content/products.json";
 import type { Product } from "@/content/schema";
-import { FAMILIES } from "@/content/taxonomy";
+import { FAMILIES, isRetiredFamily } from "@/content/taxonomy";
 import { toCard } from "@/content/cards";
 import { keyFacts } from "@/content/facts";
 import { createIndex, searchSlugs, tokenize } from "@/lib/search";
 import { activeFilterCount, applyFilters, facetCounts, parseFilters, serializeFilters } from "@/lib/filters";
 import { compareRows } from "@/lib/compare";
 
-const products = (productsJson as Product[]).filter((p) => !p.duplicateOf);
+// The products the site shows (catalogue.ts): no duplicates, no retired family (POS, removed 1 Dec 2026).
+const products = (productsJson as Product[]).filter((p) => !p.duplicateOf && !isRetiredFamily(p.family));
 const bySlug = (s: string) => products.find((p) => p.slug === s)!;
 const cards = products.map(toCard);
 const familyNames = Object.fromEntries(FAMILIES.map((f) => [f.slug, f.name]));

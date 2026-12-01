@@ -82,7 +82,7 @@ export async function PageHero(props: Props) {
             )}
             {!scene && photo && (
               // The photo's own pixel width caps how large it is shown, so no AIMS photograph is upscaled
-              // (taste photo-upscale; POS photographs are 262–350px wide). Data, not a design value.
+              // (taste photo-upscale; some AIMS photographs are only a few hundred pixels wide). Data, not a design value.
               <div
                 // A cut-out product photograph stands in the still studio light (motion/entrance.css); a framed
                 // screen capture keeps its plain white panel.
