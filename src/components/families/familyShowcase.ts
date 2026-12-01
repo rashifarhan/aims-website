@@ -30,7 +30,7 @@ const c = (file: string, w: number, h: number): Cutout => ({ src: `/images/cutou
 const CARD = c("id-card-thick", 629, 402);
 const READER = c("kr600", 371, 573);
 const EXIT = c("alf-b21-exit-button", 739, 738);
-const MAG = c("al-280d-led-electric-magnetic-door-lock-model", 728, 440);
+const LOCK = c("acm-100s", 784, 516);
 const PANEL = c("inbio-pro-260", 753, 506);
 const BARRIER = c("zkteco-barrier-gates-bgm-1060", 816, 290);
 const HOTEL = c("zkteco-lh6500-door-lock", 409, 717);
@@ -56,7 +56,7 @@ export const FAMILY_SHOW: FamilyShow[] = [
       { img: PANEL, x: 260, y: 330, width: 190, rotate: -10, depth: 0.6 },
       { img: READER, x: 1000, y: 230, width: 115, rotate: 10, depth: 0.8 },
       { img: CARD, x: 300, y: 560, width: 150, rotate: 12, depth: 0.5 },
-      { img: MAG, x: 960, y: 610, width: 220, rotate: -8, depth: 0.7 },
+      { img: LOCK, x: 960, y: 610, width: 220, rotate: -8, depth: 0.7 },
       { img: PANEL, x: -60, y: 640, width: 300, rotate: 14, depth: 1.4, blur: true },
       { img: CARD, x: 1280, y: 50, width: 200, rotate: -16, depth: 1.3, blur: true },
     ],
@@ -79,7 +79,7 @@ export const FAMILY_SHOW: FamilyShow[] = [
       { img: CARD, x: 300, y: 345, width: 140, rotate: -14, depth: 0.6 },
       { img: READER, x: 1010, y: 220, width: 110, rotate: 9, depth: 0.8 },
       { img: EXIT, x: 280, y: 540, width: 120, rotate: -8, depth: 0.5 },
-      { img: MAG, x: 980, y: 620, width: 200, rotate: -12, depth: 0.7 },
+      { img: LOCK, x: 980, y: 620, width: 200, rotate: -12, depth: 0.7 },
       { img: CARD, x: -40, y: 630, width: 280, rotate: 18, depth: 1.4, blur: true },
       { img: READER, x: 1290, y: 40, width: 170, rotate: -10, depth: 1.3, blur: true },
     ],
@@ -137,19 +137,20 @@ export const FAMILY_SHOW: FamilyShow[] = [
     wordEm: 9.119,
     ground: FAMILY_GROUND["door-hardware"],
     hero: {
-      ...c("al-280d-led-electric-magnetic-door-lock-model", 728, 440),
-      model: "AL 280D(LED)",
-      productSlug: "al-280d-led-electric-magnetic-door-lock-model",
-      x: 400,
-      y: 310,
-      width: 640,
+      // The ACM-100S bolt lock leads: its cut-out has clean edges; the magnetic locks' have ragged white rims (1 Dec 2026).
+      ...LOCK,
+      model: "ACM 100S",
+      productSlug: "acm-100s",
+      x: 420,
+      y: 290,
+      width: 600,
     },
     tileWidth: 70,
     bits: [
       { img: EXIT, x: 250, y: 330, width: 115, rotate: -10, depth: 0.6 },
       { img: READER, x: 1030, y: 210, width: 110, rotate: 10, depth: 0.8 },
       { img: CARD, x: 190, y: 660, width: 150, rotate: 14, depth: 0.5 },
-      { img: MAG, x: 980, y: 630, width: 210, rotate: -10, depth: 0.7 },
+      { img: LOCK, x: 980, y: 630, width: 210, rotate: -10, depth: 0.7 },
       { img: EXIT, x: -20, y: 620, width: 230, rotate: 16, depth: 1.4, blur: true },
       { img: READER, x: 1290, y: 40, width: 170, rotate: -12, depth: 1.3, blur: true },
     ],
