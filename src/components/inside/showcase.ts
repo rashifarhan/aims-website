@@ -45,10 +45,11 @@ export const SHOWCASE: readonly ShowcaseFamily[] = [
   },
   {
     slug: "door-hardware",
-    // The ACM-100S bolt lock leads: its cut-out has clean edges; the magnetic locks' have ragged white rims (1 Dec 2026).
-    model: "ACM 100S",
-    productSlug: "acm-100s",
-    image: cut("acm-100s", 784, 516),
+    // The ZKTeco KR602 keypad reader leads (owner's pick, 1 Dec 2026): every lock cut-out in the owner's catalogue has a
+    // pale, ragged rim at hero size; the KR602's edge is clean.
+    model: "KR602",
+    productSlug: "kr602",
+    image: cut("kr602", 547, 551),
   },
 ];
 
