@@ -249,7 +249,7 @@ test("desktop: tabs, arrows and the arrow keys jump the scroll to a family", asy
   test.skip(isMobile, "tabs and arrows are hidden on phones");
   await page.goto("/", { waitUntil: "networkidle" });
   await expect.poll(async () => (await stageState(page)).mode).toBe("pinned");
-  await page.getByRole("button", { name: "Door hardware", exact: true }).click();
+  await page.getByRole("button", { name: "Accessories", exact: true }).click();
   await expect.poll(async () => (await stageState(page)).shown, { timeout: 4000 }).toBe(4);
   const before = await page.evaluate(() => scrollY);
   expect(before).toBeGreaterThan(0);

@@ -376,11 +376,11 @@ test.describe("categories", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Smart & hotel locks");
     // The family links are a desktop row (removed on a phone, Design rules → Layout).
     await expect(page.locator('.fam-tabs a[aria-current="page"]')).toHaveText("Smart & hotel locks");
-    await expect(page.getByRole("link", { name: /Next: Door hardware/ })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: /Next: Accessories/ })).toHaveAttribute(
       "href",
       "/products/door-hardware",
     );
-    await expect(page.getByRole("heading", { level: 2, name: "Door hardware" })).toBeAttached();
+    await expect(page.getByRole("heading", { level: 2, name: "Accessories" })).toBeAttached();
   });
 });
 

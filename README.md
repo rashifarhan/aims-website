@@ -86,7 +86,8 @@ and pass axe with zero violations.
   the old `/blog/zkteco--pos-point-of-sales` 301 straight to `/products` (`/ar/...` to `/ar/products`). The live
   catalogue is 153 products. AIMS's POS blog articles keep their URLs and now lead to the solutions hub.
 - **"Parts" is "Accessories".** The door-hardware slide's giant word is ACCESSORIES (`wordEm` 9.119, measured like the
-  others); the slug, URLs and the "Door hardware" tab label are unchanged.
+  others); the family's name, tab and ticket read "Accessories" too (Arabic الملحقات), because
+  it holds readers and cards as well as locks; the slug `door-hardware` and its URLs are unchanged.
 - **A contact rail on every page, from the first screen** (`shell/ContactRail.tsx`), as on aimsuae.me: WhatsApp (with
   a pre-filled message), the showroom line and email, fixed at the inline-end edge and centred vertically. This
   overrides Design Doc 6 ("no floating button in the first screen") by client decision, and replaces the earlier

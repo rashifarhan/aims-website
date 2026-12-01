@@ -151,7 +151,7 @@ export const ROUTES: RouteEntry[] = [
   { path: "/products/compare", title: "Compare products", template: "T4 Listing", priority: "P0", status: "built" },
   {
     path: "/products/door-hardware",
-    title: "Door hardware",
+    title: "Accessories",
     template: "T4 Listing",
     priority: "P1",
     status: "built",

@@ -50,7 +50,7 @@ test.describe("header and menus", () => {
     const sheet = page.getByRole("dialog", { name: "Menu" });
     await expect(sheet).toBeVisible();
     await sheet.locator("summary", { hasText: "Products" }).click();
-    await expect(sheet.getByRole("link", { name: /Door hardware/ })).toBeVisible();
+    await expect(sheet.getByRole("link", { name: /Accessories/ })).toBeVisible();
     await expect(sheet.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute("href", /wa\.me\/971565240495/);
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
