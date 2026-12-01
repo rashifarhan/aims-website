@@ -46,3 +46,13 @@ for (const locale of ["en", "ar"] as const) {
     expect(results.violations).toEqual([]);
   });
 }
+
+// No friction (client feedback): a tap on the rail goes straight to WhatsApp, with no preview notice in between.
+test("contact rail opens WhatsApp in one tap", async ({ page, context }) => {
+  await page.goto("/");
+  const rail = page.getByRole("navigation", { name: "Contact AIMS" });
+  const tab = context.waitForEvent("page");
+  await rail.getByRole("link").first().click();
+  expect((await tab).url()).toMatch(/wa\.me|whatsapp\.com/);
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});

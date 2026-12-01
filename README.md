@@ -90,9 +90,9 @@ and pass axe with zero violations.
 - **A contact rail on every page, from the first screen** (`shell/ContactRail.tsx`), as on aimsuae.me: WhatsApp (with
   a pre-filled message), the showroom line and email, fixed at the inline-end edge and centred vertically. This
   overrides Design Doc 6 ("no floating button in the first screen") by client decision, and replaces the earlier
-  floating WhatsApp/call buttons that waited for the first scroll. The links still go through the preview notice
-  (Plan risk R5) until `NEXT_PUBLIC_LIVE_CONTACT=true`; in production they open WhatsApp, the dialler or the mail app
-  in one tap.
+  floating WhatsApp/call buttons that waited for the first scroll. The client asked for no friction, so the rail's
+  links open WhatsApp, the dialler or the mail app in one tap even on previews; they skip the preview notice (Plan
+  risk R5) that still guards the other contact links until `NEXT_PUBLIC_LIVE_CONTACT=true`.
 
 ### Direction 3: product family slider, home page (branch `claude/direction-3-families`, 27 Nov 2026)
 
