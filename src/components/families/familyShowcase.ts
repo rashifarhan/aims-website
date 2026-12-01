@@ -27,14 +27,14 @@ export type FamilyShow = {
 
 const c = (file: string, w: number, h: number): Cutout => ({ src: `/images/cutouts/${file}.png`, w, h });
 
-const CARD = c("id-card-thick", 628, 403);
-const READER = c("kr600", 371, 576);
-const EXIT = c("alf-b21-exit-button", 506, 495);
-const MAG = c("al-280d-led-electric-magnetic-door-lock-model", 726, 437);
-const PANEL = c("inbio-pro-260", 818, 532);
-const BARRIER = c("zkteco-barrier-gates-bgm-1060", 813, 287);
-const HOTEL = c("zkteco-lh6500-door-lock", 405, 714);
-const POS2 = c("zk1515-series", 238, 268);
+const CARD = c("id-card-thick", 629, 402);
+const READER = c("kr600", 371, 573);
+const EXIT = c("alf-b21-exit-button", 739, 738);
+const MAG = c("al-280d-led-electric-magnetic-door-lock-model", 728, 440);
+const PANEL = c("inbio-pro-260", 753, 506);
+const BARRIER = c("zkteco-barrier-gates-bgm-1060", 816, 290);
+const HOTEL = c("zkteco-lh6500-door-lock", 409, 717);
+const POS2 = c("zk1515-series", 1071, 1200);
 
 /* Positions are in the 1440 × 900 design frame. The headline owns the top-left corner (x < 460, y < 330), so no
    piece sits there. Depth sets how far a piece drifts with the pointer. */
@@ -68,7 +68,7 @@ export const FAMILY_SHOW: FamilyShow[] = [
     wordEm: 3.17,
     ground: FAMILY_GROUND["time-attendance"],
     hero: {
-      ...c("zkteco-iface-990-plus", 674, 635),
+      ...c("zkteco-iface-990-plus", 569, 593),
       model: "iFace 990 Plus",
       productSlug: "zkteco-iface-990-plus",
       x: 500,
@@ -91,7 +91,7 @@ export const FAMILY_SHOW: FamilyShow[] = [
     wordEm: 4.448,
     ground: FAMILY_GROUND["entrance-control"],
     hero: {
-      ...c("zkteco-mars-b1200-double-swing-barrier-gate", 500, 588),
+      ...c("zkteco-mars-b1200-double-swing-barrier-gate", 496, 586),
       model: "MARS-B1200",
       productSlug: "zkteco-mars-b1200-double-swing-barrier-gate",
       x: 450,
@@ -114,7 +114,7 @@ export const FAMILY_SHOW: FamilyShow[] = [
     wordEm: 4.378,
     ground: FAMILY_GROUND["door-locks"],
     hero: {
-      ...c("zkteco-tl700-fingerprint-smart-door-lock", 734, 693),
+      ...c("zkteco-tl700-fingerprint-smart-door-lock", 738, 697),
       model: "TL700",
       productSlug: "zkteco-tl700-fingerprint-smart-door-lock",
       x: 470,
@@ -137,7 +137,7 @@ export const FAMILY_SHOW: FamilyShow[] = [
     wordEm: 4.266,
     ground: FAMILY_GROUND["door-hardware"],
     hero: {
-      ...c("al-280d-led-electric-magnetic-door-lock-model", 726, 437),
+      ...c("al-280d-led-electric-magnetic-door-lock-model", 728, 440),
       model: "AL 280D(LED)",
       productSlug: "al-280d-led-electric-magnetic-door-lock-model",
       x: 400,
@@ -160,7 +160,7 @@ export const FAMILY_SHOW: FamilyShow[] = [
     wordEm: 2.65,
     ground: FAMILY_GROUND["pos"],
     hero: {
-      ...c("zkaio1000", 209, 268),
+      ...c("zkaio1000", 442, 559),
       model: "ZKAIO1000",
       productSlug: "zkaio1000",
       x: 540,

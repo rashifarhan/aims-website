@@ -14,17 +14,17 @@ import { FloodSection } from "@/components/families/FloodSection";
  * them, each linking to the solution page that fits it.
  */
 const PLACES = [
-  { key: "carPark", img: "zkteco-barrier-gates-bgm-1060", w: 818, h: 292, size: 100, solution: "entrance-parking" },
+  { key: "carPark", img: "zkteco-barrier-gates-bgm-1060", w: 816, h: 290, size: 100, solution: "entrance-parking" },
   {
     key: "office",
     img: "zkteco-mars-b1200-double-swing-barrier-gate",
-    w: 500,
-    h: 588,
+    w: 496,
+    h: 586,
     size: 74,
     solution: "entrance-parking",
   },
-  { key: "entrance", img: "kr600", w: 376, h: 575, size: 40, solution: "access-control" },
-  { key: "hotel", img: "zkteco-lh6500-door-lock", w: 411, h: 719, size: 38, solution: "door-locks" },
+  { key: "entrance", img: "kr600", w: 371, h: 573, size: 40, solution: "access-control" },
+  { key: "hotel", img: "zkteco-lh6500-door-lock", w: 409, h: 717, size: 38, solution: "door-locks" },
 ] as const;
 
 export async function HomePlaces() {
