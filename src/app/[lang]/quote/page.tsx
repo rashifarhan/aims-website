@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { WordStage } from "@/components/word-stage/WordStage";
+import { PageIntro } from "@/components/page-intro/PageIntro";
 import "@/components/inside/skin.css";
 import { QuoteView } from "@/components/quote/QuoteView";
 import type { CatalogEntry } from "@/components/quote/QuoteItems";
@@ -39,7 +39,7 @@ export default async function QuotePage() {
 
   return (
     <main id="main" data-quote-page className="d2 w-full flex-1">
-      <WordStage
+      <PageIntro
         id="hero-title"
         crumbs={[
           { href: href("/"), label: t.common.home },

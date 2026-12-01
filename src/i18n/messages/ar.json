@@ -1983,7 +1983,6 @@
   },
   "productsStage": {
     "shown": "المعروض: {model}",
-    "crumbs": "مسار التنقل",
     "hubLead": "{count} منتجًا. ابحث برمز الطراز، أو اختر فئة أدناه.",
     "quote": "اطلب عرض سعر",
     "familyCount": "{count} منتجًا",
@@ -1996,28 +1995,17 @@
     "seeAll": "شاهد كل المنتجات ({count})",
     "tabsLabel": "فئات المنتجات",
     "tabAll": "الكل",
-    "closeEyebrow": "التوريد والتركيب",
-    "otherFamilies": "فئات أخرى",
-    "allFamilies": "الفئات الخمس",
     "fullSpecs": "عرض المواصفات الكاملة"
   },
   "softwareStage": {
     "rowType": "النوع"
   },
   "wordStage": {
-    "services": "INSTALL",
-    "about": "AIMS",
-    "locations": "UAE",
     "aboutTicket": "AIMS بالأرقام",
     "locationsTicket": "أين تجد AIMS",
     "contactTicket": "اتصل بـ AIMS"
   },
   "locationsStage": {
-    "words": {
-      "dubai": "DUBAI",
-      "oman": "OMAN",
-      "kenya": "KENYA"
-    },
     "rowHours": "ساعات العمل",
     "hoursValue": "لم تُنشر بعد: اتصل قبل زيارتك",
     "rowInstall": "التركيب",

@@ -3,7 +3,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
 import { SOLUTION_PAGES } from "@/content/solutionPages";
-import { SolutionStage } from "@/components/solution/SolutionStage";
+import { SolutionIntro } from "@/components/solution/SolutionIntro";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
 import { AttendanceStory } from "@/components/solution/AttendanceStory";
 import { SolutionMethods } from "@/components/solution/SolutionMethods";
@@ -39,7 +39,7 @@ export default async function TimeAttendanceSolution() {
   }));
   return (
     <main id="main" className="d2">
-      <SolutionStage page={PAGE} copy={c} />
+      <SolutionIntro page={PAGE} copy={c} />
       <AttendanceStory />
       <SolutionMethods idPrefix="ta" page={PAGE} copy={c.methods} />
       <SolutionProducts idPrefix="ta" page={PAGE} copy={c.products} />

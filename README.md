@@ -105,6 +105,30 @@ and pass axe with zero violations.
   edges, so header and page still align. Horizontal rows bleed only to the start edge; ticket rows wrap a long value;
   at 320px long heading words hyphenate. On a short screen the rail stays a tighter column on the same edge.
 
+### Owner feedback, 1 Dec 2026: inner pages drop the home hero's giant word and dark stage
+
+The giant word and the dark green full-bleed stage are the home hero's signature; copied onto every page they stopped
+meaning anything, and inner pages exist to do a job (compare, read specs, ask for a quote). **This supersedes the 28
+and 29 Nov entries below** that gave Services, About, Locations, the location pages, the solution pages, the software
+pages and the product page a word stage or a night stage, and the products pages their closing giant words.
+
+- **One calm, light intro for inner pages** (`page-intro/PageIntro.tsx`): crumbs, the H1, the lead and at most two
+  actions at the start on the page's white, and at the end either the page's facts on the cream ticket (About,
+  Locations, Contact) or AIMS's product photograph large and whole on the faint band tint (solutions, location pages,
+  software pages, labelled "Shown: model" where it stands in). No word, no night ground, no glow. Quote and Contact
+  stay compact so the form starts on the first screen.
+- **Product page** (`product-inside/ProductHero.tsx`): crumbs; the photograph whole on the band tint; beside it (stacked
+  on phones) brand · family, the H1, the summary, the six published key facts, quantity, Add to quote and Ask on
+  WhatsApp, all on the first screen at 1440x900. Phones put the purchase before the summary (audit B4). How it
+  connects, fitted with, specs and details follow unchanged; the products pages' closing giant words are gone.
+- **The panels after an intro** (family facts, the place, the platform) and the short heads of the listings, the
+  solutions hub and the software hub (`PageHead`) moved from night to the light grounds. Breadcrumbs lost their night
+  tone. The home page (`/`, `/ar`) keeps its dive, its night sections and its close unchanged.
+- **Quote tray clear of the contact rail** (`shell/quote-tray.css`): the tray now ends at the rail's column
+  (`--page-gutter-end`), so the two never meet at any screen height, mirrored in Arabic.
+- Deleted as unused: `PageStage`, `WordStage`, `ProductsClose`, `ProductInside`, `ProductTicket`, the dead T5
+  `ProductSummary`, `software-inside/words.ts` and their CSS and message keys.
+
 ### Direction 2 "Step inside the terminal": home page (branch `claude/direction-2-step-inside`, 27 Nov 2026)
 
 The redesign branches set aside `main`'s design rules (CLAUDE.md, client decision 27 Nov 2026). This direction's own

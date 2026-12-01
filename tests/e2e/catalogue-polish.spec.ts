@@ -138,12 +138,12 @@ test.describe("no step before the choice", () => {
     ["/products", "main .product-card"],
     ["/software", "main .sw-card"],
     ["/quote", "main a[href$='/products']"],
-    ["/contact", "main .ws-tel"],
+    ["/contact", "main .pi-tel"],
   ] as const) {
     test(`${path} shows its first choice on the first screen`, async ({ page }) => {
       await page.goto(path, { waitUntil: "load" });
       await expect(page.locator("main h1")).toHaveCount(1);
-      await expect(page.locator("main .ps-device, main .ws-word")).toHaveCount(0);
+      await expect(page.locator("main .pi-photo, main .in-word")).toHaveCount(0);
       const box = await page.locator(first).first().boundingBox();
       const height = page.viewportSize()?.height ?? 0;
       expect(box?.y ?? height).toBeLessThan(height - 48);

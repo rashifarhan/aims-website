@@ -1,0 +1,25 @@
+/* The software page's panel after its intro (SoftwareInside.tsx): the platform's ticket beside its summary and Add to
+   quote, which sits on white so its states keep their measured contrast. */
+.ps-prod-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.ps-prod-copy .in-lead {
+  margin-block-start: 0;
+}
+.ps-buy {
+  display: inline-block;
+  margin-block-start: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-ticket-line);
+  border-radius: 1rem;
+  background: var(--color-paper);
+  color: var(--color-ticket-ink);
+}
+@media (min-width: 1024px) {
+  .ps-prod-grid {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}

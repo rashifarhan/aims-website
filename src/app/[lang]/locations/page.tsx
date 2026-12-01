@@ -4,7 +4,7 @@ import { LocationOffices } from "@/components/locations/LocationOffices";
 import { ReachMap } from "@/components/home/ReachMap";
 import { ReachBand } from "@/components/ui/ReachBand";
 import { ClosePanel } from "@/components/ui/ClosePanel";
-import { WordStage } from "@/components/word-stage/WordStage";
+import { PageIntro } from "@/components/page-intro/PageIntro";
 import "@/components/inside/skin.css";
 import { SolutionQuestions } from "@/components/solution/SolutionQuestions";
 import { localePath } from "@/i18n/config";
@@ -35,9 +35,8 @@ export default async function LocationsHub() {
   const href = (p: string) => localePath(locale, p);
   return (
     <main id="main" className="d2">
-      <WordStage
+      <PageIntro
         id="hero-title"
-        word={t.wordStage.locations}
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/locations"), label: t.nav.locations },

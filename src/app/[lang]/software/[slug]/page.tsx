@@ -12,16 +12,16 @@ import { AddSoftwareToQuote } from "@/components/software/AddSoftwareToQuote";
 import { loadSoftwarePage } from "@/components/software/softwareCopy";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
-import { PageStage } from "@/components/products-inside/PageStage";
+import Link from "next/link";
+import { PageIntro } from "@/components/page-intro/PageIntro";
 import { SOLUTION_STAGES, type ProductStage } from "@/components/products-inside/stages";
 import { SoftwareInside } from "@/components/software-inside/SoftwareInside";
-import { SOFTWARE_STAGE } from "@/components/software-inside/words";
 import { fmt } from "@/i18n/format";
 import "@/components/software/software.css";
 import "@/components/inside/inside.css";
 import "@/components/inside/skin.css";
 import "@/components/products-inside/products-inside.css";
-import "@/components/product-inside/product-inside.css";
+import "@/components/software-inside/software-inside.css";
 
 /** The built software pages (Plan 12 #29–31). URLs are unchanged from aimsuae.me (AT-13). */
 export function generateStaticParams() {
@@ -48,7 +48,7 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
   const { slug } = await params;
   if (!isBuiltSoftware(slug)) notFound();
   const { software, t, c, page, addLabels, href } = await loadSoftwarePage(slug);
-  // The platform's own picture on its plate; without one, a terminal it runs on, labelled "Shown".
+  // The platform's own picture; without one, a terminal it runs on, labelled "Shown".
   const stage: ProductStage = software.image
     ? {
         model: software.name,
@@ -62,15 +62,9 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
   return (
     <main id="main" className="d2">
       {/* The h1 names the platform and its category (impeccable craft floor); the lead says what it does and where
-          AIMS sets it up. Its picture stands on the cream plate the dive flies into. */}
-      <PageStage
-        id="software-detail-stage"
-        stage={stage}
-        plate={!!software.image}
-        alt={software.image?.alt}
-        productHref={software.image ? undefined : href(`/product/${stage.productSlug}`)}
-        word={SOFTWARE_STAGE[slug].word}
-        ground={SOFTWARE_STAGE[slug].ground}
+          AIMS sets it up. Its picture stands whole on the intro's light surface (owner feedback, 1 Dec 2026). */}
+      <PageIntro
+        id="software-intro-title"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/software"), label: c.software },
@@ -80,9 +74,16 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
         lead={page.lead}
         primary={{ href: "#terminals", label: page.jump }}
         secondary={{ href: href("/quote"), label: t.productsStage.quote }}
-      >
-        <SoftwareInside software={software} t={t} jump={page.jump} addToQuote={addToQuote} />
-      </PageStage>
+        photo={{ ...stage.image, alt: software.image?.alt ?? stage.model }}
+        fact={
+          software.image ? undefined : (
+            <Link href={href(`/product/${stage.productSlug}`)}>
+              {fmt(t.productsStage.shown, { model: stage.model })}
+            </Link>
+          )
+        }
+      />
+      <SoftwareInside software={software} t={t} jump={page.jump} addToQuote={addToQuote} />
       <SoftwareFeatures slug={slug} />
       <SoftwareTerminals slug={slug} />
       <SoftwareSetup slug={slug} />

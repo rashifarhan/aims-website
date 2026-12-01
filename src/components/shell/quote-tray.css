@@ -8,12 +8,14 @@
 .quote-tray[data-on] {
   position: fixed;
   inset-block-end: 1rem;
-  inset-inline: 0;
+  /* Owner feedback, 1 Dec 2026: the tray never covers the contact rail. Its end edge stops at the rail's column
+     (globals.css --page-gutter-end), so the two never meet on any screen height; logical, so Arabic mirrors it. */
+  inset-inline: var(--page-gutter) var(--page-gutter-end);
   z-index: 30;
   display: flex;
   align-items: center;
   gap: 1rem;
-  inline-size: min(42rem, 100% - 2 * var(--page-gutter));
+  max-inline-size: 42rem;
   margin-inline: auto;
   padding-block: 0.625rem;
   padding-inline: 0.75rem 0.625rem;

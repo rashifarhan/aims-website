@@ -3,7 +3,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
 import { SOLUTION_PAGES } from "@/content/solutionPages";
-import { SolutionStage } from "@/components/solution/SolutionStage";
+import { SolutionIntro } from "@/components/solution/SolutionIntro";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
 import { SolutionDoor } from "@/components/solution/access-control/SolutionDoor";
 import { SolutionMethods } from "@/components/solution/SolutionMethods";
@@ -44,7 +44,7 @@ export default async function AccessControlSolution() {
   }));
   return (
     <main id="main" className="d2 t3-page">
-      <SolutionStage page={PAGE} copy={c} />
+      <SolutionIntro page={PAGE} copy={c} />
       <SolutionDoor idPrefix="ac" />
       <SolutionMethods idPrefix="ac" page={PAGE} copy={c.methods} />
       <SolutionProducts idPrefix="ac" page={PAGE} copy={c.products} />

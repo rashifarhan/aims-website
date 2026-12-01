@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { PageHead } from "@/components/inside/PageHead";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
-import { ProductsClose } from "@/components/products-inside/ProductsClose";
 import { FAMILY_ORDER } from "@/components/products-inside/stages";
 import { products, productsInFamily } from "@/content/catalogue";
 import { toCard } from "@/content/cards";
@@ -16,8 +15,9 @@ import "@/components/products-inside/products-inside.css";
 import "./catalogue.css";
 
 /**
- * The products hub and the six family pages, direction 2 (CLAUDE.md → Design rules): a short night head (crumbs, the
- * H1, the count) and at once the list on paper, the families as tabs on top · the close on night. No stage and no
+ * The products hub and the family pages, direction 2 (CLAUDE.md → Design rules): a short light head (crumbs, the H1,
+ * the count) and at once the list on paper, the families as tabs on top. The home page's closing giant words stay
+ * on the home page (owner feedback, 1 Dec 2026). No stage and no
  * dive here (client decision, 28 Nov 2026): a visitor who picked a category came for its products, so the first
  * screen shows them. The interactive list reads the URL, so it sits in <Suspense>; the fallback is the same list
  * unfiltered, which is what crawlers and no-JS visitors get.
@@ -87,7 +87,6 @@ export async function ListingPage({ family }: { family?: FamilySlug }) {
         </div>
       </section>
 
-      <ProductsClose current={family} />
       <SmoothScroll />
     </main>
   );

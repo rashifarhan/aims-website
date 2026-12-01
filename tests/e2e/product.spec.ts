@@ -30,34 +30,41 @@ test.describe("product page (T5)", () => {
     }
   });
 
-  // Owner review, 29 Nov 2026: the product's own cut-out on the night stage, no giant word, no plate or frame, and no
-  // empty band where the word was; the ticket starts on the header's edge, the product stands beside it.
+  // Owner feedback, 1 Dec 2026: a calm, light product page. The photograph large and whole on a plain light surface
+  // (no dark stage, no giant word), beside the H1, the key facts, Add to quote and Ask on WhatsApp, all on the first
+  // screen at 1440x900; the photograph starts on the header's edge.
   for (const path of ["/product/f18", "/ar/product/f18", "/product/zkteco-barrier-gates-bgm-1060"]) {
-    test(`${path}: the product stands on the stage beside its ticket, with no word or plate`, async ({ page }) => {
+    test(`${path}: the photograph stands on a light surface beside the facts and the purchase`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path);
-      const stage = page.locator("#product-stage");
-      await expect(stage.locator(".ps-word")).toHaveCount(0);
-      await expect(stage).not.toHaveAttribute("data-plate");
-      const img = stage.locator(".ps-device img");
-      await expect(img).toHaveAttribute("src", /product-cutouts/);
-      await expect(stage.locator(".ps-device")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      const hero = page.locator("main .pd");
+      await expect(page.locator("main .in-word, main .in-stage")).toHaveCount(0);
+      await expect(hero).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(hero.locator(".pd-photo")).toHaveCSS("background-color", "rgb(247, 250, 248)");
+      await expect(hero.locator(".pd-photo img")).toHaveAttribute("src", /product-cutouts/);
 
       const ar = path.startsWith("/ar");
       const shell = await page.locator("header .wrap").first().boundingBox();
-      const copy = await stage.locator(".ps-copy").boundingBox();
-      const product = await stage.locator(".ps-rise").boundingBox();
-      if (!shell || !copy || !product) throw new Error(`the header, ticket and product must render on ${path}`);
-      expect(ar ? copy.x + copy.width : copy.x).toBeCloseTo(ar ? shell.x + shell.width : shell.x, 0);
-      // Side by side: the product on the end side of the ticket, and both on the first screen.
-      if (ar) expect(product.x + product.width).toBeLessThanOrEqual(copy.x);
-      else expect(product.x).toBeGreaterThanOrEqual(copy.x + copy.width);
-      expect(Math.max(copy.y + copy.height, product.y + product.height)).toBeLessThanOrEqual(900);
-      // No empty band: the stage is at most 12rem taller than its product, so the first panel follows soon after.
-      const inside = await stage.locator(".ps-inside").boundingBox();
-      const bottom = Math.max(copy.y + copy.height, product.y + product.height);
-      expect((inside?.y ?? 0) - bottom).toBeLessThanOrEqual(160);
+      const photo = await hero.locator(".pd-photo").boundingBox();
+      const info = await hero.locator(".pd-info").boundingBox();
+      if (!shell || !photo || !info) throw new Error(`the header, photograph and facts must render on ${path}`);
+      expect(ar ? photo.x + photo.width : photo.x).toBeCloseTo(ar ? shell.x + shell.width : shell.x, 0);
+      // Side by side: the facts on the end side of the photograph.
+      if (ar) expect(info.x + info.width).toBeLessThanOrEqual(photo.x);
+      else expect(info.x).toBeGreaterThanOrEqual(photo.x + photo.width);
+      // Everything a buyer needs is on the first screen (the key facts where AIMS publishes two or more).
+      for (const el of [
+        hero.locator("h1"),
+        hero.locator("section[aria-labelledby='key-specs']"),
+        hero.locator("[data-quote-add] button.home-button"),
+        hero.locator("[data-quote-add] .home-button-whatsapp"),
+        hero.locator(".pd-photo"),
+      ]) {
+        if (!(await el.count())) continue;
+        const box = await el.boundingBox();
+        expect((box?.y ?? 900) + (box?.height ?? 0)).toBeLessThanOrEqual(900);
+      }
     });
   }
 
@@ -72,7 +79,7 @@ test.describe("product page (T5)", () => {
     // A product AIMS publishes no key facts for shows its summary alone, and no jump to a table it doesn't have.
     await page.goto("/product/acm-100s");
     await expect(page.getByRole("region", { name: "Key specifications" })).toHaveCount(0);
-    await expect(page.locator(".ps-prod-copy .in-lead")).toBeVisible();
+    await expect(page.locator(".pd-lead")).toBeVisible();
     await expect(page.getByRole("link", { name: "See the full specifications" })).toHaveCount(0);
   });
 

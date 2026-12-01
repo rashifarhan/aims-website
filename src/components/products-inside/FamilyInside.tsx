@@ -11,7 +11,7 @@ import { familyFacts } from "@/lib/familyFacts";
 import { FAMILY_STAGES, type ProductStage } from "./stages";
 
 /**
- * The panel after a solution page's stage: a ticket of the family's facts, every figure counted from the catalogue
+ * The panel after a solution page's intro: a ticket of the family's facts, every figure counted from the catalogue
  * (familyFacts; CLAUDE.md, Truth), the model shown (`stage`), and shortcuts that open the family's list filtered.
  */
 export async function FamilyInside({
@@ -61,7 +61,7 @@ export async function FamilyInside({
   ].slice(0, 5);
 
   return (
-    <div className="ps-glass ps-fam">
+    <div className="ps-glass ps-fam in-paper">
       <p className="ps-head in-mono">
         <span>{fmt(s.familyCount, { count: facts.total })}</span>
       </p>

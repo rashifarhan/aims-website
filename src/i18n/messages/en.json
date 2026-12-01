@@ -1983,7 +1983,6 @@
   },
   "productsStage": {
     "shown": "Shown: {model}",
-    "crumbs": "Breadcrumb",
     "hubLead": "{count} products. Search by model code, or pick a family below.",
     "quote": "Request a quote",
     "familyCount": "{count} products",
@@ -1996,28 +1995,17 @@
     "seeAll": "See all {count} products",
     "tabsLabel": "Product families",
     "tabAll": "All",
-    "closeEyebrow": "Supply and install",
-    "otherFamilies": "Other families",
-    "allFamilies": "The five families",
     "fullSpecs": "See the full specifications"
   },
   "softwareStage": {
     "rowType": "Type"
   },
   "wordStage": {
-    "services": "INSTALL",
-    "about": "AIMS",
-    "locations": "UAE",
     "aboutTicket": "AIMS in figures",
     "locationsTicket": "Where AIMS is",
     "contactTicket": "Call AIMS"
   },
   "locationsStage": {
-    "words": {
-      "dubai": "DUBAI",
-      "oman": "OMAN",
-      "kenya": "KENYA"
-    },
     "rowHours": "Opening hours",
     "hoursValue": "Not published yet: call before you visit",
     "rowInstall": "Installation",

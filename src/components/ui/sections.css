@@ -383,7 +383,7 @@ main:has(> .page-hero-split) {
   }
 }
 /* The entrance, once on load (~1.1 s, then it stands): the copy rises in turn, the photograph settles.
-   Reduced motion keeps everything at rest (CLAUDE.md §3). PageHero and the T5 product summary use it. */
+   Reduced motion keeps everything at rest (CLAUDE.md §3). PageHero uses it. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-enter {
     animation: hero-copy-in 800ms var(--ease-aims) both;

@@ -105,17 +105,19 @@ test("phones scroll the terminals sideways without widening the page", async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-// Direction 2: the stage stands the Horus H1 before TIME, loaded first as the LCP image, and the family's facts
-// follow it.
-test("the stage shows the Horus H1 before its word, and the family's facts inside", async ({ page }) => {
+// Direction 2: the light intro shows the Horus H1, loaded first as the LCP image, with no giant word (owner feedback,
+// 1 Dec 2026), and the family's facts follow it.
+test("the intro shows the Horus H1 with no giant word, and the family's facts follow", async ({ page }) => {
   await page.goto(PATH);
-  const photo = page.locator(".ps-device img");
+  const photo = page.locator(".pi-photo img");
   await expect(photo).toBeVisible();
   await expect(photo).toHaveAttribute("src", /horus-h1/);
   // Next 16's `preload` loads the LCP photo early through a preload link (CLAUDE.md §3).
   await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="horus-h1"]')).toHaveCount(1);
-  await expect(page.locator(".ps-word")).toHaveText("TIME");
-  await expect(page.locator(".ps-inside").getByRole("heading", { level: 2, name: "Time attendance" })).toBeAttached();
+  await expect(page.locator("main .in-word")).toHaveCount(0);
+  await expect(
+    page.locator(".pi + .ps-glass").getByRole("heading", { level: 2, name: "Time attendance" }),
+  ).toBeAttached();
 });
 
 test("reduced motion: the hero is still and the story steps keep their natural height", async ({ page }) => {

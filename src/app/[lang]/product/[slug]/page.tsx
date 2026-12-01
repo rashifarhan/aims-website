@@ -12,14 +12,9 @@ import "@/components/catalogue/catalogue.css";
 import "@/components/product/product.css";
 import "@/components/inside/inside.css";
 import "@/components/inside/skin.css";
-import "@/components/products-inside/products-inside.css";
 import "@/components/product-inside/product-inside.css";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
-import { ProductInside } from "@/components/product-inside/ProductInside";
-import { ProductTicket } from "@/components/product-inside/ProductTicket";
-import { PageStage } from "@/components/products-inside/PageStage";
-import { ProductsClose } from "@/components/products-inside/ProductsClose";
-import { FAMILY_STAGES, type ProductStage } from "@/components/products-inside/stages";
+import { ProductHero } from "@/components/product-inside/ProductHero";
 import { fittedWith, productBySlug, productCutout, products, uniqueName } from "@/content/catalogue";
 import type { FamilySlug } from "@/content/taxonomy";
 import { localePath } from "@/i18n/config";
@@ -74,10 +69,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   const fitted = fittedWith(p);
   const grounds = productGrounds({ connects: hasConnects, fitted: fitted.length > 0 });
 
-  // AIMS's own photograph, lifted off its studio white, stands on the stage with no plate or frame (owner review,
-  // 29 Nov 2026); a model without one shows its family's stage product, labelled "Shown", so no page stands empty and
-  // none passes off another photo.
-  const stage: ProductStage = cutout ? { model: p.model, productSlug: p.slug, image: cutout } : FAMILY_STAGES[family];
+  // AIMS's own photograph: its transparent cut-out where there is one, else the studio shot (the importer gives every product one; none shows no photo).
+  const photo = cutout
+    ? { src: cutout.src, w: cutout.w, h: cutout.h, alt: image?.alt ?? p.name }
+    : image && { src: image.src, w: image.width, h: image.height, alt: image.alt };
   const crumbs = [
     { href: href("/"), label: t.common.home },
     { href: href(`/products/${family}`), label: familyName },
@@ -86,29 +81,20 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
   return (
     // pb-20 below 1024px keeps the last section clear of the sticky purchase bar (audit T3). `d2` puts the shared
-    // sections below the stage on direction 2's grounds (inside/skin.css).
+    // sections below the first screen on direction 2's grounds (inside/skin.css).
     <main id="main" className="d2 flex-1 pb-20 lg:pb-0">
-      <PageStage
-        id="product-stage"
-        stage={stage}
-        alt={cutout ? image?.alt : undefined}
-        productHref={cutout ? undefined : href(`/product/${stage.productSlug}`)}
+      <ProductHero
+        p={p}
+        name={uniqueName(p)}
+        photo={photo}
+        familyName={familyName}
+        familyHref={href(`/products/${family}`)}
         crumbs={crumbs}
-        ground={family}
-        copy={
-          <ProductTicket
-            p={p}
-            name={uniqueName(p)}
-            titleId="product-stage-title"
-            quoteHref={href("/quote")}
-            addLabels={addLabels}
-            t={t}
-            data={data}
-          />
-        }
-      >
-        <ProductInside p={p} familyName={familyName} familyHref={href(`/products/${family}`)} t={t} data={data} />
-      </PageStage>
+        quoteHref={href("/quote")}
+        addLabels={addLabels}
+        t={t}
+        data={data}
+      />
 
       <ConnectsDiagram
         model={p.model}
@@ -149,8 +135,6 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         data={data}
         ground={grounds.details}
       />
-
-      <ProductsClose current={family} />
 
       <JsonLd
         data={{

@@ -41,3 +41,30 @@ test("pages without an add-to-quote control keep the header badge only", async (
   await page.goto("/about", { waitUntil: "load" });
   await expect(page.getByRole("complementary", { name: "Your quote list" })).toBeHidden();
 });
+
+// Owner feedback, 1 Dec 2026: the tray never covers the contact rail, on a desktop or a phone, in English or Arabic.
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+  [390, 480],
+] as const) {
+  for (const prefix of ["", "/ar"]) {
+    test(`the tray keeps clear of the contact rail at ${width}x${height}${prefix ? " in Arabic" : ""}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.addInitScript(() =>
+        localStorage.setItem(
+          "aims.quote.v1",
+          JSON.stringify({ v: 1, updatedAt: Date.now(), lines: [{ kind: "product", slug: "f18", qty: 1 }] }),
+        ),
+      );
+      await page.goto(`${prefix}/products/time-attendance`, { waitUntil: "load" });
+      const tray = await page.locator(".quote-tray").boundingBox();
+      const rail = await page.locator(".contact-rail").boundingBox();
+      if (!tray || !rail) throw new Error("the tray and the rail must both show");
+      const apart = prefix ? tray.x >= rail.x + rail.width : tray.x + tray.width <= rail.x;
+      expect(apart).toBe(true);
+    });
+  }
+}

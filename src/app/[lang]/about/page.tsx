@@ -5,7 +5,7 @@ import { alternates } from "@/lib/seo";
 import { COMPANY_FIGURES, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 import { AboutStory } from "@/components/company/AboutStory";
 import { ClosePanel } from "@/components/ui/ClosePanel";
-import { WordStage } from "@/components/word-stage/WordStage";
+import { PageIntro } from "@/components/page-intro/PageIntro";
 import "@/components/inside/skin.css";
 import { ReachMap } from "@/components/home/ReachMap";
 import { ReachBand } from "@/components/ui/ReachBand";
@@ -33,9 +33,8 @@ export default async function About() {
   const href = (p: string) => localePath(locale, p);
   return (
     <main id="main" className="d2 co-about w-full flex-1">
-      <WordStage
+      <PageIntro
         id="hero-title"
-        word={t.wordStage.about}
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/about"), label: c.crumb },

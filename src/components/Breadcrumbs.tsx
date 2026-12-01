@@ -4,28 +4,11 @@ import { absoluteUrl } from "@/lib/seo";
 
 export type Crumb = { href: string; label: string };
 
-const TONES = {
-  paper: { nav: "text-sm text-ink-600", current: "text-ink-700", link: "hover:text-ink", sep: "text-ink-300" },
-  // On a direction 2 stage (night ground): mono labels, the current page in lime (CLAUDE.md → Design rules, Type).
-  night: {
-    nav: "in-mono text-night-muted",
-    current: "text-lime",
-    link: "hover:text-word",
-    sep: "text-night-muted/60",
-  },
-} as const;
+// Ink on the light page (every inner page's head is light: owner feedback, 1 Dec 2026).
+const look = { nav: "text-sm text-ink-600", current: "text-ink-700", link: "hover:text-ink", sep: "text-ink-300" };
 
 /** Breadcrumb trail + BreadcrumbList JSON-LD. The last item is the current page. */
-export function Breadcrumbs({
-  items,
-  label,
-  tone = "paper",
-}: {
-  items: Crumb[];
-  label: string;
-  tone?: keyof typeof TONES;
-}) {
-  const look = TONES[tone];
+export function Breadcrumbs({ items, label }: { items: Crumb[]; label: string }) {
   return (
     <nav aria-label={label} className={look.nav}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">

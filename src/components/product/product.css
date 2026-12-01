@@ -2,91 +2,6 @@
  * T5 product page (Design Doc 10, T5; taste sections.md "Every product page"). Loaded by the product page only.
  */
 
-/* ---------- Hero: the photograph big and whole on a lit ground (no border box) ---------- */
-/* Premium pass (client decisions 5 and 7, 24 Nov 2026): the hero is its own stacking context on an opaque white
-   ground with the green light at its top, like every inner hero (ui/sections.css .page-hero). The ridge motif and
-   the still studio light sit on that ground behind the stage, and the photograph multiplies onto all of it, so the
-   rings pass behind the product with no white box around it. */
-.product-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding-block: 1.5rem var(--section-space);
-  background:
-    var(--gradient-hero-glow) no-repeat,
-    var(--color-page);
-}
-.product-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: 1.5rem 4rem;
-  margin-block-start: 0.5rem;
-}
-/* The stage opens the studio box's isolation (motion/entrance.css .aims-studio), so its light (z-index -1) and the
-   rings join the hero's stacking context and the photograph blends with the hero's whole ground. */
-.product-stage {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  isolation: auto;
-}
-.product-stage-photo {
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-/* The rings centred on the photograph, the centre clear where the product stands (ui/ridges.css .hero-ridges-split). */
-.product-hero-ridges {
-  inline-size: 34rem;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  translate: -50% -50%;
-  mask-image: radial-gradient(closest-side, transparent 24%, var(--color-ink) 40%, transparent);
-}
-:dir(rtl) .product-hero-ridges {
-  translate: 50% -50%;
-}
-/* The photograph settles by itself while the light and the rings stay still: an animated stage would group the
-   photo and show its white as a box over the rings while it moved (ui/sections.css, the same rule for PageHero). */
-@media (prefers-reduced-motion: no-preference) {
-  .product-stage.hero-enter-media {
-    animation: none;
-  }
-  .product-stage.hero-enter-media .product-stage-photo {
-    animation: hero-device-in var(--duration-hero-device) 150ms var(--ease-aims) both;
-  }
-}
-@media (min-width: 1024px) {
-  /* The hero holds the first screen alone (taste House rule 3). */
-  /* layout-v4.md 3: exactly the first screen, the sticky header over its top (main is pulled up under it). */
-  main:has(> .product-hero) {
-    margin-block-start: calc(-1 * var(--home-header-block));
-  }
-  .product-hero,
-  .product-hero > .wrap {
-    display: flex;
-    flex-direction: column;
-  }
-  .product-hero {
-    min-height: 100svh;
-    padding-block-start: calc(var(--home-header-block) + 1.5rem);
-  }
-  .product-hero > .wrap,
-  .product-hero-grid {
-    flex: 1;
-  }
-  .product-hero-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  }
-  .product-stage {
-    aspect-ratio: 1;
-    max-height: calc(100svh - var(--home-header-block) - 7rem);
-    min-height: 28rem;
-  }
-  .product-hero-ridges {
-    inline-size: 56rem;
-  }
-}
-
 /* ---------- How it connects: its own screen on night green, the diagram centred in a frame ---------- */
 .connects-frame {
   display: grid;
@@ -223,23 +138,5 @@
     animation: none;
     filter: none;
     transform: none;
-  }
-}
-
-/* Short phones (audit B4): the 4:3 stage took most of a 480–700px screen. Capped there, the photo stays whole
-   (object-fit: contain) and the name, model and Add to quote come into view. The stage keeps the column's width;
-   only its height is capped. */
-@media (max-width: 1023px) and (max-height: 760px) {
-  .product-stage {
-    aspect-ratio: auto;
-    height: 30svh;
-  }
-}
-@media (max-width: 1023px) and (max-height: 600px) {
-  .product-hero-grid {
-    gap: 1.25rem;
-  }
-  .product-stage {
-    height: 24svh;
   }
 }

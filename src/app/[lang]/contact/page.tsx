@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
-import { WordStage } from "@/components/word-stage/WordStage";
+import { PageIntro } from "@/components/page-intro/PageIntro";
 import "@/components/inside/skin.css";
 import { ContactRouter } from "@/components/contact/ContactRouter";
 import { ReachMap } from "@/components/home/ReachMap";
@@ -31,7 +31,7 @@ export default async function ContactPage() {
   const href = (p: string) => localePath(locale, p);
   return (
     <main id="main" className="d2 w-full flex-1">
-      <WordStage
+      <PageIntro
         id="hero-title"
         crumbs={[
           { href: href("/"), label: t.common.home },
@@ -45,7 +45,7 @@ export default async function ContactPage() {
           rows: LOCATIONS.map((l) => ({
             label: t.contactPage.locations[l.id],
             value: (
-              <a href={`tel:${CONTACT.lines[l.line].tel}`} dir="ltr" className="ws-tel">
+              <a href={`tel:${CONTACT.lines[l.line].tel}`} dir="ltr" className="pi-tel">
                 {CONTACT.lines[l.line].display}
               </a>
             ),

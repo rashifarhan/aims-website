@@ -3,7 +3,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
 import { ClosePanel } from "@/components/ui/ClosePanel";
-import { WordStage } from "@/components/word-stage/WordStage";
+import { PageIntro } from "@/components/page-intro/PageIntro";
 import "@/components/inside/skin.css";
 import { ServicesCover } from "@/components/company/ServicesCover";
 import { ServicesList } from "@/components/company/ServicesList";
@@ -30,9 +30,8 @@ export default async function Services() {
   const href = (p: string) => localePath(locale, p);
   return (
     <main id="main" className="d2 w-full flex-1">
-      <WordStage
+      <PageIntro
         id="hero-title"
-        word={t.wordStage.services}
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/services"), label: c.crumb },

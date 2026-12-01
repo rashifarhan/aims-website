@@ -135,9 +135,10 @@ for (const path of ["/product/f18", "/ar/product/f18"]) {
   });
 }
 
-// Every redesigned first screen keeps the header's edges (direction 2): the solution and location stages show their
-// product, the company stage (About) its word and facts.
-test("first screens share the header edges and show their product, word or scene", async ({ page }) => {
+// Every inner first screen keeps the header's edges (direction 2): the solution and location intros show their
+// product, the company intro (About) its facts. No inner page repeats the home hero's giant word or dark stage
+// (owner feedback, 1 Dec 2026).
+test("first screens share the header edges and show their product or facts, with no giant word", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const path of [
@@ -159,13 +160,9 @@ test("first screens share the header edges and show their product, word or scene
       return ar ? box.x + box.width : box.x;
     };
     const shellEdge = ar ? shell.x + shell.width : shell.x;
-    if (path === "/about") {
-      expect(await edge(".ws-copy")).toBeCloseTo(shellEdge, 0);
-      await expect(page.locator(".ws-word")).toBeVisible();
-    } else {
-      expect(await edge(".ps-copy")).toBeCloseTo(shellEdge, 0);
-      await expect(page.locator(".ps-device img")).toBeVisible();
-    }
+    expect(await edge(".pi-copy")).toBeCloseTo(shellEdge, 0);
+    await expect(page.locator(path === "/about" ? ".pi-ticket" : ".pi-photo img")).toBeVisible();
+    await expect(page.locator("main .in-word, main .in-stage")).toHaveCount(0);
     await expect(page.locator("main h1")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
@@ -304,20 +301,20 @@ test("a phone door highlights each part in turn while it plays", async ({ page }
   await expect(story.locator('[data-door-step][aria-current="step"]')).toHaveCount(0);
 });
 
-// Owner review, 28 Nov 2026: the scroll dive is the home hero's alone. Every other stage stands still: nothing pins,
-// and the page's first panel follows the stage in the flow, on a desktop screen with motion allowed.
-test("only the home hero dives; other stages stand still", async ({ page }) => {
+// Owner review, 28 Nov 2026: the scroll dive is the home hero's alone. Every inner first screen stands still in the
+// flow: nothing pins, and the page's first panel follows the intro, on a desktop screen with motion allowed.
+test("only the home hero dives; inner intros stand still", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const path of ["/product/f18", "/solutions/time-attendance", "/software/biotime-9-5", "/zkteco-dubai"]) {
+  for (const [path, intro] of [
+    ["/product/f18", ".pd"],
+    ["/solutions/time-attendance", ".pi"],
+    ["/software/biotime-9-5", ".pi"],
+    ["/zkteco-dubai", ".pi"],
+  ] as const) {
     await page.goto(path, { waitUntil: "load" });
-    await expect(page.locator(".ps-stage")).not.toHaveCSS("position", "sticky");
-    await expect(page.locator(".ps-inside")).toHaveCSS("position", "relative");
-    // The panel starts below everything on the stage: the copy, the product and (where it lays out a box) the hero.
-    // A product page's hero lays out no box of its own (its copy and product stand side by side in the stage's grid).
-    const bottoms = await page.evaluate(() =>
-      [".ps-hero", ".ps-copy", ".ps-rise"].map((s) => document.querySelector(s)?.getBoundingClientRect().bottom ?? 0),
-    );
-    const inside = await page.locator(".ps-inside").boundingBox();
-    expect(inside?.y ?? 0).toBeGreaterThanOrEqual(Math.max(...bottoms) - 1);
+    await expect(page.locator(intro)).not.toHaveCSS("position", /sticky|fixed/);
+    const box = await page.locator(intro).boundingBox();
+    const next = await page.locator(`${intro} + *`).boundingBox();
+    expect(next?.y ?? 0).toBeGreaterThanOrEqual((box?.y ?? 0) + (box?.height ?? 0) - 1);
   }
 });

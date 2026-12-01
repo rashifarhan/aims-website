@@ -120,8 +120,8 @@ test.describe("reduced motion", () => {
 
 test("Add to quote puts a software line in the quote list", async ({ page }) => {
   await page.goto("/software/zkbio-cvaccess");
-  // Direction 2: Add to quote sits in the panel right after the platform's stage.
-  const inside = page.locator(".ps-inside");
+  // Direction 2: Add to quote sits in the panel right after the platform's intro.
+  const inside = page.locator(".ps-glass");
   await inside.getByRole("button", { name: "Add to quote" }).focus();
   await page.keyboard.press("Enter");
   await expect(inside.getByText("On your list")).toBeVisible();
@@ -145,5 +145,5 @@ test("the retired ZKAccess 3.5 page forwards to ZKBio CVAccess, in both language
 test("an unknown software slug renders no software page", async ({ page }) => {
   // Partial prerendering streams not-found with a 200, as for /product/<unknown>; the page must be empty of software.
   await page.goto("/software/not-a-platform");
-  await expect(page.locator(".ps, .page-hero")).toHaveCount(0);
+  await expect(page.locator(".pi, .page-hero")).toHaveCount(0);
 });

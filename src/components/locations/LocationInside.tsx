@@ -8,7 +8,7 @@ import { LOCATION_PAGES, type LocationMarket } from "@/lib/locationPages";
 import { CONTACT, LOCATIONS } from "@/lib/site";
 
 /**
- * The panel after a location page's stage (direction 2): the place on a ticket, every value from site.ts
+ * The panel after a location page's intro (direction 2): the place on a ticket, every value from site.ts
  * or the page's own copy (CLAUDE.md, Truth). Dubai is the showroom to visit; Oman and Kenya are supplied from the
  * Deira head office, and no office there is claimed (lib/locationPages). Then the quote and shortcuts down the page.
  */
@@ -71,7 +71,7 @@ export async function LocationInside({ market, faqId }: { market: LocationMarket
   ];
 
   return (
-    <div className="ps-glass ps-fam">
+    <div className="ps-glass ps-fam in-paper">
       <p className="ps-head in-mono">
         <span>{c.title}</span>
       </p>

@@ -34,13 +34,13 @@ test("on a phone, keyboard order on the product page matches the reordered purch
   const context = await browser.newContext({ viewport: { width: 390, height: 664 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto("/product/f18");
-  // Direction 2: the purchase ticket holds the stepper and Add to quote; the product's summary opens out of the plate
-  // after it, so the Tab stops come in the order they appear.
+  // The stepper and Add to quote come before the product's summary on a phone, so the Tab stops come in the order
+  // they appear.
   const decrease = page.getByRole("button", { name: /decrease|fewer/i }).first();
   const add = page.locator("main button.home-button").first();
   const decreaseTop = (await decrease.boundingBox())?.y ?? 0;
   const addTop = (await add.boundingBox())?.y ?? 0;
-  const summaryTop = (await page.locator(".ps-prod-copy .in-lead").boundingBox())?.y ?? 0;
+  const summaryTop = (await page.locator(".pd-lead").boundingBox())?.y ?? 0;
   expect(decreaseTop).toBeLessThan(summaryTop);
   expect(addTop).toBeLessThan(summaryTop);
   await context.close();

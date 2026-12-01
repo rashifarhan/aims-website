@@ -297,7 +297,7 @@ test("the solutions hub opens on the four needs, with no stage before them", asy
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/solutions", { waitUntil: "load" });
   // Client decision, 28 Nov 2026: a short head, then the cards (four since POS left, 1 Dec 2026) on the first screen.
-  await expect(page.locator(".ps-device")).toHaveCount(0);
+  await expect(page.locator(".pi-photo")).toHaveCount(0);
   const cards = page.locator("#needs .solution-card");
   await expect(cards).toHaveCount(4);
   expect((await cards.first().boundingBox())?.y ?? 900).toBeLessThan(900 - 200);

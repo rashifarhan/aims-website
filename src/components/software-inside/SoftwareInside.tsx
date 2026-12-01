@@ -13,7 +13,7 @@ type Props = {
 };
 
 /**
- * The panel after a software page's stage (direction 2): the platform on a ticket (its name and types, from
+ * The panel after a software page's intro (direction 2): the platform on a ticket (its name and types, from
  * content/software.json), its summary, Add to quote, and the way down to the terminals it works with.
  */
 export function SoftwareInside({ software, t, jump, addToQuote }: Props) {
@@ -23,7 +23,7 @@ export function SoftwareInside({ software, t, jump, addToQuote }: Props) {
     ...software.types.map((type) => ({ label: t.softwareStage.rowType, value: c.types[type] })),
   ];
   return (
-    <div className="ps-glass ps-prod">
+    <div className="ps-glass ps-prod in-paper">
       <p className="ps-head in-mono">
         <span>{t.softwarePage.software}</span>
         <span dir="ltr">{software.name}</span>

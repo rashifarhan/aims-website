@@ -3,7 +3,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
 import { MomentTrigger } from "@/components/ui/MomentTrigger";
-import { SolutionStage } from "@/components/solution/SolutionStage";
+import { SolutionIntro } from "@/components/solution/SolutionIntro";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
 import { SolutionProducts } from "@/components/solution/SolutionProducts";
 import { SolutionProcess } from "@/components/solution/SolutionProcess";
@@ -43,7 +43,7 @@ export default async function EntranceParkingSolution() {
   }));
   return (
     <main id="main" className="d2 t3-page">
-      <SolutionStage page={PAGE} copy={c} />
+      <SolutionIntro page={PAGE} copy={c} />
       <EntranceLanes idPrefix="ep" />
       <EntranceOptions idPrefix="ep" />
       <SolutionProducts idPrefix="ep" page={PAGE} copy={c.products} />
