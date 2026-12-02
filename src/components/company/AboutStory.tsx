@@ -4,6 +4,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
 import { COMPANY_NAME, CONTACT, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 import { Section } from "@/components/ui/Section";
+import "@/components/families/flood.css";
 
 /**
  * Who AIMS is (Master Plan 12 #7: "About AIMS, not ZKTeco"; Design Doc 10.1: story and fact sheet). The
@@ -27,7 +28,8 @@ export async function AboutStory() {
   return (
     <Section labelledBy="about-story-title" className="co-story">
       <div>
-        <h2 id="about-story-title" className="section-title">
+        <p className="flood-kicker section-kicker">{t.common.kickers.company}</p>
+        <h2 id="about-story-title" className="section-title" data-heading-reveal>
           {c.storyHeading}
         </h2>
         {c.story.map((paragraph) => (

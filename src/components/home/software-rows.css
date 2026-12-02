@@ -1,0 +1,102 @@
+/* The software rows beside the white card that shows the row in hand (SoftwareRows: home, software hub, solutions). */
+/* ---------- software ---------- */
+.hsw {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: start;
+  margin-block-start: 3.5rem;
+}
+.hsw-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--color-chalk-line);
+}
+.hsw-rows li {
+  border-block-end: 1px solid var(--color-chalk-line);
+}
+.hsw-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  padding-block: 1.75rem;
+}
+.hsw-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 2.125rem;
+  letter-spacing: -0.03em;
+  text-align: start;
+  transition: color var(--duration-hover) ease;
+}
+.hsw-runs {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-ink-600);
+}
+.hsw-purpose {
+  grid-column: 1;
+  font-size: 0.9375rem;
+  color: var(--color-ink-600);
+}
+.hsw-rows li[data-active="true"] .hsw-name,
+.hsw-row:hover .hsw-name {
+  color: var(--color-ground-time);
+}
+.hsw-card {
+  position: sticky;
+  top: 7.5rem;
+  display: grid;
+  padding: 1.75rem;
+  border-radius: 28px;
+  background: var(--color-paper);
+}
+.hsw-card img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  opacity: 0;
+  transition: opacity var(--duration-slow) ease;
+}
+.hsw-card img[data-shown="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .hsw {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hsw-card {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .hsw-row {
+    grid-template-columns: 1fr;
+  }
+  .hsw-runs {
+    grid-row: auto;
+    grid-column: 1;
+  }
+  .hsw-name {
+    font-size: 1.6875rem;
+  }
+}
+.hsw-external {
+  font-size: 0.6em;
+  vertical-align: 0.5em;
+}
+.hsw-row .sr-only {
+  position: absolute;
+}
+/* Under a SectionHeader the heading already sets the gap. */
+.section .hsw {
+  margin-block-start: 0;
+}

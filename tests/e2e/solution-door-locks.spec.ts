@@ -57,7 +57,7 @@ for (const locale of ["en", "ar"] as const) {
     ).toHaveCount(6);
     await expect(page.locator(`main a[href="${prefix}/quote?need=install"]`)).toHaveCount(2);
     // No software section: the lock software in the specs is not in the software catalogue.
-    await expect(page.locator(".home-software-card")).toHaveCount(0);
+    await expect(page.locator("a.hsw-row")).toHaveCount(0);
   });
 }
 

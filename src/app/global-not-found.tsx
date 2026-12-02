@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowIcon } from "@/components/icons";
 import { archivo, inter, plexArabic } from "./fonts";
 import "./globals.css";
 import "@/components/ui/actions.css";
@@ -34,9 +35,16 @@ export default function GlobalNotFound() {
           <p lang="ar" dir="rtl" className="mt-2 max-w-lg font-arabic text-ink-600">
             الصفحة غير موجودة. تصفح جميع المنتجات.
           </p>
-          <Link href="/products" className="home-button mt-8">
-            Browse products
-          </Link>
+          {/* The site's one intro pair (round 4, 2 Dec 2026): the arrowed primary and the outline secondary. */}
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/products" className="home-button">
+              Browse products
+              <ArrowIcon width="18" height="18" className="home-action-arrow" />
+            </Link>
+            <Link href="/" className="home-secondary">
+              Home
+            </Link>
+          </div>
         </main>
       </body>
     </html>

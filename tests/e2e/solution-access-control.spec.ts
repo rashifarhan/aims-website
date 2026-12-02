@@ -85,8 +85,8 @@ for (const locale of ["en", "ar"] as const) {
     await expect(page.locator(`main a[href="${prefix}/quote?need=install"]`)).toHaveCount(2);
     // Software: ZKBio CVAccess and CVSecurity open their built pages (ZKAccess 3.5 is retired).
     for (const slug of ["zkbio-cvaccess", "zkbio-cvsecurity"])
-      await expect(page.locator(`.home-software-card[href="${prefix}/software/${slug}"]`)).toHaveCount(1);
-    await expect(page.locator('.home-software-card[href^="https://aimsuae.me"]')).toHaveCount(0);
+      await expect(page.locator(`a.hsw-row[href="${prefix}/software/${slug}"]`)).toHaveCount(1);
+    await expect(page.locator('a.hsw-row[href^="https://aimsuae.me"]')).toHaveCount(0);
   });
 }
 

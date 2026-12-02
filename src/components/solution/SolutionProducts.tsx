@@ -47,6 +47,7 @@ export async function SolutionProducts({
     <Section ground="band" labelledBy={`${idPrefix}-products-title`}>
       <SectionHeader
         id={`${idPrefix}-products-title`}
+        kicker={t.common.kickers.range}
         title={c.heading}
         lead={c.lead}
         link={

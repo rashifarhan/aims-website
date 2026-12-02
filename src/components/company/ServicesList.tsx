@@ -27,7 +27,7 @@ const SERVICES = [
  * that opens where that service starts, on the T3 option card (ui/sections.css .method-card).
  */
 export async function ServicesList() {
-  const { services } = await getDictionary();
+  const { services, nav } = await getDictionary();
   const locale = await getLocale();
   const items = SERVICES.map(({ key, href, icon }) => ({
     key,
@@ -40,7 +40,12 @@ export async function ServicesList() {
   return (
     // Premium pass: the same option card as the solution pages (method-card), with the home tiles' spotlight.
     <Section labelledBy="services-methods-title">
-      <SectionHeader id="services-methods-title" title={services.list.heading} lead={services.list.lead} />
+      <SectionHeader
+        id="services-methods-title"
+        kicker={nav.services}
+        title={services.list.heading}
+        lead={services.list.lead}
+      />
       <SpotlightGroup>
         <ul className="method-grid">
           {items.map((item) => (

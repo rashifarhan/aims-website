@@ -381,6 +381,10 @@
      tablets, 32px on desktops, so no family keeps its own inset. Dense product tiles use the tight step. */
   --card-pad: 1.5rem;
   --card-pad-tight: 1rem;
+  /* The contact rail's lane at the inline end (shell/contact-rail.css: 2.75rem circles 0.5rem from the edge, plus a
+     0.5rem gap): full-width controls on phones stop short of it, so the rail never covers a button (owner, 2 Dec
+     2026). Desktops have room beside the content, so it is 0 there. */
+  --rail-space: 3.75rem;
   /* The sticky header's height with its hairline (h-15 / lg:h-18 + 1px): the hero fills the rest of the
      first screen (taste House rule 3, CLAUDE.md §2 "one section per screen"). */
   --home-header-block: 3.8125rem;
@@ -438,6 +442,11 @@
     color-mix(in srgb, var(--color-lime) 45%, transparent),
     transparent
   );
+}
+@media (min-width: 768px) {
+  :root {
+    --rail-space: 0rem;
+  }
 }
 @media (min-width: 1024px) {
   :root {

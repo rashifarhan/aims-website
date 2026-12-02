@@ -7,16 +7,17 @@ import { GiantWord } from "./GiantWord";
 
 /**
  * A family tile (Design rules → Components): the family's ground, its word sized to the tile, the hero product in
- * front on its floor shadow, the name and the catalogue's model count, linking to the family page.
+ * front on its floor shadow, the name and the catalogue's model count, linking to the family page. `word={false}`
+ * leaves the giant word out, for inner pages (owner, 1 Dec 2026: the giant word is the home page's alone).
  */
-export function FamilyTile({ family, models }: { family: FamilySlide; models: string }) {
+export function FamilyTile({ family, models, word = true }: { family: FamilySlide; models: string; word?: boolean }) {
   return (
     <Link
       href={family.href}
-      className="fam-tile"
+      className={word ? "fam-tile" : "fam-tile fam-tile-plain"}
       style={{ "--ground": family.ground, "--w": `${family.tileWidth}%` } as CSSProperties}
     >
-      <GiantWord word={family.word} em={family.wordEm} className="fam-tile-word" />
+      {word && <GiantWord word={family.word} em={family.wordEm} className="fam-tile-word" />}
       <span className="fam-tile-shadow" aria-hidden="true" />
       <span className="fam-tile-product">
         <Image

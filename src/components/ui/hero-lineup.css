@@ -57,3 +57,14 @@
   object-position: 50% 100%;
   mix-blend-mode: normal;
 }
+/* Four pieces (the solutions hub: one product per solution): the flankers stand smaller so the row stays calm. */
+.hero-lineup[data-count="4"] .hero-lineup-lead {
+  max-width: 34%;
+}
+.hero-lineup[data-count="4"] .hero-lineup-flank {
+  height: 62%;
+  max-width: 30%;
+}
+.hero-lineup[data-count="4"] .hero-lineup-flank + .hero-lineup-flank {
+  margin-inline-start: -4%;
+}

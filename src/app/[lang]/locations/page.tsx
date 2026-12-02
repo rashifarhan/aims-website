@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LocationMarkets } from "@/components/locations/LocationMarkets";
-import { LocationOffices } from "@/components/locations/LocationOffices";
+import { HomeVisit } from "@/components/home/HomeVisit";
+import { FamilyRange } from "@/components/ui/FamilyRange";
 import { ReachMap } from "@/components/home/ReachMap";
 import { ReachBand } from "@/components/ui/ReachBand";
 import { ClosePanel } from "@/components/ui/ClosePanel";
@@ -25,7 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * T2 Locations hub (Master Plan 12 #6; Design Doc 10.1 T2): where to visit in the UAE, then the markets AIMS
  * supplies from Dubai, each a page or a preset export quote ("no orphan markets"). Its one dealt moment is
- * SIGNAL, the routes from Dubai to every market drawing once.
+ * SIGNAL, the routes from Dubai to every market drawing once. The offices use the home page's visit block
+ * (HomeVisit, detailed: each office's address) and the range closes on the family tiles (round 4, 2 Dec 2026).
  */
 export default async function LocationsHub() {
   const t = await getDictionary();
@@ -51,16 +53,18 @@ export default async function LocationsHub() {
         }
         set="offices"
       />
-      <LocationOffices id="uae" />
+      <HomeVisit id="uae" titleId="uae-title" kicker={t.common.kickers.visit} link={false} reveal detailed />
       <ReachBand
         id="delivery"
         titleId="delivery-title"
+        kicker={t.common.kickers.reach}
         heading={c.deliveryHeading}
         lead={c.deliveryLead}
         map={<ReachMap labels={t.home.reach} />}
       >
         <LocationMarkets />
       </ReachBand>
+      <FamilyRange id="lh-range-title" />
       <SolutionQuestions idPrefix="lh" copy={c.faq} />
       <ClosePanel
         id="lh-cta-title"

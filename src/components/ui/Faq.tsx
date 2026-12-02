@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import { ChevronDownIcon } from "@/components/icons";
 
 type Item = { q: string; a: ReactNode };
 
 /**
- * The one FAQ on the site (design-taste-frontend one system; Design Doc 9): native disclosures, so
- * answers stay in the DOM for search and work by keyboard without ARIA (CLAUDE.md §4). A string answer
- * is a paragraph; structured answers (support's published blocks) arrive as nodes. With `intro`, the
- * heading column stands beside the list on desktop. The answer reveal lives in ui/sections.css.
+ * The one FAQ on the site (design-taste-frontend one system; Design Doc 9): native disclosures, so answers stay in
+ * the DOM for search and work by keyboard without ARIA (CLAUDE.md §4). A string answer is a paragraph; structured
+ * answers (support's published blocks) arrive as nodes. Large rows on one white card, each with a +/− sign that
+ * turns as it opens (owner, 2 Dec 2026). With `intro`, the heading column stands beside the list on desktop
+ * (ui/FaqSection adds the "Still have a question?" card to it). The styles live in ui/sections.css.
  */
 export function Faq({
   items,
@@ -26,8 +26,8 @@ export function Faq({
       {items.map((item) => (
         <details key={item.q}>
           <summary>
-            {item.q}
-            <ChevronDownIcon />
+            <span className="ui-faq-q">{item.q}</span>
+            <span className="ui-faq-sign" aria-hidden="true" />
           </summary>
           <div className="ui-faq-answer">{typeof item.a === "string" ? <p>{item.a}</p> : item.a}</div>
         </details>

@@ -12,6 +12,7 @@ import { AddSoftwareToQuote } from "@/components/software/AddSoftwareToQuote";
 import { loadSoftwarePage } from "@/components/software/softwareCopy";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { PageHero } from "@/components/ui/PageHero";
+import { FaqSection } from "@/components/ui/FaqSection";
 import { fmt } from "@/i18n/format";
 import "@/components/software/software.css";
 
@@ -64,6 +65,7 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
       <SoftwareFeatures slug={slug} />
       <SoftwareTerminals slug={slug} />
       <SoftwareSetup slug={slug} />
+      <FaqSection id="sw-faq-title" title={c.setup.faqTitle} items={c.setup.faq} />
       {/* The hero's main action again, worded the same, and one link (Design Doc 2). */}
       <ClosePanel
         id="sw-close-title"

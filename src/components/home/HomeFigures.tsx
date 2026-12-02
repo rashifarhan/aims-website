@@ -1,11 +1,13 @@
 import { getDictionary } from "@/i18n/dictionaries";
-import { COMPANY_FIGURES, CUSTOMER_REVIEWS, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
+import { COMPANY_FIGURES, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 import { FloodHead } from "@/components/families/FloodHead";
 import { FloodSection } from "@/components/families/FloodSection";
+import { ReviewList } from "./ReviewList";
+import "./figures.css";
 
 /**
- * AIMS in figures, on chalk: the ZKTeco line, the four company figures, flagged as company-stated (CLAUDE.md, Truth), and the three
- * reviews AIMS publishes, quoted verbatim with their five-star rating.
+ * AIMS in figures, on chalk: the ZKTeco line, the four company figures (site.ts, CLAUDE.md Truth), and the three
+ * reviews AIMS publishes, quoted verbatim with their five-star rating (ReviewList).
  */
 export async function HomeFigures() {
   const t = await getDictionary();
@@ -31,19 +33,7 @@ export async function HomeFigures() {
         ))}
       </dl>
       <h3 className="hf-reviews-title">{p.reviews}</h3>
-      <ul className="hf-reviews">
-        {CUSTOMER_REVIEWS.map((r) => (
-          <li key={r.name}>
-            <p className="hf-stars" role="img" aria-label={t.home.reviews.rating.replace("{count}", String(r.rating))}>
-              {"★".repeat(r.rating)}
-            </p>
-            <blockquote lang="en">{r.excerpt}</blockquote>
-            <p className="hf-who">
-              <strong lang="en">{r.name}</strong> · <span lang="en">{r.place}</span>
-            </p>
-          </li>
-        ))}
-      </ul>
+      <ReviewList />
     </FloodSection>
   );
 }

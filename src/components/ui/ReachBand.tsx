@@ -16,6 +16,7 @@ import { SectionHeader } from "./SectionHeader";
 export function ReachBand({
   id,
   titleId,
+  kicker,
   heading,
   lead,
   link,
@@ -25,6 +26,8 @@ export function ReachBand({
 }: {
   id?: string;
   titleId: string;
+  /** The home page's kicker above the heading (one section-heading system, owner 2 Dec 2026). */
+  kicker?: string;
   heading: string;
   lead: string;
   link?: ReactNode;
@@ -40,7 +43,7 @@ export function ReachBand({
       <div className="ui-reach-grid">
         <div className="ui-reach-copy">
           <div className="ui-reach-head">
-            <SectionHeader id={titleId} title={heading} lead={lead} link={link} />
+            <SectionHeader id={titleId} kicker={kicker} title={heading} lead={lead} link={link} />
           </div>
           {children && <div className="ui-reach-body">{children}</div>}
         </div>

@@ -20,7 +20,7 @@ const MAX_FEATURES = 6;
  * The copy is English, so on Arabic pages it is marked lang="en" dir="ltr" (Design Doc 13).
  */
 export async function SoftwareFeatures({ slug }: { slug: BuiltSoftware }) {
-  const { software, c } = await loadSoftwarePage(slug);
+  const { software, c, t } = await loadSoftwarePage(slug);
   const features = listAfter(software, /key features|main features/i)
     .slice(0, MAX_FEATURES)
     .map(splitFeature);
@@ -30,6 +30,7 @@ export async function SoftwareFeatures({ slug }: { slug: BuiltSoftware }) {
     <Section labelledBy="sw-features-title">
       <SectionHeader
         id="sw-features-title"
+        kicker={t.common.kickers.features}
         title={fmt(c.features.heading, { name: software.name })}
         lead={c.features.lead}
       />

@@ -42,6 +42,11 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
   light header on chalk (breadcrumb, h1, lead, at most two actions), AIMS's photograph large and whole on a plain paper
   panel, and the facts and actions on the first screen. No giant word, no dark stage or frame around a product, no
   flood at the foot. The closing band may stay on dark green, without a giant word.
+- **Inner pages inherit home's depth** (owner, 2 Dec 2026): every main page has its own hero (crumbs, H1, lead, the
+  home button pair under the lead, a real visual on the end side, no hero animation) and reuses home's section
+  components below it: kicker + heading + lead on every section, one dark mid-page band, the one count, reviews
+  already in the copy, the visit block, software rows, the two-column FAQ, the closing band, and home's scroll reveals
+  and hover layer.
 - Before reusing any home component elsewhere, ask whether it helps that page's job; default to the plain header and
   the light ground. Details in README → Decisions.
 

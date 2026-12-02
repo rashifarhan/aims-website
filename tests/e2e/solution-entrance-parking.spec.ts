@@ -65,7 +65,7 @@ for (const locale of ["en", "ar"] as const) {
     ).toHaveCount(6);
     await expect(page.locator(`main a[href="${prefix}/quote?need=install"]`)).toHaveCount(2);
     // Software: the two platforms that name parking; each opens a built page or AIMS's own page.
-    const software = page.locator(".home-software-card");
+    const software = page.locator("a.hsw-row");
     await expect(software).toHaveCount(2);
     for (const href of await software.evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? "")))
       expect(href.startsWith(`${prefix}/software/`) || href.startsWith("https://aimsuae.me")).toBe(true);

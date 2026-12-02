@@ -7,9 +7,9 @@ import { AboutStory } from "@/components/company/AboutStory";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { PageHero } from "@/components/ui/PageHero";
 import { ReachGlobe } from "@/components/reach/ReachGlobe";
-import { LocationCards } from "@/components/contact/LocationCards";
-import { HomeProof } from "@/components/home/HomeProof";
-import "@/components/home/sections.css";
+import { HomeVisit } from "@/components/home/HomeVisit";
+import { CompanyFigures } from "@/components/ui/CompanyFigures";
+import { FamilyRange } from "@/components/ui/FamilyRange";
 import "@/components/company/company.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,9 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * About & showrooms (Master Plan 12 #7; Design Doc 10.1 T10: story, fact sheet, showrooms, partner
- * status, testimonials). The company-stated figures and AIMS's published reviews are the homepage's
- * proof section, unchanged. The one dealt moment is SIGNAL, the shared reach map, in a band of its
- * own (as on /contact). No team names or photos: AIMS has not supplied them.
+ * status, testimonials). Owner, 2 Dec 2026 (inner pages get the home page's depth): the story, the five families as
+ * the home page's tiles, the four company figures counted once, then the reach globe with AIMS's published reviews
+ * (owner, 28 Nov 2026) as the one dark band, and the home page's visit block. The one dealt moment is the globe.
+ * No team names or photos: AIMS has not supplied them.
  */
 export default async function About() {
   const t = await getDictionary();
@@ -44,10 +45,11 @@ export default async function About() {
         set="company"
       />
       <AboutStory />
-      <HomeProof reviews={false} />
+      <FamilyRange id="about-range-title" />
+      <CompanyFigures id="about-figures-title" />
       {/* Reach and the published reviews on one globe (owner, 28 Nov 2026). */}
       <ReachGlobe titleId="about-reach-title" />
-      <LocationCards t={t.contactPage} id="showrooms" />
+      <HomeVisit id="showrooms" titleId="showrooms-title" kicker={t.common.kickers.visit} reveal detailed />
       <ClosePanel
         id="about-close-title"
         heading={c.closeHeading}

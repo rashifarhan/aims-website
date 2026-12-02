@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { SITE_POINTS } from "./sitePlan";
 import { SitePlanDrawing } from "./SitePlanDrawing";
 import "./site-plan.css";
+import "@/components/families/flood.css";
 
 /**
  * The hub's one dealt moment, "One site, five systems" (taste motion.md; Design Doc 8 SIGNAL): when a
@@ -25,7 +26,8 @@ export async function SolutionSite() {
   return (
     <Section className="hs-site" moment labelledBy="site-plan-title">
       <div className="hs-heading">
-        <h2 id="site-plan-title" className="section-title">
+        <p className="flood-kicker section-kicker">{t.common.kickers.sitePlan}</p>
+        <h2 id="site-plan-title" className="section-title" data-heading-reveal>
           {copy.title}
         </h2>
         <p className="section-lead">{copy.lead}</p>

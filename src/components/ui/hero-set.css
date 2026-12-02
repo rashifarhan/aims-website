@@ -1,9 +1,11 @@
 /* ---------- A set of AIMS products in a page hero (ui/HeroProducts.tsx, ui/heroSets.ts) ---------- */
-/* The set is its own blend group, so every photo's white studio ground multiplies into the hero's light ground and
-   nothing else. */
+/* The set is its own blend group (it also settles as one box on load), so it paints the page's chalk behind the
+   photos itself: each studio white multiplies into that chalk and melts into the hero's ground, with no white box
+   (owner, 2 Dec 2026; a transparent isolated group left the whites standing). */
 .hero-set {
   position: relative;
   isolation: isolate;
+  background: var(--color-page);
   overflow: hidden;
   aspect-ratio: 5 / 4;
 }

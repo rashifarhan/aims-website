@@ -71,6 +71,7 @@ export async function LocationPage({ market }: { market: LocationMarket }) {
       <ReachBand
         id="delivery"
         titleId="delivery-title"
+        kicker={t.common.kickers.reach}
         heading={c.reachHeading}
         lead={c.reachLead}
         map={

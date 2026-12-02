@@ -54,6 +54,41 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### Round 4: inner pages get the home page's depth (owner, 2 Dec 2026; Direction 3)
+
+- **Home's sections reused, not copied.** The main inner pages now share the home page's components: the journey
+  band (`ui/StepsBand`, the one dark mid-page band on the solutions hub, each solution page and the software hub), the
+  figures with the one count (`ui/CompanyFigures` on /services and /about), the reviews (`ui/ReviewsSection` on the
+  hub and /services; /about keeps its globe band's quote so no review shows twice), the family tiles
+  (`ui/FamilyRange` on /about and /locations), the software rows (`home/SoftwareRows` as the spotlight on /software
+  and on solution pages) and the visit block (`home/HomeVisit`, detailed with each office's address, on /locations,
+  /contact and /about). No two dark bands touch; the closer stays the dark band at the end.
+- **One section-heading system:** kicker, heading and lead (`ui/SectionHeader` `kicker`) on every inner section,
+  headings at the home size and rising through the shared reveal.
+- **One FAQ layout** (`ui/FaqSection`): start column with the heading, a one-line intro and a "Still have a
+  question?" card (WhatsApp and the showroom line from `site.ts`); end column a larger native accordion with a +/−
+  sign. Added questions repeat answers the site already states: the hub's "Can I see the products before I choose?"
+  (`home.proof.points.showroom.body`) and "What warranty comes with ZKTeco hardware?" (`home.journey.support.warranty`
+  plus "After handover, AIMS supports the system."), and the software hub's install question
+  (`softwareCentre.close.body`).
+- **Heroes:** every main page keeps its own hero with a real visual. Contact and the solutions hub show cut-out
+  line-ups (`cutoutRow`), the software hub its BioTime Cloud screen, support a facts ticket of the warranty's terms
+  (`company/SupportTicket`, every row from existing copy), and the 404 pages moved onto the page-intro pattern and
+  button pair. The hero sets now paint the chalk behind them, so the studio photos multiply away with no white boxes.
+  On phones, intro buttons and the FAQ card's buttons keep `--rail-space` clear of the contact rail.
+- **"iface 990 plus" keeps its casing:** the catalogue has no properly cased name for it, and `content/*.json` is not
+  hand-edited.
+- **Removed:** `HomeProof`, `HomeReviews`, `ReviewCard`, `SolutionIndustries`, `LocationCards` and their unused keys;
+  `home.css` is split into `figures.css`, `software-rows.css`, `journey-band.css` and `visit.css`.
+- **New stand-in photograph (deviation from "no stock photographs of places"):** the brief asked for photo cards in
+  "Plan around your space" on the solutions hub (`solutions/SolutionPlaces`). It reuses three stand-ins listed below
+  (office lobby speed gates, office building glass entrance, hotel corridor) and adds one:
+  `cafe-counter-espresso.webp` (Shops & restaurants), from
+  [Barista prepares espresso at coffee shop](https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg)
+  by Shixart1985, CC BY 2.0, via Wikimedia Commons, taken from the design skill's local library (1200 × 800 webp).
+  It is a stand-in, **not AIMS's premises, staff or customers**; each places photo carries `data-source="stand-in"`,
+  no caption, and the footer's one credit line names it with its licence.
+
 ### Owner review, 2 Dec 2026 (Direction 3: solutions and one button pattern)
 
 - **Solutions hub: a clean 2 × 2.** The leftover rule that stretched the last card across the row (from the five-card

@@ -8,7 +8,10 @@ import { Wordmark } from "./Wordmark";
 import { FooterContact } from "./FooterContact";
 import { FooterLinks, footerLinkClass } from "./FooterLinks";
 
-/** The four stand-in photographs on the home page: Commons file page and author (README → Decisions). */
+/**
+ * The stand-in photographs (README → Decisions): Commons file page and author; `licence` where it is not the line's
+ * CC BY-SA 4.0. The café counter is on the solutions hub's places (owner, 2 Dec 2026).
+ */
 const STAND_IN_CREDITS = [
   {
     key: "office",
@@ -30,7 +33,13 @@ const STAND_IN_CREDITS = [
     author: "Fabtron",
     href: "https://commons.wikimedia.org/wiki/File:Drop_Arm_Optical_Turnstiles.jpg",
   },
-] as const;
+  {
+    key: "cafe",
+    author: "Shixart1985",
+    href: "https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg",
+    licence: "CC BY 2.0",
+  },
+] as const satisfies readonly { key: string; author: string; href: string; licence?: string }[];
 
 /** Inline links in a sentence: the footer's 44px flex-link rule does not apply to them (WCAG 2.2 inline exception). */
 const creditLinkClass =
@@ -139,6 +148,7 @@ export async function Footer() {
                 {t.footer.standIns[c.key]}
               </a>{" "}
               {t.footer.standIns.by} <span dir="ltr">{c.author}</span>
+              {"licence" in c && <span dir="ltr"> ({c.licence})</span>}
               {i < STAND_IN_CREDITS.length - 1 ? "; " : ". "}
             </span>
           ))}

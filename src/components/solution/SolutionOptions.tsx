@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
+import { getDictionary } from "@/i18n/dictionaries";
 import type { OptionItem, SectionCopy } from "./types";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Section } from "@/components/ui/Section";
@@ -9,7 +10,7 @@ import { Section } from "@/components/ui/Section";
  * is the shared linked card (resting shadow, lift, press: DESIGN.md Plinth rule) and its icon sits beside
  * the heading, not in a tile above it (impeccable: icon-tile feature cards are the generic shape).
  */
-export function SolutionOptions({
+export async function SolutionOptions({
   idPrefix,
   copy,
   items,
@@ -18,9 +19,15 @@ export function SolutionOptions({
   copy: SectionCopy;
   items: readonly OptionItem[];
 }) {
+  const { common } = await getDictionary();
   return (
     <Section labelledBy={`${idPrefix}-methods-title`}>
-      <SectionHeader id={`${idPrefix}-methods-title`} title={copy.heading} lead={copy.lead} />
+      <SectionHeader
+        id={`${idPrefix}-methods-title`}
+        kicker={common.kickers.choose}
+        title={copy.heading}
+        lead={copy.lead}
+      />
       <ul className="method-grid">
         {items.map((item) => (
           <li key={item.key}>

@@ -1,0 +1,86 @@
+/* The numbered steps on a family ground (HomeJourney, ui/StepsBand). */
+/* ---------- journey ---------- */
+.hj-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin: 4.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hj-steps li {
+  padding-block-start: 1.375rem;
+  border-block-start: 2px solid rgb(255 255 255 / 0.9);
+}
+/* Lime on the time ground only at display size: 3.6:1 passes for large text (globals.css, ground tokens). */
+.hj-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: 4rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--color-signal);
+}
+.hj-steps h3 {
+  margin: 1.125rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+.hj-steps p {
+  margin: 0.625rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+@media (min-width: 1024px) {
+  .hj-steps[data-count="4"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .hj-steps[data-count="3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* On an inner page the band keeps the page's rhythm, a little taller than a light section (home keeps 8rem). */
+main:not(.home-flood) .steps-band {
+  padding-block: calc(var(--section-space) * 1.6);
+}
+main:not(.home-flood) .steps-band .hj-steps {
+  margin-block-start: 3.5rem;
+}
+@media (max-width: 1023px) {
+  .hj-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.25rem;
+  }
+}
+@media (max-width: 767px) {
+  .hj-steps {
+    grid-template-columns: 1fr;
+    margin-block-start: 2.5rem;
+  }
+  .hj-number {
+    font-size: 3rem;
+  }
+}
+/* Who does the step, under it (solution pages, /services): a small label, not an action. */
+.hj-steps .hj-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  opacity: 1;
+}
+.hj-owner::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-signal);
+}

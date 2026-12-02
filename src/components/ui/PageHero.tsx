@@ -37,6 +37,8 @@ type Props = {
   lineup?: LineupPiece[] | null;
   /** A screen capture sits on a white panel; a cut-out product photograph stands on the page. */
   framed?: boolean;
+  /** A ready visual for a page with no product subject, such as support's facts ticket (round 4, 2 Dec 2026). */
+  media?: ReactNode;
   /** The h1's id, which names the hero's region; one hero per page. */
   id?: string;
 };
@@ -60,6 +62,7 @@ export async function PageHero(props: Props) {
     framed,
     set,
     lineup,
+    media,
     id = "hero-title",
   } = props;
   const t = await getDictionary();
@@ -101,13 +104,14 @@ export async function PageHero(props: Props) {
                 <HeroProducts name={set} shown={t.home.stage.shown} href={(p) => localePath(locale, p)} />
               </div>
             )}
-            {!set && lineup && (
+            {media && <div className="page-hero-media page-hero-ticket hero-enter-media">{media}</div>}
+            {!set && !media && lineup && (
               // The line-up stands on the page's ground with no panel; the box settles once like the single photo.
               <div className="page-hero-media page-hero-lineup hero-enter-media">
                 <HeroLineup pieces={lineup} />
               </div>
             )}
-            {!set && !lineup && photo && (
+            {!set && !media && !lineup && photo && (
               // The photo's own pixel width caps how large it is shown, so no AIMS photograph is upscaled
               // (taste photo-upscale; POS photographs are 262–350px wide). Data, not a design value.
               <div

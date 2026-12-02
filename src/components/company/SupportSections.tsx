@@ -6,6 +6,7 @@ import { ChatIcon, HeadsetIcon, ShieldIcon } from "@/components/icons";
 import { JourneySteps } from "@/components/ui/JourneySteps";
 import { publishableQuestions } from "@/lib/editorial";
 import { SupportRoute } from "./SupportRoute";
+import "@/components/families/flood.css";
 
 /** The three parts of /support, with the ids the in-page index and the old URLs' 301s point to. */
 export const SUPPORT_SECTIONS = ["warranty", "process", "faq"] as const;
@@ -19,12 +20,13 @@ const ICONS = [<ChatIcon key="contact" />, <HeadsetIcon key="support" />, <Shiel
  * what AIMS and ZKTeco publish (after-sales technical support; the warranty's repair terms).
  */
 export async function SupportSections() {
-  const { support: c } = await getDictionary();
+  const { support: c, common } = await getDictionary();
   const questions = publishableQuestions(faqItems());
   return (
     <div className="ed-column co-support">
       <section id="warranty" aria-labelledby="warranty-title">
-        <h2 id="warranty-title" className="section-title">
+        <p className="flood-kicker section-kicker">{common.kickers.warranty}</p>
+        <h2 id="warranty-title" className="section-title" data-heading-reveal>
           {c.warrantyHeading}
         </h2>
         <p className="co-support-note">{c.warrantyNote}</p>
@@ -32,7 +34,8 @@ export async function SupportSections() {
       </section>
       {/* The page's one dealt moment (CLAUDE.md §3): the route draws once this section is in view. */}
       <section id="process" data-moment aria-labelledby="process-title">
-        <h2 id="process-title" className="section-title">
+        <p className="flood-kicker section-kicker">{common.kickers.support}</p>
+        <h2 id="process-title" className="section-title" data-heading-reveal>
           {c.processHeading}
         </h2>
         <div className="co-support-route">
@@ -41,7 +44,8 @@ export async function SupportSections() {
         <JourneySteps ownerLabel={c.owner} steps={c.steps.map((step, i) => ({ ...step, icon: ICONS[i] }))} />
       </section>
       <section id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title" className="section-title">
+        <p className="flood-kicker section-kicker">{common.kickers.questions}</p>
+        <h2 id="faq-title" className="section-title" data-heading-reveal>
           {c.faqHeading}
         </h2>
         <p className="co-support-note">{c.faqNote}</p>

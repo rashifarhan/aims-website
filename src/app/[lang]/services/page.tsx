@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
+import { CompanyFigures } from "@/components/ui/CompanyFigures";
+import { ReviewsSection } from "@/components/ui/ReviewsSection";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { PageHero } from "@/components/ui/PageHero";
 import { ServicesCover } from "@/components/company/ServicesCover";
@@ -20,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Services (Master Plan 12 #5, T3: supply, design, install, support; process with owners; coverage;
  * warranty; primary action an installation quote). Copy is limited to what AIMS publishes: no lead
- * times, SLAs or hours. The one dealt moment is VERIFY on the process (ServicesProcess).
+ * times, SLAs or hours. The one dealt moment is VERIFY on the process (ServicesProcess). Owner, 2 Dec 2026: coverage
+ * is the one dark band mid-page (ServicesCover), then the home page's count-up figures and published reviews.
  */
 export default async function Services() {
   const t = await getDictionary();
@@ -45,6 +48,8 @@ export default async function Services() {
       <ServicesList />
       <ServicesProcess />
       <ServicesCover />
+      <CompanyFigures id="services-figures-title" />
+      <ReviewsSection id="services-reviews-title" />
       <ClosePanel
         id="services-close-title"
         heading={c.closeHeading}

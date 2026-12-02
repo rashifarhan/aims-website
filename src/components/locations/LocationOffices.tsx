@@ -12,13 +12,13 @@ import { Section } from "@/components/ui/Section";
  * invites visitors to (DESIGN.md "The Trusted Showroom"). Maps open Google Maps; nothing is embedded (CLAUDE.md §5).
  */
 export async function LocationOffices({ id }: { id: string }) {
-  const { locations } = await getDictionary();
+  const { locations, common } = await getDictionary();
   const c = locations.common;
   const order = ["showroom", "headOffice", "abuDhabi"] as const;
   const places = order.flatMap((key) => LOCATIONS.filter((l) => l.id === key));
   return (
     <Section ground="band" id={id} labelledBy={`${id}-title`} className="loc-offices">
-      <SectionHeader id={`${id}-title`} title={c.officesHeading} lead={c.officesLead} />
+      <SectionHeader id={`${id}-title`} kicker={common.kickers.visit} title={c.officesHeading} lead={c.officesLead} />
       <ul className="ui-office-list">
         {places.map((place) => {
           const line = CONTACT.lines[place.line];

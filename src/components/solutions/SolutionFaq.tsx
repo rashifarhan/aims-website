@@ -1,30 +1,25 @@
-import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import Link from "next/link";
-import { ArrowIcon } from "@/components/icons";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
-import { Faq } from "@/components/ui/Faq";
-import { Section } from "@/components/ui/Section";
+import { ArrowIcon } from "@/components/icons";
+import { FaqSection } from "@/components/ui/FaqSection";
 
+/** The hub's questions in the one FAQ layout (ui/FaqSection), with its own next step under the intro. */
 export async function SolutionFaq() {
   const t = await getDictionary();
   const faq = t.solutionsHub.faq;
   return (
-    <Section labelledBy="solution-faq-title" className="solution-faq">
-      <Faq
-        items={faq.items}
-        intro={
-          <>
-            <h2 id="solution-faq-title" className="section-title">
-              {faq.title}
-            </h2>
-            <p className="section-lead">{faq.lead}</p>
-            <Link href={localePath(await getLocale(), "/quote")} className="home-text-link mt-6">
-              {faq.action}
-              <ArrowIcon width="16" height="16" className="home-action-arrow rtl:-scale-x-100" />
-            </Link>
-          </>
-        }
-      />
-    </Section>
+    <FaqSection
+      id="solution-faq-title"
+      title={faq.title}
+      lead={faq.lead}
+      items={faq.items}
+      action={
+        <Link href={localePath(await getLocale(), "/quote")} className="flood-link ui-faq-action">
+          {faq.action}
+          <ArrowIcon width="16" height="16" className="rtl:-scale-x-100" />
+        </Link>
+      }
+    />
   );
 }

@@ -24,7 +24,12 @@ export async function EntranceOptions({ idPrefix }: { idPrefix: string }) {
   const family = productsInFamily(EP_PAGE.family);
   return (
     <Section labelledBy={`${idPrefix}-methods-title`}>
-      <SectionHeader id={`${idPrefix}-methods-title`} title={c.heading} lead={c.lead} />
+      <SectionHeader
+        id={`${idPrefix}-methods-title`}
+        kicker={t.common.kickers.choose}
+        title={c.heading}
+        lead={c.lead}
+      />
       <ul className="ep-options">
         {EP_OPTIONS.map((option) => (
           <li key={option.key} className="ui-card ep-option">

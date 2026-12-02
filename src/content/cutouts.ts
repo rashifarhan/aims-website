@@ -55,3 +55,18 @@ export function cutoutLineup(lead: string, family: FamilySlug): LineupPiece[] | 
   });
   return pieces.some((p) => p.role === "lead") ? pieces : null;
 }
+
+/**
+ * A hero line-up from named cut-outs in visual order (start → end), for a page whose subject spans families (the
+ * solutions hub: each card's product). The lead keeps its photograph's alt and is the one preloaded image; the rest
+ * are decorative. A slug without a cut-out is left out.
+ */
+export function cutoutRow(slugs: readonly string[], lead: string): LineupPiece[] {
+  return slugs.flatMap((slug) => {
+    const cutout = cutoutFor(slug);
+    if (!cutout) return [];
+    const role = slug === lead ? "lead" : "flank";
+    const alt = role === "lead" ? (productBySlug(slug)?.images[0]?.alt ?? "") : "";
+    return [{ ...cutout, alt, role }];
+  });
+}

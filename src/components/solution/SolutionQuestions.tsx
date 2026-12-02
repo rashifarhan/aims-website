@@ -1,30 +1,28 @@
-import { Faq } from "@/components/ui/Faq";
+import { getDictionary } from "@/i18n/dictionaries";
+import { FaqSection } from "@/components/ui/FaqSection";
 import type { FaqCopy } from "./types";
-import { Section } from "@/components/ui/Section";
 
 /**
- * T3 row 7: the heading beside the shared FAQ list (ui/Faq). Pages without a software row end on one more
- * paper section, so they pass `band` to keep the paper/band rhythm.
+ * T3 row 7: the page's questions in the one FAQ layout (ui/FaqSection): heading, a one-line intro and the
+ * "Still have a question?" card beside the accordion. Also used by the locations pages.
  */
-export function SolutionQuestions({
+export async function SolutionQuestions({
   idPrefix,
   copy,
   ground = "paper",
 }: {
   idPrefix: string;
-  copy: FaqCopy;
+  copy: FaqCopy & { lead?: string };
   ground?: "paper" | "band";
 }) {
+  const { common } = await getDictionary();
   return (
-    <Section ground={ground} labelledBy={`${idPrefix}-faq-title`}>
-      <Faq
-        items={copy.items}
-        intro={
-          <h2 id={`${idPrefix}-faq-title`} className="section-title">
-            {copy.heading}
-          </h2>
-        }
-      />
-    </Section>
+    <FaqSection
+      id={`${idPrefix}-faq-title`}
+      title={copy.heading}
+      lead={copy.lead ?? common.faqIntro}
+      items={copy.items}
+      ground={ground}
+    />
   );
 }

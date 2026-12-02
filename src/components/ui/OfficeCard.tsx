@@ -7,7 +7,7 @@ import { PinIcon } from "@/components/icons";
  * one place AIMS invites visitors to (DESIGN.md "The Trusted Showroom"); `night` sets it on night green. The
  * actions come ready-made because each page keeps its own behaviour (the preview contact notice, external
  * marks). No opening hours: AIMS hasn't published them (CLAUDE.md §1). `media` is AIMS's own photograph of
- * the place, edge to edge at the card's top, once AIMS supplies one (site.ts SHOWROOM_PHOTO).
+ * the place, edge to edge at the card's top, once AIMS supplies one (a `media` node).
  */
 export function OfficeCard({
   name,

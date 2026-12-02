@@ -53,7 +53,33 @@
     "home": "Home",
     "breadcrumb": "Breadcrumb",
     "externalSite": "opens aimsuae.me",
-    "talkFirst": "Talk to AIMS first"
+    "talkFirst": "Talk to AIMS first",
+    "kickers": {
+      "howItWorks": "How it works",
+      "range": "The range",
+      "choose": "Choose",
+      "places": "Places",
+      "process": "How a project runs",
+      "questions": "Questions",
+      "reviews": "Reviews",
+      "visit": "Visit or call",
+      "reach": "Reach",
+      "company": "The company",
+      "features": "Features",
+      "terminals": "Terminals",
+      "setup": "Setup",
+      "warranty": "Warranty",
+      "support": "Support",
+      "coverage": "Coverage",
+      "sitePlan": "The site plan"
+    },
+    "faqHelp": {
+      "title": "Still have a question?",
+      "body": "Message AIMS on WhatsApp or call the showroom.",
+      "whatsappLabel": "Message AIMS on WhatsApp",
+      "callLabel": "Call the AIMS showroom"
+    },
+    "faqIntro": "Short answers to what buyers ask before they choose."
   },
   "notFound": {
     "title": "Page not found",
@@ -132,7 +158,8 @@
       "entrance": "building entrance",
       "lobby": "reception lobby",
       "by": "by",
-      "licence": "All CC BY-SA 4.0 via Wikimedia Commons."
+      "licence": "Others CC BY-SA 4.0. All via Wikimedia Commons.",
+      "cafe": "café counter"
     }
   },
   "catalogue": {
@@ -572,6 +599,12 @@
           "name": "Shops & restaurants",
           "needs": "Staff attendance and stockroom doors"
         }
+      ],
+      "alts": [
+        "Office lobby with speed gates at the lifts",
+        "Glass entrance of an office building",
+        "Hotel corridor with guest room doors",
+        "Barista at a café counter"
       ]
     },
     "faq": {
@@ -594,6 +627,14 @@
         {
           "q": "What if I already know the model I need?",
           "a": "Use the search in the header to find the model, view its specifications and add it to your quote list."
+        },
+        {
+          "q": "Can I see the products before I choose?",
+          "a": "Visit the Deira showroom in Dubai. Call before you travel to check that the models you want to see are there."
+        },
+        {
+          "q": "What warranty comes with ZKTeco hardware?",
+          "a": "ZKTeco hardware carries a one-year limited warranty. After handover, AIMS supports the system."
         }
       ]
     },
@@ -943,19 +984,12 @@
     "review": "Review quote request",
     "advicePrefix": "{need}: {message}",
     "visitSuffix": " (preferred: {day})",
-    "locationsTitle": "Visit or call",
     "answeredBy": "Answered on the {line} line.",
     "lineNames": {
       "headOffice": "head office",
       "showroom": "Dubai showroom",
       "abuDhabi": "Abu Dhabi office",
       "mobile": "mobile and WhatsApp"
-    },
-    "emailLabel": "Email",
-    "locations": {
-      "headOffice": "Head office, Dubai",
-      "showroom": "Dubai showroom",
-      "abuDhabi": "Abu Dhabi office"
     },
     "showroomPhotoAlt": "The AIMS showroom in Deira, Dubai"
   },
@@ -990,7 +1024,12 @@
       "body": "Tell AIMS which terminals you run and how many sites you have. The quote covers the software, licences and installation."
     },
     "guidanceLine": "Help me choose software for my terminals.",
-    "askPlatform": "Ask about {name}"
+    "askPlatform": "Ask about {name}",
+    "spotlightTitle": "Start with these four.",
+    "faqInstall": {
+      "q": "Does the quote include installation?",
+      "a": "Tell AIMS which terminals you run and how many sites you have. The quote covers the software, licences and installation."
+    }
   },
   "softwarePage": {
     "software": "Software",
@@ -1060,7 +1099,6 @@
           "body": "AIMS sends the installer file on request, for the right version."
         }
       ],
-      "questions": "Questions",
       "faq": [
         {
           "q": "Can I download the installer here?",
@@ -1070,7 +1108,8 @@
           "q": "Will it work with my terminals?",
           "a": "Send the model codes with your quote. AIMS checks them against the software version before you order."
         }
-      ]
+      ],
+      "faqTitle": "Before you install."
     },
     "close": {
       "heading": "{name} set up for your site",
@@ -1857,7 +1896,32 @@
     "closeHeading": "Planning a new system instead?",
     "closeBody": "Send AIMS the models or describe the site, and AIMS replies with a quotation.",
     "closeAction": "Request a quote",
-    "closeSecondary": "All ways to contact AIMS"
+    "closeSecondary": "All ways to contact AIMS",
+    "ticket": {
+      "label": "At a glance",
+      "rows": [
+        {
+          "term": "Warranty",
+          "value": "One year, limited",
+          "note": "ZKTeco hardware"
+        },
+        {
+          "term": "Repair",
+          "value": "15 working days",
+          "note": "From receipt at ZKTeco"
+        },
+        {
+          "term": "Reach AIMS",
+          "value": "WhatsApp or email",
+          "note": "Send the model code"
+        },
+        {
+          "term": "Who helps",
+          "value": "AIMS's after-sales team",
+          "note": "Technical support"
+        }
+      ]
+    }
   },
   "globe": {
     "kicker": "Customers and reach",

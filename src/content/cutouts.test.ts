@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { productBySlug } from "./catalogue";
-import { PRODUCT_CUTOUTS, cutoutFor, cutoutLineup } from "./cutouts";
+import { PRODUCT_CUTOUTS, cutoutFor, cutoutLineup, cutoutRow } from "./cutouts";
 import { SOLUTION_CARDS } from "./solutions";
 
 describe("product cut-outs", () => {
@@ -31,4 +31,21 @@ describe("product cut-outs", () => {
       expect(pieces.length).toBeGreaterThanOrEqual(2);
     });
   }
+});
+
+describe("cutoutRow", () => {
+  const [first, second] = PRODUCT_CUTOUTS;
+  it("keeps the given order, marks the lead and gives only the lead an alt", () => {
+    const row = cutoutRow([first.slug, second.slug], second.slug);
+    expect(row.map((p) => [p.slug, p.role])).toEqual([
+      [first.slug, "flank"],
+      [second.slug, "lead"],
+    ]);
+    expect(row[0].alt).toBe("");
+    expect(row[1].alt).toBe(productBySlug(second.slug)?.images[0]?.alt ?? "");
+  });
+
+  it("skips a product with no cut-out", () => {
+    expect(cutoutRow(["no-such-product", first.slug], first.slug).map((p) => p.slug)).toEqual([first.slug]);
+  });
 });

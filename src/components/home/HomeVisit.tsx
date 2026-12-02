@@ -1,38 +1,69 @@
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
-import { CONTACT, whatsappUrl } from "@/lib/site";
+import Image from "next/image";
+import { CONTACT, LOCATIONS, SHOWROOM_PHOTO, whatsappUrl } from "@/lib/site";
 import { ArrowIcon } from "@/components/icons";
 import { ContactLink } from "@/components/contact/ContactLink";
 import { FloodHead } from "@/components/families/FloodHead";
 import { FloodSection } from "@/components/families/FloodSection";
 import { ExternalLink } from "./ExternalLink";
+import "./visit.css";
 
 /**
  * Visit or call, on chalk (Locations menu): the Deira showroom address with its directions, and AIMS's published
  * lines (CLAUDE.md, Truth: brief-given). Opening hours are not published, so the lead asks visitors to call ahead.
- * Numbers stay left-to-right.
+ * Numbers stay left-to-right. Shared with /locations, /contact and /about (owner, 2 Dec 2026): `link` drops the
+ * "All locations" link where it would point at the page itself; `reveal` rises the block as inner sections do.
  */
-export async function HomeVisit() {
+export async function HomeVisit({
+  id = "visit",
+  titleId = "visit-title",
+  kicker,
+  link = true,
+  reveal = false,
+  detailed = false,
+}: {
+  id?: string;
+  titleId?: string;
+  kicker?: string;
+  link?: boolean;
+  reveal?: boolean;
+  /** Inner pages: each office line carries its full published address, and AIMS's showroom photo once supplied. */
+  detailed?: boolean;
+} = {}) {
   const t = await getDictionary();
   const locale = await getLocale();
   const l = t.home.locations;
   const arrow = <ArrowIcon width="18" height="18" className="rtl:-scale-x-100" />;
+  const address = (office: "headOffice" | "showroom" | "abuDhabi") =>
+    LOCATIONS.find((place) => place.id === office)?.address;
   const phones = [
-    { name: l.headOffice, note: l.dubaiArea, line: CONTACT.lines.headOffice },
-    { name: l.showroom, note: l.showroomArea, line: CONTACT.lines.showroom },
-    { name: l.abuDhabi, note: l.abuDhabiArea, line: CONTACT.lines.abuDhabi },
+    { name: l.headOffice, note: l.dubaiArea, place: address("headOffice"), line: CONTACT.lines.headOffice },
+    { name: l.showroom, note: l.showroomArea, place: address("showroom"), line: CONTACT.lines.showroom },
+    { name: l.abuDhabi, note: l.abuDhabiArea, place: address("abuDhabi"), line: CONTACT.lines.abuDhabi },
   ];
   return (
-    <FloodSection id="visit" tone="chalk" labelledBy="visit-title">
+    <FloodSection id={id} tone="chalk" labelledBy={titleId} className="visit-block">
       <FloodHead
-        id="visit-title"
-        kicker={t.nav.locations}
+        id={titleId}
+        kicker={kicker ?? t.nav.locations}
         title={l.heading}
         lead={l.lead}
-        link={{ href: localePath(locale, "/locations"), label: l.all }}
+        link={link ? { href: localePath(locale, "/locations"), label: l.all } : undefined}
       />
-      <div className="hv-grid">
+      <div className={reveal ? "hv-grid reveal" : "hv-grid"}>
         <div>
+          {detailed && SHOWROOM_PHOTO && (
+            // AIMS's own showroom photograph, once supplied (site.ts SHOWROOM_PHOTO); until then, nothing.
+            <Image
+              src={SHOWROOM_PHOTO.src}
+              alt={t.contactPage.showroomPhotoAlt}
+              width={SHOWROOM_PHOTO.width}
+              height={SHOWROOM_PHOTO.height}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="hv-photo"
+            />
+          )}
           <p className="hv-label">{l.showroom}</p>
           <address className="hv-address">
             <bdi lang="en">{CONTACT.showroomAddress}</bdi>
@@ -48,11 +79,11 @@ export async function HomeVisit() {
           </ExternalLink>
         </div>
         <ul className="hv-lines">
-          {phones.map(({ name, note, line }) => (
+          {phones.map(({ name, note, place, line }) => (
             <li key={line.tel}>
               <p>
                 <strong>{name}</strong>
-                {note}
+                {detailed && place ? <bdi lang="en">{place}</bdi> : note}
               </p>
               <ContactLink kind="phone" href={`tel:${line.tel}`} className="hv-tel">
                 <span className="sr-only">

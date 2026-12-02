@@ -1,0 +1,89 @@
+/* Visit or call: the showroom address beside AIMS's lines (HomeVisit, on home, /locations, /contact, /about). */
+/* ---------- visit ---------- */
+.hv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-block-start: 3.5rem;
+}
+.hv-label {
+  margin: 0;
+  font-size: var(--text-flood-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-flood-label);
+  text-transform: uppercase;
+  color: var(--color-ground-time);
+}
+.hv-address {
+  margin: 1rem 0 1.75rem;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.hv-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--color-chalk-line);
+}
+.hv-lines li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.125rem;
+  border-block-end: 1px solid var(--color-chalk-line);
+}
+.hv-lines p {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--color-ink-600);
+}
+.hv-lines strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.hv-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--duration-hover) ease;
+}
+.hv-tel:hover {
+  color: var(--color-ground-time);
+}
+.hv-tel svg {
+  transition: translate var(--duration-base) var(--ease-flood);
+}
+.hv-tel:hover svg {
+  translate: 3px 0;
+}
+
+@media (max-width: 767px) {
+  .hv-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .hv-lines li {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.25rem;
+  }
+}
+.hv-photo {
+  width: 100%;
+  height: auto;
+  margin-block-end: 1.5rem;
+  border-radius: var(--radius-card);
+}

@@ -122,26 +122,8 @@
   inset: 0;
   border-radius: inherit;
 }
-.solution-industries ul {
-  display: grid;
-  gap: 1.5rem;
-}
-.solution-industries h3 {
-  font-size: var(--text-home-card);
-  font-weight: var(--font-weight-card);
-}
-.solution-industries li > p {
-  margin-block-start: 0.5rem;
-  font-size: var(--text-small);
-  color: var(--color-ink-600);
-}
 @media (min-width: 640px) {
   .solution-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* Four needs make a clean 2 × 2: no card spans the row (owner review, 2 Dec 2026: the stretched fourth card broke
-     the pattern). Grid rows stretch, so the two cards in a row share one height. */
-  .solution-industries ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -150,8 +132,110 @@
     flex-basis: 10rem;
     height: 10rem;
   }
-  .solution-industries ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem;
+}
+
+/* ---------- Plan around your space (SolutionPlaces; owner, 2 Dec 2026) ---------- */
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border-radius: var(--radius-card);
+}
+.sp-photo {
+  aspect-ratio: 4 / 3;
+}
+.sp-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sp-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+.sp-body h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1.3125rem;
+  letter-spacing: -0.02em;
+}
+.sp-needs {
+  margin-block-start: 0.5rem;
+  color: var(--color-ink-600);
+  line-height: 1.5;
+}
+.sp-label {
+  margin-block-start: auto;
+  padding-block-start: 1.5rem;
+  font-size: var(--text-flood-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-flood-label);
+  text-transform: uppercase;
+}
+:lang(ar) .sp-label {
+  letter-spacing: 0;
+}
+.sp-links {
+  margin-block-start: 0.5rem;
+  border-block-start: 1px solid var(--color-chalk-line);
+}
+.sp-links li + li {
+  border-block-start: 1px solid var(--color-chalk-line);
+}
+.sp-link {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  transition: color var(--duration-hover) ease;
+}
+.sp-link > span:first-child {
+  flex: 1;
+}
+.sp-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  color: var(--color-ink-600);
+}
+.sp-link svg {
+  flex: none;
+  transition: translate var(--duration-base) var(--ease-flood);
+}
+.sp-link:hover {
+  color: var(--color-ground-time);
+}
+.sp-link:hover svg {
+  translate: 3px 0;
+}
+:dir(rtl) .sp-link:hover svg {
+  translate: -3px 0;
+}
+.sp-link:focus-visible {
+  outline: 2px solid var(--color-green-700);
+  outline-offset: 2px;
+}
+@media (max-width: 1199px) {
+  .sp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+@media (max-width: 639px) {
+  .sp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.sp-label.sp-label-next {
+  margin-block-start: 1.25rem;
+  padding-block-start: 0;
 }

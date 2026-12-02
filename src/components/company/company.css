@@ -70,39 +70,76 @@
     gap: 4rem;
   }
 }
+/* Coverage and warranty: glass panels on the entrance ground, as the home page's places (ServicesCover). */
 .co-cover {
   display: grid;
-  gap: 1.5rem;
-  margin-block-start: 2.5rem;
+  gap: 1rem;
+  margin-block-start: 3.5rem;
 }
 @media (min-width: 768px) {
   .co-cover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.co-cover-card {
+.co-glass {
   display: flex;
   flex-direction: column;
-  padding: var(--card-pad);
+  height: 100%;
+  min-height: 17rem;
+  padding: 2rem;
+  border: 1px solid var(--color-stage-hairline);
+  border-radius: 24px;
+  background: var(--color-stage-glass);
+  transition:
+    translate var(--duration-card) var(--ease-flood),
+    background-color var(--duration-hover) ease;
 }
-.co-cover-card h3 {
-  font-size: var(--text-home-card);
-  font-weight: var(--font-weight-card);
+.co-glass-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
 }
-.co-cover-card p {
-  margin-block-start: 0.5rem;
-  line-height: 1.6;
-  color: var(--color-ink-600);
+.co-glass-body {
+  max-width: 34rem;
+  margin-block-start: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  opacity: 0.86;
 }
-.co-cover-link {
-  align-self: start;
+.co-glass-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: auto;
+  padding-block-start: 2rem;
+  font-weight: 600;
 }
-/* The card's one link covers it, so the whole card answers the hover and press layer. */
-.co-cover-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+:lang(ar) .co-glass-title {
+  letter-spacing: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .co-glass:hover {
+    translate: 0 -2px;
+    background: rgb(255 255 255 / 0.11);
+  }
+}
+.co-glass:active {
+  translate: 0 0;
+}
+main:not(.home-flood) .co-cover-band {
+  padding-block: calc(var(--section-space) * 1.6);
+}
+@media (max-width: 639px) {
+  .co-glass {
+    min-height: 0;
+    padding: 1.5rem;
+  }
+  .co-glass-title {
+    font-size: 1.375rem;
+  }
 }
 
 /* ---------- Support: warranty, process and FAQ in the reading column ---------- */
@@ -182,41 +219,15 @@
   font-weight: var(--font-weight-card);
 }
 
-.co-about .home-proof-statement {
-  font-family: var(--font-display);
-  font-stretch: var(--font-stretch-hero);
-  font-weight: var(--font-weight-display);
-  letter-spacing: var(--tracking-display);
-}
-.co-about .home-proof-statement b {
-  font-weight: var(--font-weight-display);
-}
-:lang(ar) .co-about .home-proof-statement {
-  letter-spacing: 0;
-}
-.co-about :is(.home-proof-points h3, .home-subtitle) {
-  font-family: var(--font-display);
-  font-stretch: var(--font-stretch-hero);
-  font-weight: var(--font-weight-display);
-  letter-spacing: -0.025em;
-}
-:lang(ar) .co-about :is(.home-proof-points h3, .home-subtitle) {
-  letter-spacing: 0;
-}
-
-/* ---------- Services: linked cards carry the spotlight and the display-face titles ---------- */
-.co-cover-card h3,
+/* ---------- Services: linked cards carry the display-face titles ---------- */
 .method-card h3 {
   font-family: var(--font-display);
   font-stretch: var(--font-stretch-hero);
   font-weight: var(--font-weight-display);
   letter-spacing: -0.025em;
 }
-:lang(ar) :is(.co-cover-card h3, .method-card h3) {
+:lang(ar) .method-card h3 {
   letter-spacing: 0;
-}
-.co-cover-card {
-  min-height: 100%;
 }
 
 /* Support's route: the team and the check are the signature button's night disc and lime tick. */
@@ -239,6 +250,10 @@
 :lang(ar) .co-support h2 {
   letter-spacing: 0;
 }
+/* The one section-heading system (round 4): kicker over the heading, as every inner section. */
+.co-support .section-kicker + .section-title {
+  margin-block-start: 1rem;
+}
 
 /* ---------- Contact ---------- */
 .co-contact legend {
@@ -247,4 +262,79 @@
 .co-process .verify-disc {
   background: var(--color-night-900);
   color: var(--color-lime);
+}
+
+/* ---------- Support: the hero's facts ticket (SupportTicket; round 4, 2 Dec 2026) ----------
+   A white ticket on the chalk ground, the home cards' plinth shadow; a dashed tear line under the head. */
+.page-hero-media.page-hero-ticket {
+  max-width: 26rem;
+}
+.co-ticket {
+  padding: 1.75rem;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-plinth);
+}
+.co-ticket-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block-end: 1.25rem;
+  border-block-end: 2px dashed var(--color-line);
+  font-family: var(--font-display);
+  font-size: var(--text-home-card);
+  font-weight: var(--font-weight-card);
+  color: var(--color-ink);
+}
+.co-ticket-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-ground-access);
+  color: var(--color-lime);
+}
+.co-ticket dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1rem;
+}
+.co-ticket dl > div + div {
+  border-block-start: 1px solid var(--color-line);
+}
+.co-ticket dl > div:last-child {
+  padding-block-end: 0;
+}
+.co-ticket dt {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink-600);
+}
+.co-ticket dd {
+  display: grid;
+  gap: 0.125rem;
+}
+.co-ticket-value {
+  font-weight: 600;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.co-ticket-note {
+  font-size: var(--text-small);
+  color: var(--color-ink-600);
+}
+@media (min-width: 1024px) {
+  .page-hero-media.page-hero-ticket {
+    justify-self: end;
+    max-width: 28rem;
+  }
+  .co-ticket {
+    padding: 2.25rem;
+  }
+  .co-ticket-value {
+    font-size: var(--text-home-card);
+  }
 }

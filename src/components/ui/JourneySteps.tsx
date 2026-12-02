@@ -28,7 +28,7 @@ export function JourneySteps({
 }: {
   steps: readonly JourneyStep[];
   /** An h2 and lead on the start side; leave it out when the section sets its own heading. */
-  heading?: { id: string; title: string; lead?: string };
+  heading?: { id: string; kicker?: string; title: string; lead?: string };
   /** Read before each owner by screen readers ("Who: AIMS engineer"). */
   ownerLabel?: string;
   /** The outcome the path arrives at ("Working system"), shown as a chip on the last card. */
@@ -38,7 +38,7 @@ export function JourneySteps({
 }) {
   return (
     <div className="journey">
-      {heading && <SectionHeader id={heading.id} title={heading.title} lead={heading.lead} />}
+      {heading && <SectionHeader id={heading.id} kicker={heading.kicker} title={heading.title} lead={heading.lead} />}
       <ol className="journey-list" data-done={done ? "" : undefined}>
         {steps.map((step, i) => (
           <li key={step.title} className="journey-step">

@@ -26,7 +26,7 @@ export async function ServicesProcess() {
   return (
     <Section ground="band" labelledBy="services-process-title" className="co-process" moment>
       <div className="co-process-head">
-        <SectionHeader id="services-process-title" title={c.heading} lead={c.lead} />
+        <SectionHeader id="services-process-title" kicker={common.kickers.process} title={c.heading} lead={c.lead} />
         <div className="verify-moment co-process-mark">
           <VerifyMark labels={[c.verify[0], c.verify[1], c.verify[2]]} />
         </div>

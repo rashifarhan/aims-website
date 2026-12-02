@@ -74,10 +74,10 @@ for (const locale of ["en", "ar"]) {
       expect(href).toMatch(new RegExp(`^${locale === "ar" ? "/ar" : ""}/solutions/`));
       expect((await request.get(href ?? "")).status()).toBe(200);
     }
-    const firstFaq = page.locator(".solution-faq summary").first();
+    const firstFaq = page.locator(".ui-faq-section summary").first();
     await firstFaq.focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator(".solution-faq details").first()).toHaveAttribute("open", "");
+    await expect(page.locator(".ui-faq-section details").first()).toHaveAttribute("open", "");
     // Audit the settled page: the hero entrance and the site plan at their finished frames.
     await settle(page);
     // Scroll reveals rest whole once read: audit that resting text, not a block half-faded at the fold.

@@ -294,34 +294,6 @@
   margin-block-start: auto;
 }
 
-/* ---------- Software cards: the platform's picture above its kind and name ---------- */
-.t3-software-image {
-  display: block;
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
-  margin-block-end: 1.25rem;
-  overflow: clip;
-}
-.t3-software-image img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: contain;
-  transition: transform var(--duration-card) var(--ease-aims);
-}
-@media (hover: hover) and (pointer: fine) {
-  .home-software-card:hover .t3-software-image img {
-    transform: scale(1.03);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .t3-software-image img {
-    transition: none;
-  }
-  .home-software-card:hover .t3-software-image img {
-    transform: none;
-  }
-}
-
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
   .method-grid {
@@ -396,18 +368,4 @@
   .ta-dots circle {
     animation: none;
   }
-}
-
-/* ---------- Software that fits: the one night band mid-page, over the ridges (home's software band) ---------- */
-.t3-software-ridges {
-  inline-size: 68rem;
-  inset-block-start: 50%;
-  inset-inline-end: -18rem;
-  translate: 0 -50%;
-}
-/* White plinth cards keep their own ink on the night ground, so the platform pictures (dark logos) stay legible. */
-.section-night .t3-software-spot .home-software-card.ui-card {
-  border-color: transparent;
-  background: var(--color-paper);
-  color: var(--color-ink);
 }

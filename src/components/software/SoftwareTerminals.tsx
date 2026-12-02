@@ -1,3 +1,4 @@
+import "@/components/families/flood.css";
 import Image from "next/image";
 import Link from "next/link";
 import { AddToQuote } from "@/components/catalogue/AddToQuote";
@@ -69,6 +70,7 @@ export async function SoftwareTerminals({ slug }: { slug: BuiltSoftware }) {
       <Ridges className="sw-terminals-ridges" />
       <div className="sw-split">
         <div>
+          <p className="flood-kicker section-kicker">{loaded.t.common.kickers.terminals}</p>
           <h2 id="sw-terminals-title" className="section-title">
             {cloud ? c.terminals.cloudHeading : fmt(c.terminals.heading, { name: software.name })}
           </h2>
