@@ -115,9 +115,8 @@ and pass axe with zero violations.
   translated key), Call (the showroom line, `CONTACT.lines.showroom`) and Email, stacked at the inline-end edge and
   centred below the header, as on aimsuae.me. **This overrides Design Doc 6, "no floating button in the first
   screen"** (client decision). It replaces the 28 Nov WhatsApp and Call corner dock. One tap opens the app: the links
-  are plain, so they **skip the preview notice** (`ContactLink`, Plan risk R5) by client request ("no modals or extra
-  steps"), while every other contact link on the site stays guarded; on a preview the rail reaches AIMS's real
-  lines. A server component with no script; `contact-rail.spec.ts` checks a tap opens WhatsApp with no dialog.
+  are plain by client request ("no modals or extra steps"). Since 2 Dec 2026 every other contact link on the site is
+  direct too (see Decisions). A server component with no script; `contact-rail.spec.ts` checks a tap opens WhatsApp with no dialog.
 - **Text never sits under the rail** (client follow-up, 1 Dec 2026). Every `.wrap` and every stage now ends at
   `--spacing-stage-edge-end` (`globals.css`): the rail's footprint plus a gap (`--rail-space`, 60px on phones, 76px
   from 1024px) wherever that is wider than the gutter or the centred margin. **This deliberately breaks the equal left
@@ -135,7 +134,7 @@ pages and the product page a word stage or a night stage, and the products pages
 - **One calm, light intro for inner pages** (`page-intro/PageIntro.tsx`): crumbs, the H1, the lead and at most two
   actions at the start on the page's white, and at the end either the page's facts on the cream ticket (About,
   Locations, Contact) or AIMS's product photograph large and whole on the faint band tint (solutions, location pages,
-  software pages, labelled "Shown: model" where it stands in). No word, no night ground, no glow. Quote and Contact
+  software pages, with a "View the model" link where it stands in). No word, no night ground, no glow. Quote and Contact
   stay compact so the form starts on the first screen.
 - **Product page** (`product-inside/ProductHero.tsx`): crumbs; the photograph whole on the band tint; beside it (stacked
   on phones) brand · family, the H1, the summary, the six published key facts, quantity, Add to quote and Ask on
@@ -567,7 +566,7 @@ For local preview, bind Next to `localhost` (for example `pnpm dev --hostname lo
 3. **Opening hours aren't published**, so the page says so and asks visitors to call first, instead of showing hours.
 4. **The short message becomes an advice line** in the quote request (Master Plan T9), so there is one place to send
    everything and contact details are entered once, on the quote page. "Delivery abroad" also presets the quote's
-   need. All WhatsApp, phone and email links stay behind the preview notice (risk R5).
+   need. WhatsApp, phone and email links open the app directly (owner, 2 Dec 2026; see Decisions).
 
 ### Checker fixes (Phase 4 polish, 23 Nov 2026)
 

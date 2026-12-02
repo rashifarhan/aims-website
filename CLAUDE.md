@@ -9,7 +9,7 @@ here (client decision, 27 Nov 2026). Only the project's source of truth and tech
 ## What this project is
 
 A redesign of **aimsuae.me** for **AIMS Security Systems Trading LLC**, a ZKTeco distributor and installer in Dubai
-and Abu Dhabi (access control, time attendance, entrance control, locks, POS). It is a hiring assignment: build AIMS a
+and Abu Dhabi (access control, time attendance, entrance control, locks, accessories). It is a hiring assignment: build AIMS a
 site that is clearly better than its competitor NUZON (nuzon.me). AIMS is the client. NUZON is only a benchmark;
 never copy its brand, copy or assets.
 
@@ -33,13 +33,23 @@ approves them with the first mockups** (`docs/mockups/direction-2/`). Once appro
 
 ### Idea
 
-Every main page is a **stage**: one real AIMS product, cut out, stands in front of one giant word (a product page has
-no word: its product stands beside its purchase ticket). On the home page
-only, scrolling flies the product at you until its screen fills the view and the content opens out of that screen
-(on phones and tablets too, run by the browser in CSS); every other stage stands still and its content follows it
-(owner reviews, 28 Nov 2026). Facts sit on cream
-**tickets** (mono rows, dashed dividers, punched notches). Everything else is calm: dark night-green stages,
-cream paper sections between them, one lime accent.
+The home page is a **stage**: one real AIMS product, cut out, stands in front of one giant word, and scrolling flies
+the product at you until its screen fills the view and the content opens out of that screen (on phones and tablets
+too, run by the browser in CSS; owner reviews, 28 Nov 2026). Facts sit on cream **tickets** (mono rows, dashed
+dividers, punched notches). Everything else is calm: cream and white paper sections, one lime accent.
+
+### Home and inner pages (owner, 1 Dec 2026)
+
+- **The home hero's signature stays on the home page.** The giant word, the dark night-green stage and the dive
+  belong to `/` and `/ar` only. Never reuse them on an inner page.
+- **Inner pages do a job** (compare, read specs, request a quote) and look like a professional product site. They open
+  on one calm, light intro (`page-intro/PageIntro.tsx`): crumbs, the H1, the lead and at most two actions on the
+  page's white, and at the end either the facts on the cream ticket or AIMS's photograph large and whole on the faint
+  band tint. The product page (`product-inside/ProductHero.tsx`) shows the photograph, the facts, quantity, Add to
+  quote and WhatsApp on the first screen. No giant word, no night ground or frame around a product, no glow.
+- Before reusing any home component elsewhere, ask whether it helps that page's job; default to the plain intro and
+  the light ground. Details in README → Decisions. Where the rules below describe word stages or night stages on inner
+  pages, this section supersedes them.
 
 ### Palette and tokens (`src/app/globals.css` → `@theme`; components use tokens only, no raw hex)
 
@@ -59,13 +69,14 @@ cream paper sections between them, one lime accent.
 | `--color-family-*` (six) | the six family grounds from the handoff | glow behind a family's product inside the screen              |
 
 - **Stage** = `radial-gradient(70% 80% at 50% 38%, stage-600, stage-800 45%, stage-900)` under the **white header**.
-- **Rhythm:** night stage → paper → night → paper…, never two paper sections touching. The header stays white.
+- **Rhythm (home page):** night stage → paper → night → paper…, never two paper sections touching. Inner pages stay
+  on the light grounds. The header stays white.
 - No violet, no gradients on text, no glass blur, no glows other than the stage radial and the soft product shadow.
 
 ### Type (fonts only from `src/app/fonts.ts`)
 
 - **Giant word:** Archivo 900, `font-stretch: 125%`, tracking −0.045em, line-height 0.8, uppercase,
-  `min(30vw, 27rem)` on a stage. One per stage, `aria-hidden` (the real heading is the H1/H2).
+  `min(30vw, 27rem)` on a stage. Home page only, one per stage, `aria-hidden` (the real heading is the H1/H2).
 - **Headings:** Archivo 750, stretch 112%, tracking −0.025em. H1 2.25rem (1.75rem phone); H2 3.25rem (2.1rem phone).
 - **Figures:** Archivo 900, stretch 125%, `tabular-nums`; the `+` in green-700/lime at half size.
 - **Body:** Inter 16–18px, line-height 1.55. **Labels, ticket rows, counters, model codes:** IBM Plex Mono 13px,
@@ -94,12 +105,12 @@ cream paper sections between them, one lime accent.
   Used for every spec, fact and step panel.
 - **Lanyard pass**: the hero's access card and the "Visitor" pass on Locations. **Screen frame**: radius 14px,
   1px light outline, for the few photographs and for software lists.
-- **Counter** "01 / 06" (mono, lime) and **scroll cue** (circle + mono text).
-- **Contact dock** (`shell/FloatingContact.tsx`, every page): WhatsApp (its green) and Call (ink round, lime glyph),
-  52px rounds at the end corner, to the site-wide chat line (`NEED_CHANNELS.sales`). Never in the first screen (on home,
-  not until the dive has played); hidden at the footer, while a form field has focus and on Contact
-  (`data-dock-off`); it rises above any bar marked `data-bottom-bar`. Both links go through `ContactLink`.
-- **Family tabs** (one row of pills, count in mono): the six families plus All above every product list. On
+- **Counter** "01 / 05" (mono, lime) and **scroll cue** (circle + mono text).
+- **Contact rail** (`shell/ContactRail.tsx`, every page from the first screen; client, 1 Dec 2026, as on
+  aimsuae.me): WhatsApp (with a pre-filled message), the showroom line and email, fixed at the inline-end edge and
+  centred vertically. Plain links: one tap opens the app. Text never runs under it (`--rail-space`), and the quote
+  tray ends before it.
+- **Family tabs** (one row of pills, count in mono): the five families plus All above every product list. On
   `/products` they filter the list in place (`?family=`); on a family page they link to the other family pages.
   Product cards on paper are white with a dashed divider under the photograph.
 - **Shared cards** (`.ui-card`, via `.d2` + `src/components/inside/skin.css`): no shadow, no green tint; white with the
@@ -138,7 +149,7 @@ cream paper sections between them, one lime accent.
   flow. A **product page's stage has no word** (owner review, 29 Nov 2026): the purchase ticket (crumbs, H1, quantity,
   Add to quote, WhatsApp) at the start, the product filling the end column, both centred; the stage is only as tall as
   they need (at most a screen), so a small product leaves no empty band. On phones: product, then crumbs and ticket
-  (ticket first on a short phone). Nothing repeats the H1: every AIMS product name carries its brand and model. **Pages for choosing** (the products hub, the six families, the Solutions and Software hubs) have **no stage**:
+  (ticket first on a short phone). Nothing repeats the H1: every AIMS product name carries its brand and model. **Pages for choosing** (the products hub, the five families, the Solutions and Software hubs) have **no stage**:
   a short head (`src/components/inside/PageHead.tsx`: crumbs, H1, one line) and the choices on the first screen
   (client decision, 28 Nov 2026: no step between a click and what the visitor came for). Company pages (services,
   about, locations) open on a **word stage** (`src/components/word-stage/`): there is no product, so their facts sit
@@ -225,11 +236,16 @@ These are about truth, access and the site working, not about how it looks.
 - **Never invent** specifications, prices, stock levels, statistics, testimonials, clients, partnerships, certifications
   or opening hours. Product data comes only from `content/*.json`; company facts only from `src/lib/site.ts`.
 - Follow the **claims policy** (Design Doc 3.1). "Authorized ZKTeco Distributor" stays behind
-  `ZKTECO_AUTHORIZATION_CONFIRMED`. Company figures (years, installations, clients) must be flagged as company-stated.
-  Don't show a founding year until AIMS confirms it.
+  `ZKTECO_AUTHORIZATION_CONFIRMED`. Company figures are only the four in `src/lib/site.ts` (years, installations,
+  clients, countries), shown as AIMS's own statement with no "stated by AIMS" note (owner, 2 Dec 2026). Don't show a
+  founding year until AIMS confirms it.
 - Missing data is shown honestly (for example "Specs on request" or a datasheet link), never filled with placeholders
   that look real.
-- Anything that only simulates (quote submission, downloads) must be labelled as a demo in the preview (Plan ch. 16).
+- **The site reads as AIMS's own website** (owner, 2 Dec 2026). No preview, demo or reviewer-style wording: no "as
+  published", "AIMS lists", "this page doesn't…", "hasn't published … yet", "Shown:" labels. Use AIMS's own wording
+  from aimsuae.me, never new claims. Contact links go straight to AIMS's published lines; quote sending hands the
+  request to the visitor's email app (`src/lib/quote/email.ts`, to info@aimsuae.me) or WhatsApp. Nothing may look as if
+  it sends when it doesn't.
 
 ### 2. Accessibility: WCAG 2.2 AA, built in
 
