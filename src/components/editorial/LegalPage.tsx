@@ -27,13 +27,12 @@ export async function LegalPage({ slug }: { slug: LegalSlug }) {
           { href: localePath(locale, `/${slug}`), label: c[slug] },
         ]}
         title={c[slug]}
-        lead={locale === "ar" ? c.englishOnly : c.legalLead}
+        lead={locale === "ar" ? c.englishOnly : slug === "privacy-policy" ? c.privacyDescription : c.termsDescription}
       />
       <div className="ed-layout wrap">
         {index.length > 3 && <OnThisPage labels={{ wide: c.onThisPage, narrow: c.jumpTo }} items={index} lang="en" />}
         <article className="ed-column" aria-label={c[slug]}>
           <EditorialBlocks blocks={page.blocks} anchored />
-          <p className="ed-note">{c.previewNote}</p>
         </article>
       </div>
     </main>

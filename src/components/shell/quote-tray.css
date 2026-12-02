@@ -75,7 +75,7 @@
     padding-inline-start: 0.5rem;
   }
   /* A phone keeps the counts whole: the title goes (the tray's name still says it to screen readers), the counts
-     take its line and "not sent yet" the one under it. */
+     take its line. */
   .quote-tray-title {
     display: none;
   }
@@ -86,13 +86,6 @@
   .quote-tray-meta > span:first-child {
     color: var(--color-night-text);
     font-weight: 600;
-  }
-  .quote-tray-sent {
-    font-size: var(--text-caption);
-  }
-  /* The separator belongs to the one-line layout; here the line break does its job. */
-  .quote-tray-sep {
-    display: none;
   }
   /* The item count matches the header badge; the units wait for the quote page, so the action keeps its room. */
   .quote-tray-units {

@@ -138,7 +138,7 @@ test.describe("compare (AT-06 + review: the phone task)", () => {
     await tray.getByRole("link", { name: "Compare 2" }).click();
 
     await expect(page.getByRole("heading", { level: 1, name: "Compare products" })).toBeVisible();
-    await expect(page.getByText("Not listed by AIMS").locator("visible=true").first()).toBeVisible();
+    await expect(page.getByText("On request", { exact: true }).locator("visible=true").first()).toBeVisible();
     await expect(page.getByText("Differs").locator("visible=true").first()).toBeVisible();
     await expect(
       page
@@ -222,7 +222,7 @@ test.describe("product pages", () => {
 
   test("a product without structured specs says so and offers a way to ask", async ({ page }) => {
     await page.goto("/product/kr600");
-    await expect(page.getByText("AIMS hasn't published structured specifications")).toBeVisible();
+    await expect(page.getByText("Specifications on request. Ask us and we'll send them.")).toBeVisible();
     await expect(page.getByRole("link", { name: /Ask for the specifications/ })).toHaveAttribute("href", /wa\.me/);
   });
 });

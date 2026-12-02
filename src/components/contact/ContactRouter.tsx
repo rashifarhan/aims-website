@@ -78,8 +78,6 @@ export function ContactRouter({ t, hrefs, showroom }: Props) {
           <ContactLink
             kind="whatsapp"
             href={whatsappUrl(chatText, digits(line.tel))}
-            target={line.display}
-            message={chatText}
             className="home-button home-button-whatsapp"
           >
             <WhatsAppIcon width={18} height={18} />
@@ -88,12 +86,7 @@ export function ContactRouter({ t, hrefs, showroom }: Props) {
               {line.display}
             </span>
           </ContactLink>
-          <ContactLink
-            kind="phone"
-            href={`tel:${line.tel}`}
-            target={line.display}
-            className="home-button home-button-outline"
-          >
+          <ContactLink kind="phone" href={`tel:${line.tel}`} className="home-button home-button-outline">
             <PhoneIcon width={18} height={18} />
             <span>{t.call}</span>
             <span dir="ltr" className="tabular-nums">

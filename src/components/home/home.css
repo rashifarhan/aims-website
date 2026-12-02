@@ -35,11 +35,6 @@
   font-size: 0.9375rem;
   color: var(--color-ink-600);
 }
-.hf-note {
-  margin: 1.75rem 0 0;
-  font-size: var(--text-caption);
-  color: var(--color-ink-600);
-}
 .hf-reviews-title {
   margin: 4.5rem 0 0;
   font-size: var(--text-flood-label);

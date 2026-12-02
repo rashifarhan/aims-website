@@ -54,7 +54,7 @@ export async function HomeVisit() {
                 <strong>{name}</strong>
                 {note}
               </p>
-              <ContactLink kind="phone" href={`tel:${line.tel}`} target={line.display} className="hv-tel">
+              <ContactLink kind="phone" href={`tel:${line.tel}`} className="hv-tel">
                 <span className="sr-only">
                   {l.call} {name}{" "}
                 </span>
@@ -68,7 +68,7 @@ export async function HomeVisit() {
               <strong>{t.footer.mobile}</strong>
               {l.mobileNote}
             </p>
-            <ContactLink kind="whatsapp" href={whatsappUrl()} target={CONTACT.lines.mobile.display} className="hv-tel">
+            <ContactLink kind="whatsapp" href={whatsappUrl()} className="hv-tel">
               {/* It opens WhatsApp outside the site: said to screen readers too, not only by the label beside it. */}
               <span className="sr-only">{t.common.whatsapp} </span>
               <bdi dir="ltr">{CONTACT.lines.mobile.display}</bdi>
@@ -80,7 +80,7 @@ export async function HomeVisit() {
               <strong>{t.footer.email}</strong>
               {l.emailNote}
             </p>
-            <ContactLink kind="email" href={`mailto:${CONTACT.email}`} target={CONTACT.email} className="hv-tel">
+            <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="hv-tel">
               <bdi dir="ltr">{CONTACT.email}</bdi>
               {arrow}
             </ContactLink>

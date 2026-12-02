@@ -30,7 +30,6 @@ export async function HomeProof({ reviews = true }: { reviews?: boolean } = {}) 
           </Fragment>
         ))}
       </h2>
-      <p className="home-proof-note">{proof.body}</p>
       <ul className="home-proof-points">
         {POINTS.map((key) => (
           <li key={key}>

@@ -42,19 +42,14 @@ export default async function Support() {
         title={c.title}
         lead={c.lead}
         primary={
-          <ContactLink kind="whatsapp" href={whatsappUrl()} target={CONTACT.whatsapp} className="home-button">
+          <ContactLink kind="whatsapp" href={whatsappUrl()} className="home-button">
             {c.whatsapp}
           </ContactLink>
         }
         secondary={
           // The email and the contact page share the secondary slot, as published before Phase 1 (polish log).
           <>
-            <ContactLink
-              kind="email"
-              href={`mailto:${CONTACT.email}`}
-              target={CONTACT.email}
-              className="home-secondary"
-            >
+            <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="home-secondary">
               {c.email}
             </ContactLink>
             <Link href={href("/contact")} className="home-secondary">

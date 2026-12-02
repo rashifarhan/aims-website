@@ -4,7 +4,7 @@ import { restMotion } from "./rest";
 
 /**
  * The quote tray (client request, 25 Nov 2026): once the list holds anything, pages that can add to it show what is
- * in it, that it is not sent yet, and the way to send it. It never shows on the quote page or on pages without an
+ * in it and the way to send it. It never shows on the quote page or on pages without an
  * add-to-quote control, and it adds no axe violation.
  */
 test("the tray appears after an add, counts items and units, and links to the quote", async ({ page }) => {
@@ -19,7 +19,7 @@ test("the tray appears after an add, counts items and units, and links to the qu
     await expect(card.getByText("On your list")).toBeVisible({ timeout: 1000 });
   }).toPass();
   await expect(tray).toBeVisible();
-  await expect(tray).toContainText("1 item · 1 unit · not sent yet");
+  await expect(tray).toContainText("1 item · 1 unit");
 
   await card.getByRole("button", { name: "Increase quantity" }).click();
   await expect(tray).toContainText("1 item · 2 units");

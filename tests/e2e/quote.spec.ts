@@ -8,6 +8,18 @@ const seed = (page: Page, lines: unknown[], context: Record<string, unknown> = {
     JSON.stringify({ v: 1, updatedAt: Date.now(), lines, context }),
   );
 
+/** Contact hand-offs (WhatsApp, the email app) go through window.open; record them instead of leaving the page. */
+const captureOpens = (page: Page) =>
+  page.addInitScript(() => {
+    const opened: string[] = [];
+    Object.assign(window, { __opened: opened });
+    window.open = (url?: string | URL) => {
+      opened.push(String(url));
+      return null;
+    };
+  });
+const opened = (page: Page) => page.evaluate(() => (window as unknown as { __opened: string[] }).__opened);
+
 const installerLines = [
   { kind: "product", slug: "f18", qty: 12 },
   { kind: "product", slug: "al-m280", qty: 12 },
@@ -59,6 +71,7 @@ test("AT-02: export to Kenya → the WhatsApp message has every line, quantity, 
   page,
 }) => {
   await seed(page, installerLines);
+  await captureOpens(page);
   await page.goto("/quote");
   await page.getByRole("radio", { name: /Delivery abroad/ }).check();
   await page.getByRole("textbox", { name: "Destination country" }).fill("Kenya");
@@ -67,18 +80,14 @@ test("AT-02: export to Kenya → the WhatsApp message has every line, quantity, 
   await expect(page.getByRole("radio", { name: "Distributor abroad" })).toBeChecked();
   await page.getByRole("button", { name: "Continue to WhatsApp" }).click();
 
-  const notice = page.getByRole("dialog", { name: "Preview: this would contact AIMS" });
-  await expect(notice).toBeVisible();
-  const message = await notice.locator("pre").textContent();
+  await expect.poll(async () => (await opened(page)).length).toBe(1);
+  const [href] = await opened(page);
+  expect(href).toMatch(/^https:\/\/wa\.me\/971565240495\?text=/);
+  const message = new URL(href).searchParams.get("text");
   for (const part of ["ZKTeco F18 (F18) × 12", "(AL M280) × 12", "(ALF B21) × 12", "Kenya", "Distributor abroad"]) {
     expect(message).toContain(part);
   }
   expect(message).toMatch(/ref Q-\d{4}-\d{4}/);
-  await expect(notice.getByText("Nothing has been sent from this preview.")).toBeVisible();
-  await expect(notice.getByRole("link", { name: "Open anyway" })).toHaveAttribute(
-    "href",
-    /^https:\/\/wa\.me\/971565240495\?text=/,
-  );
 });
 
 test("AT-05: empty send → focused error summary, invalid fields marked, entries kept; any country code accepted", async ({
@@ -87,7 +96,7 @@ test("AT-05: empty send → focused error summary, invalid fields marked, entrie
   await seed(page, installerLines);
   await page.goto("/quote");
   await page.getByRole("textbox", { name: "Company (optional)" }).fill("Northgate Technical");
-  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await page.getByRole("button", { name: "Send by email" }).click();
 
   const summary = page.getByRole("region", { name: /Fix \d+ things? before sending/ });
   await expect(summary).toBeFocused();
@@ -113,7 +122,7 @@ test("AT-05: empty send → focused error summary, invalid fields marked, entrie
   await axe(page);
 });
 
-test("AT-07: preview send makes no third-party request and the receipt says nothing was sent", async ({
+test("AT-07: send opens the email app addressed to AIMS, with no third-party request, and the receipt says so", async ({
   page,
   baseURL,
 }) => {
@@ -122,14 +131,18 @@ test("AT-07: preview send makes no third-party request and the receipt says noth
     if (!r.url().startsWith(baseURL!) && !r.url().startsWith("data:")) external.push(r.url());
   });
   await seed(page, installerLines, { need: "install", emirate: "dubai" });
+  await captureOpens(page);
   await page.goto("/quote");
   await page.getByRole("textbox", { name: "Name" }).fill("Rashid Khan");
   await page.getByRole("textbox", { name: "Mobile or WhatsApp" }).fill("+971 50 123 4567");
-  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await page.getByRole("button", { name: "Send by email" }).click();
 
   const receipt = page.getByRole("heading", { name: "Request ready" });
   await expect(receipt).toBeFocused();
-  await expect(page.getByText("Demo: nothing was sent to AIMS.")).toBeVisible();
+  await expect(page.getByText("Your email app opened with this request, addressed to info@aimsuae.me.")).toBeVisible();
+  const [mail] = await opened(page);
+  expect(mail).toMatch(/^mailto:info@aimsuae\.me\?subject=Quote%20request%20Q-\d{4}-\d{4}&body=/);
+  expect(decodeURIComponent(mail)).toContain("ZKTeco F18 (F18) × 12");
   // The reference also sits in the message preview as its own run, so match the receipt's labelled line.
   await expect(page.getByText(/^Reference: Q-\d{4}-\d{4}$/)).toBeVisible();
   await axe(page);
@@ -144,6 +157,7 @@ test("AT-07: preview send makes no third-party request and the receipt says noth
 test("AT-08: the quote can be completed with the keyboard alone", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard flow on desktop");
   await seed(page, installerLines.slice(0, 1));
+  await captureOpens(page);
   await page.goto("/quote");
   await page.getByRole("radio", { name: /Supply only/ }).focus();
   await page.keyboard.press("Space");
@@ -152,7 +166,7 @@ test("AT-08: the quote can be completed with the keyboard alone", async ({ page,
   await page.keyboard.press("Tab"); // company
   await page.keyboard.press("Tab"); // phone
   await page.keyboard.type("+971 50 123 4567");
-  await page.getByRole("button", { name: "Send enquiry" }).focus();
+  await page.getByRole("button", { name: "Send by email" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Request ready" })).toBeFocused();
 });
@@ -167,24 +181,12 @@ test("removing a line can be undone", async ({ page }) => {
   await expect(page.getByRole("listitem").filter({ hasText: "ZKTeco F18" }).first()).toBeVisible();
 });
 
-test("contact links in the preview open the notice instead of contacting AIMS (risk R5)", async ({
-  page,
-  isMobile,
-}) => {
+test("contact links go straight to AIMS: WhatsApp with the product named, and the phone line", async ({ page }) => {
   await page.goto("/product/f18");
-  if (isMobile)
-    await page
-      .getByRole("link", { name: /Ask on WhatsApp/ })
-      .first()
-      .click();
-  else await page.getByRole("link", { name: /Ask on WhatsApp/ }).click();
-  const notice = page.getByRole("dialog", { name: "Preview: this would contact AIMS" });
-  await expect(notice).toBeVisible();
-  await expect(notice.locator("pre")).toContainText("ZKTeco F18");
-  await expect(page).toHaveURL(/\/product\/f18$/);
-  await notice.getByRole("button", { name: "Close" }).first().click();
-  await expect(notice).toBeHidden();
-
-  await page.getByRole("contentinfo").getByRole("link", { name: "+971 4 252 3253" }).click();
-  await expect(notice).toContainText("On the live site this calls AIMS (+971 4 252 3253).");
+  const whatsapp = page.getByRole("link", { name: /Ask on WhatsApp/ }).first();
+  await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/971565240495\?text=.*F18/);
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "+971 4 252 3253" })).toHaveAttribute(
+    "href",
+    "tel:+97142523253",
+  );
 });

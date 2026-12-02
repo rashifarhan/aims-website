@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { useContactGuard } from "@/components/contact/ContactGuard";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { countLabel, fmt } from "@/i18n/format";
-import { DemoAdapter, type QuoteReceipt } from "@/lib/quote/adapter";
+import { mailtoUrl, type QuoteReceipt } from "@/lib/quote/email";
 import { messageLabels } from "@/lib/quote/labels";
 import { buildQuoteMessage, makeReference } from "@/lib/quote/message";
 import { EMPTY_CONTACT, validateRequest, type Contact, type FieldError } from "@/lib/quote/request";
 import { dispatchQuote, useQuote } from "@/lib/quote/useQuote";
 import { getQuote } from "@/lib/quote/store";
 import { destinationFromSearch, needFromSearch, presetPatch } from "@/lib/quote/context";
-import { CONTACT, LIVE_CONTACT, NEED_CHANNELS, whatsappUrl } from "@/lib/site";
+import { CONTACT, NEED_CHANNELS, whatsappUrl } from "@/lib/site";
 import type { CatalogEntry } from "./QuoteItems";
 
 export const noopSubscribe = () => () => {};
@@ -32,7 +31,6 @@ export function useQuoteRequest(
 ) {
   const quote = useQuote();
   const context = useMemo(() => quote.context ?? {}, [quote.context]);
-  const guard = useContactGuard();
 
   const [contact, setContact] = useState<Contact>(EMPTY_CONTACT);
   const [attempt, setAttempt] = useState<"enquiry" | "whatsapp" | null>(null);
@@ -112,15 +110,16 @@ export function useQuoteRequest(
     const text = buildMessage("whatsapp");
     const line = context.need === "software" ? NEED_CHANNELS.software : CONTACT.lines.mobile;
     const href = whatsappUrl(text, line.tel.replace(/\D/g, ""));
-    if (LIVE_CONTACT || !guard) window.open(href, "_blank", "noopener,noreferrer");
-    else guard({ kind: "whatsapp", href, target: line.display, message: text });
+    window.open(href, "_blank", "noopener,noreferrer");
   };
 
-  const onSend = async () => {
+  const onSend = () => {
     if (fail("enquiry")) return;
     const text = buildMessage("enquiry");
     setSent(text);
-    setReceipt(await DemoAdapter.submit({ reference, lines: quote.lines, context, contact, message: text }));
+    // "_self" hands the mailto: link to the email app without leaving or blanking the page.
+    window.open(mailtoUrl(CONTACT.email, fmt(t.emailSubject, { ref: reference }), text), "_self");
+    setReceipt({ reference, channel: contact.replyBy });
   };
 
   return {

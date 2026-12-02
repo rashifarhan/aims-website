@@ -39,7 +39,6 @@
     "itemMany": "{count} items",
     "unitOne": "1 unit",
     "unitMany": "{count} units",
-    "notSent": "not sent yet",
     "action": "Review and send"
   },
   "common": {
@@ -126,7 +125,7 @@
     "aboutShowrooms": "About & showrooms",
     "locationsHub": "Locations",
     "standIns": {
-      "intro": "Stand-in photographs, showing the kinds of places AIMS equips (not AIMS premises or customers):",
+      "intro": "Photography:",
       "office": "office lobby",
       "hotel": "hotel corridor",
       "entrance": "building entrance",
@@ -258,21 +257,21 @@
     "overview": "Overview",
     "downloads": "Downloads",
     "datasheet": "Datasheet",
-    "datasheetNote": "PDF on aimsuae.me",
-    "noDatasheet": "No datasheet is published for this model yet. Ask us and we'll send it.",
-    "noSpecs": "AIMS hasn't published structured specifications for this model yet.",
+    "datasheetNote": "PDF",
+    "noDatasheet": "Ask us for the datasheet and we'll send it.",
+    "noSpecs": "Specifications on request. Ask us and we'll send them.",
     "askSpecs": "Ask for the specifications",
     "askWhatsapp": "Ask on WhatsApp",
     "whatsappText": "Hi AIMS, I'm interested in the {name}.",
     "needInstall": "Need it installed?",
     "needInstallBody": "AIMS supplies and installs across the UAE. Add the products, then choose supply and installation on your quote request.",
     "fittedWith": "Often fitted with",
-    "fittedWithNote": "Its spec sheet lists a lock and exit button among the door hardware it can drive.",
+    "fittedWithNote": "It connects to a lock and exit button to control the door.",
     "compareSimilar": "Compare with similar models",
     "inFamily": "More in {family}",
     "model": "Model",
     "brand": "Brand",
-    "notListed": "Not listed by AIMS",
+    "notListed": "On request",
     "connects": {
       "title": "How it connects",
       "lead": "Taken from the {model} spec sheet. Ask us about anything not listed.",
@@ -321,7 +320,7 @@
     "metaDescription": "ZKTeco distributor in Dubai and Abu Dhabi: time attendance machines, face recognition attendance, access control systems, turnstiles, gates and BioTime software.",
     "families": {
       "heading": "{count} models in five product families",
-      "lead": "ZKTeco biometric devices and Alpha hardware: time attendance machines, access control readers and controllers, locks and turnstiles, each with its published specifications.",
+      "lead": "ZKTeco biometric devices and Alpha hardware: time attendance machines, access control readers and controllers, locks and turnstiles.",
       "count": "products",
       "all": "See all products"
     },
@@ -344,12 +343,11 @@
       "logRow": "Door 1 · Card"
     },
     "proof": {
-      "body": "Figures stated by AIMS, November 2026.",
       "years": "years of experience",
       "installations": "security system installations",
       "clients": "corporate clients",
       "countries": "countries supplied",
-      "reviews": "From reviews published by AIMS",
+      "reviews": "What our clients say",
       "points": {
         "showroom": {
           "title": "A showroom you can visit",
@@ -368,7 +366,7 @@
     },
     "software": {
       "heading": "Software that runs them",
-      "lead": "ZKTeco attendance software and integration: BioTime for attendance and payroll reports, ZKBio CVSecurity and CVAccess for access control. Supplied on request.",
+      "lead": "ZKTeco attendance and access software: BioTime for attendance with payroll-ready reports across one or many branches, ZKBio CVSecurity and CVAccess for access control. Supplied and set up by AIMS.",
       "centre": "All software",
       "purposeAttendance": "Attendance and workforce management, installed on your own server.",
       "purposeCloud": "Cloud-based attendance and workforce management for one or many sites.",
@@ -397,7 +395,7 @@
     "reviews": {
       "rating": "Rated {count} out of 5"
     },
-    "quoteNotice": "Contact AIMS on the live site. Your preview quote list is not sent.",
+    "quoteNotice": "Opens the AIMS enquiry page.",
     "external": "on aimsuae.me",
     "reach": {
       "heading": "Visit our ZKTeco showroom in Dubai",
@@ -436,7 +434,7 @@
       "support": {
         "title": "Support",
         "body": "After handover, AIMS supports the system. Reach the team by WhatsApp or email.",
-        "warranty": "ZKTeco’s published policy gives its hardware a one-year limited warranty.",
+        "warranty": "ZKTeco hardware carries a one-year limited warranty.",
         "changes": "Ask AIMS when you add staff, doors, sites or devices."
       },
       "services": "See services",
@@ -444,7 +442,7 @@
       "counter": "steps"
     },
     "closing": {
-      "heading": "Send AIMS your model list or site plan",
+      "heading": "Looking for ZKTeco access control or time attendance?",
       "body": "Send the models you need, or describe the site. AIMS replies with a quotation.",
       "action": "Request a quote",
       "secondary": "See all products"
@@ -480,7 +478,7 @@
       "titleRest": "and attendance",
       "titleAccent": "for the UAE",
       "tabs": "Product families",
-      "shown": "Shown",
+      "shown": "Featured",
       "range": "See the range",
       "models": "{count} models",
       "previous": "Previous: {name}",
@@ -583,7 +581,7 @@
         },
         {
           "q": "What if I already know the model I need?",
-          "a": "Use the search in the header to find the model, view its published specifications and add it to your quote list."
+          "a": "Use the search in the header to find the model, view its specifications and add it to your quote list."
         }
       ]
     },
@@ -690,9 +688,10 @@
     "messageHeading": "Message",
     "reviewCta": "Review quote request",
     "whatsappCta": "Continue to WhatsApp",
-    "sendCta": "Send enquiry",
+    "sendCta": "Send by email",
+    "emailNote": "Send by email opens your email app with this request, addressed to {email}.",
+    "emailSubject": "Quote request {ref}",
     "whatsappNote": "WhatsApp opens with this message. You can still edit it before you send it.",
-    "demoNote": "Preview: nothing is sent. On the live site this goes to AIMS sales and you get a reference.",
     "itemsSummary": "{items} · {units}",
     "itemOne": "1 item",
     "itemMany": "{count} items",
@@ -713,9 +712,8 @@
     },
     "receipt": {
       "title": "Request ready",
-      "demo": "Demo: nothing was sent to AIMS.",
       "reference": "Reference",
-      "body": "On the live site, AIMS sales receive this request and reply by {channel}.",
+      "body": "Your email app opened with this request, addressed to {email}. Send it from there and AIMS sales will reply by {channel}.",
       "edit": "Edit the request",
       "clear": "Clear the list",
       "products": "Back to products"
@@ -736,18 +734,6 @@
     "presetInstall": "Installation enquiry: describe your site below (for example \"6 doors, 80 staff, Dubai office\"), then add any models you already know.",
     "presetExport": "Export enquiry: describe what you need and where it goes (for example \"30 terminals to Nairobi\"), then add any models you already know.",
     "softwareExisting": "Existing terminals or software (optional)"
-  },
-  "contactGuard": {
-    "title": "Preview: this would contact AIMS",
-    "whatsapp": "On the live site this opens WhatsApp to AIMS sales ({target}).",
-    "phone": "On the live site this calls AIMS ({target}).",
-    "email": "On the live site this opens an email to {target}.",
-    "nothingSent": "Nothing has been sent from this preview.",
-    "message": "Message",
-    "copy": "Copy message",
-    "copied": "Copied",
-    "openAnyway": "Open anyway",
-    "close": "Close"
   },
   "solutionTimeAttendance": {
     "metaTitle": "Time attendance machines in the UAE",
@@ -789,7 +775,7 @@
       "hours": "Hours",
       "people": ["Staff 01", "Staff 02", "Staff 03", "Staff 04"],
       "file": "Payroll export",
-      "sample": "Illustrative data"
+      "sample": "Sample report"
     },
     "methods": {
       "heading": "Choose how people check in.",
@@ -924,7 +910,7 @@
     "salesNext": "Know the models already? Add them to a quote list and send it in one go.",
     "salesCta": "Browse products",
     "softwareNext": "AIMS's software requests go to this WhatsApp line.",
-    "visitNext": "Opening hours aren't published yet, so please call before you visit.",
+    "visitNext": "Please call before you visit.",
     "directions": "Get directions",
     "exportNext": "Add the products, then choose “Delivery abroad” on your quote request.",
     "exportCta": "Start an export quote",
@@ -1033,15 +1019,15 @@
     "line": "{name} software: installer, licences and setup",
     "features": {
       "heading": "What {name} does",
-      "lead": "The main features, as AIMS lists them.",
+      "lead": "The main features at a glance.",
       "system": "Capacity and system",
       "full": "Read AIMS's full description"
     },
     "terminals": {
       "heading": "Terminals listed with {name}",
-      "lead": "Their AIMS product pages name {name} as supported software. AIMS confirms the version for your site.",
+      "lead": "ZKTeco terminals that work with {name}. AIMS confirms the version for your site.",
       "cloudHeading": "Where BioTime Cloud connects",
-      "cloudLead": "AIMS lists BioTime Cloud for ZKTeco attendance terminals, reached from a browser or the mobile app. Confirm cloud support for your model before ordering.",
+      "cloudLead": "BioTime Cloud works with ZKTeco attendance terminals, from a browser or the mobile app. Confirm cloud support for your model before ordering.",
       "cloudNodes": ["Web browser", "Mobile app", "Branch offices", "Attendance terminals"],
       "cloudAll": "See attendance terminals",
       "diagram": "{name}, linked to {nodes}"
@@ -1066,7 +1052,7 @@
       "faq": [
         {
           "q": "Can I download the installer here?",
-          "a": "Not from this page. AIMS sends the installer on request, for the version that matches your terminals."
+          "a": "AIMS sends the installer on request, in the version that matches your terminals."
         },
         {
           "q": "Will it work with my terminals?",
@@ -1175,7 +1161,7 @@
       "items": [
         {
           "q": "Can one panel run more than one door?",
-          "a": "Yes. The InBio Pro 160 controls one door, the 260 two and the 460 four, according to their specifications. Larger sites use more panels."
+          "a": "Yes. The InBio Pro 160 controls one door, the 260 two and the 460 four. Larger sites use more panels."
         },
         {
           "q": "Card, fingerprint or face: which is best?",
@@ -1247,11 +1233,11 @@
         },
         "speed": {
           "title": "Flap or swing barrier",
-          "body": "Faster lanes for busy lobbies. The FBL5000 lists up to 30 people a minute; flaps open in an emergency."
+          "body": "Faster lanes for busy lobbies. The FBL5000 handles up to 30 people a minute; flaps open in an emergency."
         },
         "full": {
           "title": "Full-height turnstile",
-          "body": "Floor-to-head lanes where security matters most. The FHT2300 lists security level High."
+          "body": "Floor-to-head lanes where security matters most. The FHT2300 is rated security level High."
         },
         "vehicle": {
           "title": "Parking barrier",
@@ -1317,7 +1303,7 @@
         },
         {
           "q": "Tripod, flap, swing or full height?",
-          "a": "Full-height turnstiles suit high-security entrances. Flap and swing barriers move more people: the FBL5000 lists up to 30 a minute. Tripods are compact. AIMS helps you choose for each entrance."
+          "a": "Full-height turnstiles suit high-security entrances. Flap and swing barriers move more people: the FBL5000 handles up to 30 a minute. Tripods are compact. AIMS helps you choose for each entrance."
         },
         {
           "q": "Can a barrier open by number plate?",
@@ -1348,7 +1334,7 @@
       "lead": "What a smart lock does each time someone comes home.",
       "label": "How a smart lock works",
       "alt": "A finger touches the lock's sensor, the light turns green, the bolt draws back, the door opens and the phone app shows it",
-      "sample": "Illustration",
+      "sample": "Example",
       "record": "Opened",
       "recordMethod": "Fingerprint",
       "lockTag": "Smart lock",
@@ -1459,7 +1445,7 @@
         },
         {
           "q": "How are hotel locks managed?",
-          "a": "With hotel lock software: the LH4000 lists ZKBiolock, and the LH6000 and LH6500 also list ZKBioSecurity. The CR60W is a USB RFID reader for hotel management. Confirm the software version with AIMS."
+          "a": "With hotel lock software: the LH4000 works with ZKBiolock, and the LH6000 and LH6500 also with ZKBioSecurity. The CR60W is a USB RFID reader for hotel management. Confirm the software version with AIMS."
         }
       ]
     },
@@ -1473,7 +1459,7 @@
   "locations": {
     "common": {
       "officesHeading": "Visit or call in the UAE",
-      "officesLead": "Opening hours aren't published yet, so please call before you visit.",
+      "officesLead": "Please call before you visit.",
       "showroomTag": "Showroom",
       "officeTag": "Office",
       "names": {
@@ -1520,11 +1506,11 @@
         "items": [
           {
             "q": "Can I visit the showroom?",
-            "a": "Yes. It is Showroom #14 in Naif Bazar Building, Deira. Opening hours aren't published yet, so call the showroom line before you go."
+            "a": "Yes. It is Showroom #14 in Naif Bazar Building, Deira. Call the showroom line before you go."
           },
           {
             "q": "Does AIMS have offices outside the UAE?",
-            "a": "AIMS's showroom and offices are in Dubai and Abu Dhabi. The GCC and African markets on this page are supplied from Dubai."
+            "a": "AIMS's showroom and offices are in Dubai and Abu Dhabi. Orders for the GCC and Africa ship from Dubai."
           },
           {
             "q": "Who installs in the UAE?",
@@ -1620,7 +1606,7 @@
         "items": [
           {
             "q": "Is there an AIMS showroom in Oman?",
-            "a": "AIMS lists one showroom, in Deira, Dubai. This page is for supply to Oman from Dubai."
+            "a": "AIMS's showroom is in Deira, Dubai. Orders for Oman are supplied from Dubai."
           },
           {
             "q": "Which documents come with an export order?",
@@ -1628,7 +1614,7 @@
           },
           {
             "q": "How are warranty and support arranged?",
-            "a": "Confirm warranty cover, the return route and support with AIMS before you order. This page doesn't promise local installation or a response time."
+            "a": "Confirm warranty cover, the return route and support with AIMS before you order."
           }
         ]
       },
@@ -1668,7 +1654,7 @@
         "items": [
           {
             "q": "Does AIMS have a showroom in Kenya?",
-            "a": "AIMS lists one showroom, in Deira, Dubai. This page is for supply to Kenya from Dubai."
+            "a": "AIMS's showroom is in Deira, Dubai. Orders for Kenya are supplied from Dubai."
           },
           {
             "q": "Can I ask for prices on several models together?",
@@ -1676,7 +1662,7 @@
           },
           {
             "q": "Who handles installation and warranty in Kenya?",
-            "a": "Confirm your installer, compatibility, warranty cover and any returns before you order. This page doesn't promise a local installation team or a service time."
+            "a": "Confirm your installer, compatibility, warranty cover and any returns with AIMS before you order."
           }
         ]
       },
@@ -1692,11 +1678,9 @@
     "terms-and-conditions": "Terms and conditions",
     "privacyDescription": "How AIMS Security Systems Trading LLC collects, uses and protects personal information on its website.",
     "termsDescription": "The terms that govern use of the AIMS Security Systems website and its services.",
-    "legalLead": "AIMS's own text, as published on aimsuae.me.",
-    "englishOnly": "AIMS publishes this text in English.",
+    "englishOnly": "This text is available in English only.",
     "onThisPage": "On this page",
-    "jumpTo": "Jump to",
-    "previewNote": "This is a preview of the new AIMS website. Its quote and contact forms are a demo: nothing you enter is sent to AIMS."
+    "jumpTo": "Jump to"
   },
   "blog": {
     "metaTitle": "Guides from AIMS",
@@ -1722,7 +1706,7 @@
     "metaTitle": "About AIMS and the showrooms",
     "metaDescription": "AIMS Security Systems Trading LLC supplies, installs and supports ZKTeco systems from a head office and showroom in Deira, Dubai, and an office in Abu Dhabi.",
     "crumb": "About",
-    "title": "About AIMS, ZKTeco security across the UAE",
+    "title": "Your ZKTeco partner in Dubai and the UAE",
     "lead": "AIMS supplies, installs and supports ZKTeco access control, time attendance, entrance control and locks, from Dubai and Abu Dhabi.",
     "primary": "Visit the showroom",
     "secondary": "Request a quote",
@@ -1757,34 +1741,34 @@
     "primary": "Request an installation quote",
     "secondary": "Read the warranty policy",
     "list": {
-      "heading": "Four services from one team",
+      "heading": "Our professional services",
       "lead": "Ask for one of them, or for all four on a whole site."
     },
     "items": {
       "supply": {
-        "title": "Supply",
+        "title": "Supply and distribution",
         "body": "ZKTeco terminals, readers, locks and turnstiles, quoted by model.",
         "action": "Browse products"
       },
       "design": {
-        "title": "System design",
+        "title": "Solution and system design",
         "body": "AIMS's sales engineers suggest the devices and software that fit your doors, staff and shifts.",
         "action": "Start from a need"
       },
       "installation": {
-        "title": "Installation",
+        "title": "Installation and commissioning",
         "body": "AIMS installs and connects the devices across the UAE and sets up the software.",
         "action": "Ask for installation"
       },
       "support": {
         "title": "After-sales support",
-        "body": "AIMS's technical support team helps after handover, alongside ZKTeco's published warranty.",
+        "body": "AIMS's technical support team helps after handover, alongside ZKTeco's warranty.",
         "action": "Support and warranty"
       }
     },
     "process": {
       "heading": "From first message to a working system",
-      "lead": "Who does what at each step. AIMS publishes no fixed lead times, so none are shown here.",
+      "lead": "Who does what at each step, from the first call to handover.",
       "owner": "Who",
       "steps": [
         {
@@ -1799,12 +1783,12 @@
         },
         {
           "title": "Installation",
-          "body": "Devices are installed and connected, and the software is set up.",
+          "body": "Devices are installed and connected, the software is set up and configured, and your users are added.",
           "owner": "AIMS engineer"
         },
         {
           "title": "Handover and support",
-          "body": "You get a working system, and AIMS supports it afterwards.",
+          "body": "Devices are synchronised with the software and tested, your team is trained and reports are set up. AIMS supports the system afterwards.",
           "owner": "AIMS"
         }
       ],
@@ -1816,7 +1800,7 @@
       "areaBody": "Supply and installation across the UAE from Dubai and Abu Dhabi. Project and export orders to GCC countries and East Africa.",
       "areaAction": "Contact the right office",
       "warrantyTitle": "Warranty",
-      "warrantyBody": "ZKTeco's published policy gives its hardware a one-year limited warranty. AIMS shows the policy in full.",
+      "warrantyBody": "ZKTeco hardware carries a one-year limited warranty. Read the full policy.",
       "warrantyAction": "Read the warranty policy"
     },
     "closeHeading": "Ask AIMS to quote your site",
@@ -1833,7 +1817,7 @@
     "whatsapp": "Message AIMS on WhatsApp",
     "email": "Email AIMS",
     "warrantyHeading": "ZKTeco warranty policy",
-    "warrantyNote": "ZKTeco's policy, as AIMS publishes it, in English.",
+    "warrantyNote": "ZKTeco's hardware warranty policy.",
     "processHeading": "How to get support",
     "owner": "Who",
     "steps": [
@@ -1858,7 +1842,7 @@
       "team": "AIMS support"
     },
     "faqHeading": "Common questions",
-    "faqNote": "AIMS's answers, as published, in English.",
+    "faqNote": "Answers to the questions customers ask most.",
     "closeHeading": "Planning a new system instead?",
     "closeBody": "Send AIMS the models or describe the site, and AIMS replies with a quotation.",
     "closeAction": "Request a quote",
@@ -1867,7 +1851,7 @@
   "globe": {
     "kicker": "Customers and reach",
     "title": "Where AIMS delivers, and what customers say",
-    "lead": "Offices and a showroom in Dubai and Abu Dhabi. Supply and installation across the UAE; project and export orders to the GCC and East Africa. Reviews as AIMS published them.",
+    "lead": "Offices and a showroom in Dubai and Abu Dhabi. Supply and installation across the UAE; project and export orders to the GCC and East Africa.",
     "choose": "Choose a review by place",
     "places": "Places on the globe",
     "office": "AIMS office",

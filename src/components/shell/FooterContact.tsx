@@ -38,12 +38,7 @@ export function FooterContact({ t }: { t: Labels }) {
         {lines.map((p) => (
           <li key={p.line.tel}>
             <span className={labelClass}>{p.label}</span>
-            <ContactLink
-              kind="phone"
-              href={`tel:${p.line.tel}`}
-              target={p.line.display}
-              className={`${valueClass} tabular-nums`}
-            >
+            <ContactLink kind="phone" href={`tel:${p.line.tel}`} className={`${valueClass} tabular-nums`}>
               <span dir="ltr">{p.line.display}</span>
             </ContactLink>
           </li>
@@ -53,18 +48,13 @@ export function FooterContact({ t }: { t: Labels }) {
             <WhatsAppIcon width={14} height={14} className="shrink-0 text-whatsapp-on-night" />
             {t.mobile}
           </span>
-          <ContactLink
-            kind="whatsapp"
-            href={whatsappUrl()}
-            target={CONTACT.lines.mobile.display}
-            className={`${valueClass} tabular-nums`}
-          >
+          <ContactLink kind="whatsapp" href={whatsappUrl()} className={`${valueClass} tabular-nums`}>
             <span dir="ltr">{CONTACT.lines.mobile.display}</span>
           </ContactLink>
         </li>
         <li>
           <span className={labelClass}>{t.email}</span>
-          <ContactLink kind="email" href={`mailto:${CONTACT.email}`} target={CONTACT.email} className={valueClass}>
+          <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className={valueClass}>
             <span dir="ltr">{CONTACT.email}</span>
           </ContactLink>
         </li>

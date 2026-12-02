@@ -30,7 +30,6 @@ export async function HomeFigures() {
           </div>
         ))}
       </dl>
-      <p className="hf-note">{p.body}</p>
       <h3 className="hf-reviews-title">{p.reviews}</h3>
       <ul className="hf-reviews">
         {CUSTOMER_REVIEWS.map((r) => (

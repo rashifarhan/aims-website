@@ -110,7 +110,7 @@ for (const locale of ["en", "ar"] as const) {
     const figures = page.locator("#figures");
     await expect(figures.locator(".hf-figures > div")).toHaveCount(4);
     await expect(figures.locator(".hf-reviews > li")).toHaveCount(CUSTOMER_REVIEWS.length);
-    await expect(figures.locator("h3")).toHaveText(locale === "en" ? "From reviews published by AIMS" : /AIMS/);
+    await expect(figures.locator("h3")).toHaveText(locale === "en" ? "What our clients say" : "ماذا يقول عملاؤنا");
     // Places: shown by the AIMS product that goes there (no stock photographs), each opening its solution page.
     const places = page.locator("#places a.hp-place");
     await expect(places).toHaveCount(4);

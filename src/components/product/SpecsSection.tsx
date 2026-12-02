@@ -5,7 +5,7 @@ import { MomentTrigger } from "@/components/ui/MomentTrigger";
 import { Section } from "@/components/ui/Section";
 import type { SpecHints } from "@/content/glossary";
 import type { Product } from "@/content/schema";
-import { CONTACT, whatsappUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 import type { DataAttrs } from "./englishData";
 import { SpecList } from "./SpecList";
 
@@ -54,13 +54,7 @@ export function SpecsSection({ p, heading, hints, empty, data, ground, moment }:
         ) : (
           <div className="ui-panel self-start">
             <p className="text-ink-700">{empty.body}</p>
-            <ContactLink
-              kind="whatsapp"
-              href={whatsappUrl(empty.message)}
-              target={CONTACT.lines.mobile.display}
-              message={empty.message}
-              className="home-text-link"
-            >
+            <ContactLink kind="whatsapp" href={whatsappUrl(empty.message)} className="home-text-link">
               {empty.ask}
               <ArrowIcon width={16} height={16} className="home-action-arrow rtl:-scale-x-100" />
             </ContactLink>

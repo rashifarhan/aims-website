@@ -85,8 +85,6 @@ export function CantFindPanel({ initial, preset, hrefs, t }: Props) {
         <ContactLink
           kind="whatsapp"
           href={whatsappUrl(message)}
-          target={CONTACT.lines.mobile.display}
-          message={message}
           className="home-button home-button-outline home-button-whatsapp home-button-sm"
         >
           <WhatsAppIcon width={18} height={18} />
@@ -95,7 +93,6 @@ export function CantFindPanel({ initial, preset, hrefs, t }: Props) {
         <ContactLink
           kind="phone"
           href={`tel:${CONTACT.lines.showroom.tel}`}
-          target={CONTACT.lines.showroom.display}
           className="home-button home-button-outline home-button-sm"
         >
           <PhoneIcon width={18} height={18} />

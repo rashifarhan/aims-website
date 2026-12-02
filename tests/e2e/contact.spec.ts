@@ -43,23 +43,18 @@ test("each need routes to AIMS's own published channel", async ({ page }) => {
   await expect(software.getByRole("link", { name: /Call/ })).toHaveAttribute("href", "tel:+97148808445");
 
   await page.locator("label").filter({ hasText: "Showroom visit" }).click();
-  await expect(page.getByText("Opening hours aren't published yet")).toBeVisible();
+  await expect(page.getByText("Please call before you visit.")).toBeVisible();
   await expect(page.getByRole("link", { name: /Get directions/ }).first()).toHaveAttribute(
     "href",
     /maps\.app\.goo\.gl/,
   );
 });
 
-test("contact buttons open the preview notice, not AIMS (risk R5)", async ({ page }) => {
+test("contact buttons go straight to AIMS's WhatsApp with the need written in", async ({ page }) => {
   await page.goto("/contact");
-  await page
-    .getByRole("region", { name: "Sales and quotes" })
-    .getByRole("link", { name: /WhatsApp/ })
-    .click();
-  const notice = page.getByRole("dialog", { name: "Preview: this would contact AIMS" });
-  await expect(notice).toContainText("+971 56 524 0495");
-  await expect(notice.locator("pre")).toContainText("I need advice and a quotation");
-  await expect(page).toHaveURL(/\/contact$/);
+  const whatsapp = page.getByRole("region", { name: "Sales and quotes" }).getByRole("link", { name: /WhatsApp/ });
+  await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/971565240495\?text=/);
+  expect(decodeURIComponent((await whatsapp.getAttribute("href")) ?? "")).toContain("I need advice and a quotation");
 });
 
 test("short message: empty is refused; a message becomes an advice line in the quote", async ({ page }) => {

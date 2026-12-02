@@ -11,7 +11,7 @@ import { fmt } from "@/i18n/format";
 import { destinationFromSearch } from "@/lib/quote/context";
 import { MAX_QTY } from "@/lib/quote/store";
 import { dispatchQuote, useQuote } from "@/lib/quote/useQuote";
-import { CONTACT, whatsappUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 
 type Labels = {
   add: string;
@@ -106,8 +106,6 @@ export function ProductPurchase({ slug, name, model, whatsappMessage, quoteHref,
           <ContactLink
             kind="whatsapp"
             href={whatsappUrl(whatsappMessage)}
-            target={CONTACT.lines.mobile.display}
-            message={whatsappMessage}
             className="home-button home-button-outline home-button-whatsapp w-full sm:w-auto"
           >
             <WhatsAppIcon width={18} height={18} />
