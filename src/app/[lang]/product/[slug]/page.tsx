@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ConnectsDiagram } from "@/components/product/ConnectsDiagram";
 import { FittedWith } from "@/components/product/FittedWith";
 import { ProductDetails } from "@/components/product/ProductDetails";
+import { SimilarModels } from "@/components/product/SimilarModels";
 import { SpecsSection } from "@/components/product/SpecsSection";
 import { connections, MIN_CONNECTS_NODES, nodeCount } from "@/components/product/connects";
 import { englishData } from "@/components/product/englishData";
@@ -16,6 +17,7 @@ import "@/components/product-inside/product-inside.css";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
 import { ProductHero } from "@/components/product-inside/ProductHero";
 import { fittedWith, productBySlug, productCutout, products, uniqueName } from "@/content/catalogue";
+import { similarModels } from "@/content/similar";
 import type { FamilySlug } from "@/content/taxonomy";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -67,7 +69,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   const links = connections(p);
   const hasConnects = nodeCount(links) >= MIN_CONNECTS_NODES;
   const fitted = fittedWith(p);
-  const grounds = productGrounds({ connects: hasConnects, fitted: fitted.length > 0 });
+  const similar = similarModels(p, products());
+  const grounds = productGrounds({ connects: hasConnects, fitted: fitted.length > 0, similar: similar.length > 0 });
 
   // AIMS's own photograph: its transparent cut-out where there is one, else the studio shot (the importer gives every product one; none shows no photo).
   const photo = cutout
@@ -90,7 +93,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         familyName={familyName}
         familyHref={href(`/products/${family}`)}
         crumbs={crumbs}
-        quoteHref={href("/quote")}
+        compareHref={href(`/products/${p.family}?cmp=${p.slug}`)}
+        installHref={href("/quote?need=install")}
+        warrantyHref={href("/support#warranty")}
         addLabels={addLabels}
         t={t}
         data={data}
@@ -108,11 +113,19 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         items={fitted}
         heading={t.product.fittedWith}
         note={t.product.fittedWithNote}
+        addAll={{
+          add: t.product.fittedAddAll,
+          allOnList: t.product.fittedAllOnList,
+          addedAnnounce: t.product.fittedAddedAnnounce,
+        }}
         href={href}
         addLabels={addLabels}
         data={data}
         ground={grounds.fitted}
       />
+
+      {/* Beside "Often fitted with", before the reading sections: both are where a buyer adds another model. */}
+      <SimilarModels current={p} items={similar} familyName={familyName} t={t} href={href} ground={grounds.similar} />
 
       <SpecsSection
         p={p}
@@ -128,13 +141,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         moment={!hasConnects}
       />
 
-      <ProductDetails
-        p={p}
-        compareHref={href(`/products/${p.family}?cmp=${p.slug}`)}
-        t={t.product}
-        data={data}
-        ground={grounds.details}
-      />
+      <ProductDetails p={p} heading={t.product.overview} data={data} ground={grounds.details} />
 
       <JsonLd
         data={{

@@ -1,7 +1,6 @@
 "use client";
 
 import type { ProductCard as Card } from "@/content/cards";
-import type { Dictionary } from "@/i18n/dictionaries";
 import { withDestination, type QuoteContext } from "@/lib/quote/context";
 import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
 import { ProductCard, type CardLabels } from "./ProductCard";
@@ -15,21 +14,6 @@ type Props = {
   labels: CardLabels;
   compare: (c: Card) => { checked: boolean; disabled: boolean; onToggle: () => void };
 };
-
-/** The card's strings, picked from the catalogue dictionary. */
-export const cardLabels = (t: Dictionary["catalogue"]): CardLabels => ({
-  add: t.add,
-  inQuote: t.inQuote,
-  addedAnnounce: t.addedAnnounce,
-  remove: t.remove,
-  removedAnnounce: t.removedAnnounce,
-  qtyAnnounce: t.qtyAnnounce,
-  qty: t.qty,
-  decrease: t.decrease,
-  increase: t.increase,
-  compare: t.compare,
-  specsOnRequest: t.specsOnRequest,
-});
 
 /**
  * Only the first card loads eagerly. React preloads every eager image, and CLAUDE.md §5 allows one preloaded image

@@ -39,11 +39,12 @@ test.describe("installer journey (AT-01, catalogue part)", () => {
     test.skip(isMobile, "header search is desktop; mobile covered by compare task");
     await page.goto("/product/f18", { waitUntil: "load" });
 
-    const qty = page.getByRole("textbox", { name: "Quantity", exact: true }).first();
+    // The stepper appears only once the product is on the list (owner review, 2 Dec 2026).
+    await page.getByRole("button", { name: "Add to quote" }).first().click();
+    const qty = page.getByRole("textbox", { name: "Quantity, ZKTeco F18" }).first();
     await qty.fill("12");
     await qty.press("Enter");
-    await page.getByRole("button", { name: "Add to quote" }).first().click();
-    await expect(page.getByRole("status").filter({ hasText: "On your list" })).toContainText("× 12");
+    await expect(qty).toHaveValue("12");
 
     const fitted = page.getByRole("region", { name: "Often fitted with" });
     const lockItem = fitted.getByRole("listitem").filter({ hasText: "AL M280" });

@@ -58,8 +58,8 @@ test.describe("product page (T5)", () => {
       for (const el of [
         hero.locator("h1"),
         hero.locator("section[aria-labelledby='key-specs']"),
-        hero.locator("[data-quote-add] button.home-button"),
-        hero.locator("[data-quote-add] .home-button-whatsapp"),
+        hero.locator("[data-purchase] button.home-button"),
+        hero.locator("[data-purchase] .home-button-whatsapp"),
         hero.locator(".pd-photo"),
       ]) {
         if (!(await el.count())) continue;
@@ -119,15 +119,76 @@ test.describe("product page (T5)", () => {
     await expect(page.getByRole("region", { name: "How it connects" })).toHaveCount(0);
   });
 
-  test("repeat add announces the new total; plurals read correctly (T2)", async ({ page }) => {
+  test("the stepper appears only after Add to quote, bound to the list; changes are announced (T2)", async ({
+    page,
+  }) => {
     await page.goto("/product/f18");
-    const add = page.getByRole("button", { name: "Add to quote" }).first();
-    await add.click();
-    const live = page.getByRole("status").filter({ hasText: "On your list" });
+    const hero = page.locator("main .pd");
+    await expect(hero.getByRole("textbox", { name: /^Quantity/ })).toHaveCount(0);
+    await hero.getByRole("button", { name: "Add to quote" }).click();
+    const live = hero.getByRole("status");
     await expect(live).toContainText("ZKTeco F18 added to quote. Quantity: 1");
-    await add.click();
+    await expect(hero.getByText("On your list")).toBeVisible();
+    // Focus moves to the control that replaced the button: "+", not the "−" that would remove the line.
+    const increase = hero.getByRole("button", { name: "Increase quantity" });
+    await expect(increase).toBeFocused();
+    await increase.click();
     await expect(live).toContainText("ZKTeco F18: quantity 2");
     await expect(live).not.toContainText("units");
+    await expect(hero.getByRole("textbox", { name: "Quantity, ZKTeco F18" })).toHaveValue("2");
+  });
+
+  test("datasheet, compare and the trust line sit under the buttons (owner review, 2 Dec 2026)", async ({ page }) => {
+    await page.goto("/product/biopro-mh20");
+    const hero = page.locator("main .pd");
+    const datasheet = hero.getByRole("link", { name: "Datasheet (PDF)" });
+    await expect(datasheet).toHaveAttribute("target", "_blank");
+    await expect(datasheet).toHaveAttribute("rel", /noopener/);
+    await expect(hero.getByRole("link", { name: "Compare with similar models" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Downloads" })).toHaveCount(0);
+    await expect(hero.getByText("Authorized ZKTeco Distributor · UAE")).toBeVisible();
+    await expect(hero.getByRole("link", { name: "One-year ZKTeco limited warranty" })).toHaveAttribute(
+      "href",
+      "/support#warranty",
+    );
+    await expect(hero.getByText("Installation across the UAE.")).toBeVisible();
+    await expect(hero.getByRole("link", { name: "Need it installed?" })).toHaveAttribute("href", "/quote?need=install");
+
+    // No datasheet on file: no link to one.
+    await page.goto("/product/cr60w");
+    await expect(page.locator("main .pd").getByRole("link", { name: /Datasheet/ })).toHaveCount(0);
+  });
+
+  test("the overview spans the column: bullets as a checklist, prose at a readable measure", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/product/bioface-b1");
+    const overview = page.getByRole("region", { name: "Overview" });
+    const list = overview.locator("ul").first();
+    await expect(list.locator("li svg").first()).toBeAttached();
+    const columns = await list.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+    expect(columns).toBe(2);
+    const prose = await overview.locator("p").first().boundingBox();
+    expect(prose?.width ?? 0).toBeLessThanOrEqual(760);
+  });
+
+  test("'Similar models' shows up to four of the same family and compares the closest two", async ({ page }) => {
+    await page.goto("/product/f18");
+    const section = page.getByRole("region", { name: "Similar models" });
+    const cards = section.getByRole("article");
+    expect(await cards.count()).toBeGreaterThanOrEqual(2);
+    expect(await cards.count()).toBeLessThanOrEqual(4);
+    await section.getByRole("link", { name: "Compare with the closest two" }).click();
+    await expect(page).toHaveURL(/\/products\/compare\?items=f18,[a-z0-9-]+,[a-z0-9-]+/);
+  });
+
+  test("'Add all to quote' adds every accessory once, skips those on the list, and confirms", async ({ page }) => {
+    await page.goto("/product/f18");
+    const fitted = page.getByRole("region", { name: "Often fitted with" });
+    await fitted.getByRole("listitem").first().getByRole("button", { name: "Add to quote" }).click();
+    await fitted.getByRole("button", { name: "Add all to quote" }).click();
+    await expect(fitted.getByRole("status")).toContainText("2 added to quote.");
+    await expect(fitted.getByRole("button", { name: "All on your list" })).toBeVisible();
+    await expect(fitted.getByRole("textbox", { name: /^Quantity, / })).toHaveCount(3);
   });
 
   test("fitted items are cards with the outline Add; text links are 44px targets (T2, T3)", async ({ page }) => {

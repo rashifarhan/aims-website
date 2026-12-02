@@ -39,7 +39,7 @@
 .pd-brand {
   margin: 0;
   color: var(--color-green-700);
-  font-size: var(--text-caption);
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 .pd-brand a {
@@ -79,23 +79,72 @@
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
-.pd-more {
-  margin: 0;
+/* Under the buttons: the tertiary links, then the trust line, in small quiet text (owner review, 2 Dec 2026). */
+.pd-extras {
+  margin-block-start: 0.25rem;
 }
-.pd-more a {
+.pd-links,
+.pd-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-links {
+  column-gap: 1.25rem;
+}
+.pd-links a {
   display: inline-flex;
   align-items: center;
   min-block-size: 2.75rem;
   color: var(--color-green-700);
+  font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.pd-more a:hover {
+.pd-links a:hover {
   color: var(--color-green-800);
 }
-/* Phones and tablets: the stepper and Add to quote come before the summary and facts (ProductPurchase keeps one
+.pd-trust {
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+  color: var(--color-ink-600);
+  font-size: var(--text-caption);
+  line-height: 1.4;
+}
+.pd-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pd-trust svg {
+  flex: none;
+  color: var(--color-green-700);
+}
+/* A 44px target that costs one line of height: the padding is cancelled by the margin (as on ProductCard's link). */
+.pd-trust a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block: -0.625rem;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.pd-trust a:hover {
+  color: var(--color-green-800);
+}
+/* The key facts line up on their top edge: a one-line value beside a two-line one no longer sits lower. The cell is a
+   reversed column (label under the value), so its far end is the top. */
+.pd dl > div {
+  justify-content: flex-end;
+}
+/* Phones and tablets: Add to quote comes before the summary and facts (ProductPurchase keeps one
    order in the DOM for keyboard users; the facts hold no focusable element), so the action reaches a short phone's
    first screen (audit B4). */
 @media (max-width: 1023px) {
@@ -110,10 +159,10 @@
   .pd-info > section {
     order: 2;
   }
-  .pd-more {
+  .pd-extras {
     order: 3;
   }
-  .pd [data-quote-add] {
+  .pd [data-purchase] {
     margin-block-start: 0.5rem;
   }
 }

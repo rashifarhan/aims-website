@@ -5,12 +5,14 @@ import type { AddToQuoteLabels } from "@/components/catalogue/AddToQuote";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { KeySpecs } from "@/components/product/KeySpecs";
 import { ProductPurchase } from "@/components/product/ProductPurchase";
+import { PurchaseExtras } from "@/components/product/PurchaseExtras";
 import type { DataAttrs } from "@/components/product/englishData";
 import { keyFacts } from "@/content/facts";
 import type { Product } from "@/content/schema";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
 import { absoluteUrl } from "@/lib/seo";
+import { ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 
 /** Key facts beside the photograph: the spec rows that tell models in this family apart (content/facts.ts). */
 const FACTS = 6;
@@ -23,7 +25,9 @@ type Props = {
   familyName: string;
   familyHref: string;
   crumbs: Crumb[];
-  quoteHref: string;
+  compareHref: string;
+  installHref: string;
+  warrantyHref: string;
   addLabels: AddToQuoteLabels;
   t: Dictionary;
   data: DataAttrs;
@@ -32,11 +36,12 @@ type Props = {
 /**
  * A product page's first screen (Design Doc 10, T5; owner feedback, 1 Dec 2026: calm, light, professional): the
  * crumbs, then AIMS's photograph large and whole on a plain light surface beside the brand · family line, the H1,
- * the published key facts (verbatim, CLAUDE.md Truth), the quantity, Add to quote and Ask on WhatsApp, all on the first
- * screen at 1440×900. Phones stack the photograph above the facts. The copy rises once on load, then stands.
+ * the published key facts (verbatim, CLAUDE.md Truth), Add to quote and Ask on WhatsApp, all on the first
+ * screen at 1440×900, with the datasheet, compare and trust line beneath the buttons (PurchaseExtras). Phones stack the photograph above the facts. The copy rises once on load, then stands.
  */
 export function ProductHero(props: Props) {
-  const { p, name, photo, familyName, familyHref, crumbs, quoteHref, addLabels, t, data } = props;
+  const { p, name, photo, familyName, familyHref, crumbs, compareHref, installHref, warrantyHref } = props;
+  const { addLabels, t, data } = props;
   const hasSpecs = p.specs.some((g) => g.rows.length > 0);
   return (
     <section className="pd in-paper" aria-labelledby="product-title" data-enter>
@@ -75,16 +80,27 @@ export function ProductHero(props: Props) {
           <ProductPurchase
             slug={p.slug}
             name={p.name}
-            model={p.model}
-            quoteHref={quoteHref}
             whatsappMessage={fmt(t.product.whatsappText, { name: `${p.name} (${absoluteUrl(`/product/${p.slug}`)})` })}
-            labels={{ ...addLabels, viewQuote: t.catalogue.viewQuote, askWhatsapp: t.product.askWhatsapp }}
+            labels={{ ...addLabels, askWhatsapp: t.product.askWhatsapp }}
           />
-          {hasSpecs && (
-            <p className="pd-more">
-              <Link href="#specs">{t.productsStage.fullSpecs}</Link>
-            </p>
-          )}
+          <PurchaseExtras
+            specsHref={hasSpecs ? "#specs" : undefined}
+            datasheetUrl={p.datasheetUrl}
+            compareHref={compareHref}
+            installHref={installHref}
+            warrantyHref={warrantyHref}
+            authorized={ZKTECO_AUTHORIZATION_CONFIRMED}
+            warranty={p.brand === "zkteco"}
+            labels={{
+              fullSpecs: t.productsStage.fullSpecs,
+              datasheet: t.product.datasheetLink,
+              compare: t.product.compareSimilar,
+              authorized: t.common.partnerConfirmed,
+              warranty: t.product.trustWarranty,
+              installed: t.product.trustInstalled,
+              needInstall: t.product.needInstall,
+            }}
+          />
         </div>
       </div>
     </section>

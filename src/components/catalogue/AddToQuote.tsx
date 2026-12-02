@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { QtyStepper } from "@/components/ui/QtyStepper";
 import { fmt } from "@/i18n/format";
 import { destinationFromSearch, type QuoteContext } from "@/lib/quote/context";
@@ -23,10 +23,15 @@ type Props = {
   slug: string;
   name: string;
   labels: AddToQuoteLabels;
-  size?: "md" | "sm";
+  /** "lg" is the product page's full-height button and stepper (ProductPurchase). */
+  size?: "lg" | "md" | "sm";
   /** A card's own action is the outline button, so a grid never shows a wall of filled green (DESIGN.md). */
   variant?: "primary" | "outline";
   className?: string;
+  /** Extra classes for the "Add to quote" button only (the product page's bar sizes it to its row). */
+  buttonClassName?: string;
+  /** Wraps the "Add to quote" button alone (the hero leans it toward the pointer); the stepper stays still. */
+  wrapAdd?: (button: ReactNode) => ReactNode;
   /** A location page's destination (Design Doc 10.1 T7): saved with the add unless the buyer already chose a need. */
   preset?: Partial<QuoteContext>;
 };
@@ -36,7 +41,17 @@ type Props = {
  * added (Design Doc 9). Never "Buy" or "Order". Changes are announced. "−" at 1
  * takes the model back out (client report, 25 Nov 2026: a disabled "−" read as broken).
  */
-export function AddToQuote({ slug, name, labels, size = "sm", variant = "primary", className = "", preset }: Props) {
+export function AddToQuote({
+  slug,
+  name,
+  labels,
+  size = "sm",
+  variant = "primary",
+  className = "",
+  buttonClassName = "",
+  wrapAdd,
+  preset,
+}: Props) {
   const quote = useQuote();
   const line = quote.lines.find((l) => l.kind === "product" && l.slug === slug);
   const [status, setStatus] = useState("");
@@ -50,8 +65,9 @@ export function AddToQuote({ slug, name, labels, size = "sm", variant = "primary
   useEffect(() => {
     if (!line || !justAdded.current) return;
     justAdded.current = false;
-    root.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
-  }, [line]);
+    // "−" is the first button but at 1 it removes the line, so a second Enter would undo the add.
+    root.current?.querySelector<HTMLButtonElement>(`button[aria-label="${CSS.escape(labels.increase)}"]`)?.focus();
+  }, [line, labels.increase]);
   // Removing at 1 unmounts the stepper; the "Add to quote" button that returns takes focus.
   useEffect(() => {
     if (line || !justRemoved.current) return;
@@ -60,7 +76,7 @@ export function AddToQuote({ slug, name, labels, size = "sm", variant = "primary
   }, [line]);
 
   // The outline is always the small one; it only appears inside cards.
-  const button = `home-button ${variant === "outline" ? "home-button-outline home-button-sm" : size === "sm" ? "home-button-sm" : ""}`;
+  const button = `home-button ${variant === "outline" ? "home-button-outline home-button-sm" : size === "sm" ? "home-button-sm" : ""} ${buttonClassName}`;
 
   return (
     <div ref={root} data-quote-add className={`flex flex-wrap items-center gap-x-3 gap-y-2 ${className}`}>
@@ -91,22 +107,24 @@ export function AddToQuote({ slug, name, labels, size = "sm", variant = "primary
           </span>
         </>
       ) : (
-        <button
-          type="button"
-          onClick={() => {
-            justAdded.current = true;
-            dispatchQuote({
-              type: "add",
-              slug,
-              qty: 1,
-              preset: preset ?? destinationFromSearch(window.location.search),
-            });
-            setStatus(fmt(labels.addedAnnounce, { name, qty: 1 }));
-          }}
-          className={button}
-        >
-          {labels.add}
-        </button>
+        (wrapAdd ?? ((b) => b))(
+          <button
+            type="button"
+            onClick={() => {
+              justAdded.current = true;
+              dispatchQuote({
+                type: "add",
+                slug,
+                qty: 1,
+                preset: preset ?? destinationFromSearch(window.location.search),
+              });
+              setStatus(fmt(labels.addedAnnounce, { name, qty: 1 }));
+            }}
+            className={button}
+          >
+            {labels.add}
+          </button>,
+        )
       )}
       <span role="status" className="sr-only">
         {status}

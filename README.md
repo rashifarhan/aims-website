@@ -87,6 +87,30 @@ pages, faint bands" (24 Nov 2026) and the white intros of 1 Dec 2026.
 - **Intros are as tall as their content.** `PageIntro` no longer stretches to a full screen around a short ticket
   (about, services, locations…), and the listing head's padding is a step tighter.
 
+### Product page review (owner, 2 Dec 2026)
+
+- **Datasheet and Compare moved up** beside the buttons (`product/PurchaseExtras.tsx`): one quiet row of text links
+  (full specifications, "Datasheet (PDF)" in a new tab, compare). No datasheet on file means no link. The Downloads
+  aside is gone and the first screen keeps its two actions.
+- **Overview spans the column** (`Overview.tsx`): bullets are a two-column checklist from 1024px, prose stays at 70ch,
+  AIMS's order is kept. A product with no overview has no section.
+- **"Similar models"** (`product/SimilarModels.tsx`, `content/similar.ts`), placed right after "Often fitted with" and
+  before the specs: both are where a buyer adds another model. Up to four models of the same family: same product type
+  first (AIMS's own category membership), then the most key facts in common by label (a matching value counts more),
+  ties by slug; fewer than two means no section. Cards are the listing's `ProductCard`. "Compare with the closest
+  two" opens `/products/compare?items=` with this model and the first two (the page takes three).
+- **"Add all to quote"** on "Often fitted with" adds each accessory at 1 through the quote store, skips those already
+  on the list, announces the count and then reads "All on your list".
+- **Trust line** under the buttons, from existing facts only: the authorization (behind
+  `ZKTECO_AUTHORIZATION_CONFIRMED`), the one-year ZKTeco warranty (links to `/support#warranty`; shown for ZKTeco-brand
+  models only, not Alpha) and installation across the UAE with a "Need it installed?" link to `/quote?need=install`.
+- **Stepper only after Add to quote.** `ProductPurchase` reuses `AddToQuote` (new `lg` size): the button, then the
+  stepper bound to the list with "On your list"; focus lands on "+" (not "-", which would remove the line). The
+  "Review quote request" line under the buttons went: the quote tray already carries it. The sticky phone bar uses
+  the same control.
+- **Key facts** align on the top edge of each row. On phones the links and trust line stay after the facts
+  (the purchase block order is unchanged).
+
 ### Real-site wording and direct contact (owner, 2 Dec 2026)
 
 The owner asked for the site to read as AIMS's own website, not a demo, using AIMS's existing wording and facts only

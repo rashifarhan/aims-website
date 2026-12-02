@@ -6,11 +6,14 @@ import type { DataAttrs } from "./englishData";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
+import { AddAllToQuote } from "./AddAllToQuote";
 
 type Props = {
   items: Product[];
   heading: string;
   note: string;
+  /** "Add all to quote" strings; the button shows when two or more accessories are listed. */
+  addAll: { add: string; allOnList: string; addedAnnounce: string };
   href: (path: string) => string;
   addLabels: AddToQuoteLabels;
   data: DataAttrs;
@@ -24,11 +27,22 @@ type Props = {
  * the home tile: the photograph full-bleed on its plinth, the name in the tile title's face and the spotlight on a
  * fine pointer (catalogue.css, SpotlightGroup; premium pass, client decisions 6 and 7).
  */
-export function FittedWith({ items, heading, note, href, addLabels, data, ground }: Props) {
+export function FittedWith({ items, heading, note, addAll, href, addLabels, data, ground }: Props) {
   if (items.length === 0) return null;
   return (
     <Section ground={ground} labelledBy="fitted">
-      <SectionHeader id="fitted" title={heading} lead={note} />
+      <SectionHeader
+        id="fitted"
+        title={heading}
+        lead={note}
+        link={
+          items.length > 1 ? (
+            <div>
+              <AddAllToQuote slugs={items.map((f) => f.slug)} labels={addAll} />
+            </div>
+          ) : undefined
+        }
+      />
       <SpotlightGroup>
         <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {items.map((f) => (
