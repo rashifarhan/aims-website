@@ -34,8 +34,9 @@ for (const locale of ["en", "ar"] as const) {
 
   test(`${locale} door locks page: sections link to built pages`, async ({ page, request }) => {
     await page.goto(path);
-    // Hero photograph: the hub's door lock, preloaded as the LCP image.
-    await expect(page.locator(".page-hero-media img")).toHaveAttribute("src", /tl800/);
+    // Hero line-up: the hub card's door lock leads, a hotel lock beside it.
+    await expect(page.locator(".hero-lineup-lead img")).toHaveAttribute("src", /tl700/);
+    await expect(page.locator(".hero-lineup-flank img")).toHaveAttribute("src", /lh6500/);
     // The unlock moment's text equivalent: four steps.
     await expect(page.locator(".lk-steps li")).toHaveCount(4);
     // Door guide: smart and hotel filters, the glass door lock, door hardware; every link answers 200.

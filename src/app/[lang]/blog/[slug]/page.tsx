@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowIcon } from "@/components/icons";
 import { notFound } from "next/navigation";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
@@ -96,6 +97,7 @@ export default async function BlogArticle({ params }: PageProps<"/[lang]/blog/[s
           </h2>
           <Link href={href("/blog")} className="home-text-link">
             {t.blog.all}
+            <ArrowIcon width="16" height="16" className="home-action-arrow rtl:-scale-x-100" />
           </Link>
         </div>
         <SpotlightGroup>

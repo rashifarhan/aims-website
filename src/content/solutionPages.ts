@@ -41,7 +41,7 @@ export type SolutionPageData = {
   slug: SolutionSlug;
   /** Listing /products/<family>; every count on the page comes from productsInFamily(family). */
   family: FamilySlug;
-  /** Hero photograph: a product slug from content/products.json (the hub card's, so both pages match). */
+  /** Hero lead: the hub card's product (content/solutions.ts), front and centre in the hero's line-up of cut-outs. */
   hero: string;
   /** Example products for SolutionProducts, in order: an editorial choice, not stock or sales data. */
   products: readonly string[];
@@ -62,7 +62,7 @@ export const SOLUTION_PAGES = {
   "time-attendance": defineSolutionPage({
     slug: "time-attendance",
     family: "time-attendance",
-    hero: heroOf("time-attendance") || "f18",
+    hero: heroOf("time-attendance") || "zkteco-iface-990-plus",
     products: TA_PRODUCTS,
     methods: TA_METHODS,
     software: TA_SOFTWARE,
@@ -71,9 +71,10 @@ export const SOLUTION_PAGES = {
   "access-control": defineSolutionPage({
     slug: "access-control",
     family: "access-control",
-    hero: heroOf("access-control") || "zkteco-speedface-v5l-qr",
-    // Panels for one, two and four doors (spec "Doors controlled"), then a terminal for each method.
-    products: ["inbio-pro-160", "c3-200", "inbio-pro-460", "speedface-v5l-p", "proface-x-p", "tf1700"],
+    hero: heroOf("access-control") || "speedface-v5l-p",
+    // Panels for one, two and four doors (spec "Doors controlled"), then a terminal for each method. The SpeedFace
+    // V5L-P leads the hero, so its QR sibling stands in for it here (one view once).
+    products: ["inbio-pro-160", "c3-200", "inbio-pro-460", "zkteco-speedface-v5l-qr", "proface-x-p", "tf1700"],
     methods: [
       { key: "card", match: ["card"] },
       { key: "fingerprint", match: ["fingerprint"] },

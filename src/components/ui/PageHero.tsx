@@ -3,11 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { ArrowIcon } from "@/components/icons";
+import { HeroLineup } from "./HeroLineup";
 import { HeroProducts } from "./HeroProducts";
 import type { HeroSetName } from "./heroSets";
 import { Magnetic } from "./Magnetic";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import type { LineupPiece } from "@/content/cutouts";
 import "@/components/motion/entrance.css";
 import "./hero-set.css";
 
@@ -31,6 +33,8 @@ type Props = {
   photo?: Photo | null;
   /** A set of AIMS products in place of one photograph, for a page whose subject is not one product (ui/heroSets). */
   set?: HeroSetName;
+  /** A solution's range: AIMS cut-outs from one family, the hub card's product leading (ui/HeroLineup). */
+  lineup?: LineupPiece[] | null;
   /** A screen capture sits on a white panel; a cut-out product photograph stands on the page. */
   framed?: boolean;
   /** The h1's id, which names the hero's region; one hero per page. */
@@ -44,7 +48,20 @@ type Props = {
  * the rest of the copy in turn while the photograph settles; reduced motion rests.
  */
 export async function PageHero(props: Props) {
-  const { variant, crumbs, eyebrow, title, titleLang, lead, fact, photo, framed, set, id = "hero-title" } = props;
+  const {
+    variant,
+    crumbs,
+    eyebrow,
+    title,
+    titleLang,
+    lead,
+    fact,
+    photo,
+    framed,
+    set,
+    lineup,
+    id = "hero-title",
+  } = props;
   const t = await getDictionary();
   const locale = await getLocale();
   const copy = (
@@ -84,7 +101,13 @@ export async function PageHero(props: Props) {
                 <HeroProducts name={set} shown={t.home.stage.shown} href={(p) => localePath(locale, p)} />
               </div>
             )}
-            {!set && photo && (
+            {!set && lineup && (
+              // The line-up stands on the page's ground with no panel; the box settles once like the single photo.
+              <div className="page-hero-media page-hero-lineup hero-enter-media">
+                <HeroLineup pieces={lineup} />
+              </div>
+            )}
+            {!set && !lineup && photo && (
               // The photo's own pixel width caps how large it is shown, so no AIMS photograph is upscaled
               // (taste photo-upscale; POS photographs are 262–350px wide). Data, not a design value.
               <div

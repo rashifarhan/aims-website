@@ -97,7 +97,15 @@ export function ProductCard({ card, href, subtitle, labels, compare, preset, eag
 
         {/* Two fixed controls: adding (stepper + "On your list") never moves Compare. */}
         <div className="pc-actions">
-          <AddToQuote slug={card.slug} name={card.name} labels={labels} className="min-h-11" preset={preset} />
+          {/* The card's one small outline Add, as on every other card (AddToQuote; owner review, 2 Dec 2026). */}
+          <AddToQuote
+            slug={card.slug}
+            name={card.name}
+            labels={labels}
+            variant="outline"
+            className="min-h-11"
+            preset={preset}
+          />
           {compare && (
             <label className={`pc-compare ${compare.disabled ? "is-disabled" : ""}`}>
               <input

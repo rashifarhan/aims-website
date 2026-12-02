@@ -28,7 +28,8 @@ export function AddAllToQuote({ slugs, labels }: Props) {
       <button
         type="button"
         aria-disabled={done || undefined}
-        className="home-button home-button-sm"
+        // The card's own small outline Add (ui/actions.css), so the section's add-all is not a second filled button.
+        className="home-button home-button-outline home-button-sm"
         onClick={() => {
           if (done) return;
           const preset = destinationFromSearch(window.location.search);

@@ -54,6 +54,28 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### Owner review, 2 Dec 2026 (Direction 3: solutions and one button pattern)
+
+- **Solutions hub: a clean 2 × 2.** The leftover rule that stretched the last card across the row (from the five-card
+  draft) is gone; four equal cards, two per row from 640px, one column on phones.
+- **Solution heroes show a range.** Each solution page's hero is a line-up of AIMS's own cut-outs from that family
+  standing on the chalk (no panel or frame): the hub card's product front and centre, larger and preloaded, and the
+  family's other cut-out a step behind (`src/content/cutouts.ts`, `src/lib/solutionLineup.ts`, `ui/HeroLineup.tsx`).
+  Time attendance: iFace 990 Plus + Horus H1; access control: SpeedFace V5L-P + InBio Pro 260; entrance & parking:
+  MARS-B1200 + BGM 1060; door locks: TL700 + LH6500.
+- **Deviation: the hub cards' products changed** so card and hero continue one picture. The old card products (F18,
+  SpeedFace V5L QR, BGM 1045, TL800) have no cut-out, and the F18 is filed under access control in the catalogue. The
+  cards now show the same cut-outs as the home slider's family leads. The old products moved into the solution pages'
+  example rows in place of the line-up's models (one view once); time attendance keeps the Horus H1 in its row as
+  well, because it is the only terminal there with mobile and QR check-in.
+- **One button pattern on every inner page.** An intro's actions sit under the lead on the start side as the home
+  pair: the night pill with the lime arrow circle, then the outline pill; at most two. The solutions hub gained
+  "Request a quote" + "Talk to AIMS first", the software hub "Talk to AIMS first" (intro and closing band), and
+  support dropped its third action (email stays on the contact rail and the contact page). Every card's "Add to quote"
+  is the small outline (the catalogue card was the only filled one), "Add all to quote" uses it too, the contact
+  page's WhatsApp is WhatsApp's outline beside the call outline, every standalone "go" text link carries the arrow
+  (section-header links included; "Compare these" is now one), and secondary outlines carry no arrow.
+
 ### Owner review, 2 Dec 2026 (Direction 3: listing and product pages)
 
 Thirteen owner notes were audited against the built pages; eleven were real and are

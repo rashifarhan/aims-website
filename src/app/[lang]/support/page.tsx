@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ArrowIcon } from "@/components/icons";
 import { ContactLink } from "@/components/contact/ContactLink";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { SUPPORT_SECTIONS, SupportSections } from "@/components/company/SupportSections";
@@ -9,7 +9,7 @@ import { MomentTrigger } from "@/components/ui/MomentTrigger";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
-import { CONTACT, whatsappUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 import "@/components/editorial/editorial.css";
 import "@/components/signature/verify-moment.css";
 import "@/components/company/company.css";
@@ -21,8 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Support & warranty (Master Plan 12 #10, T10; Design Doc 10.1): /zkteco-warranty-policy and /faq 301
- * here (#warranty, #faq). The actions are WhatsApp and email, AIMS's published channels; AIMS names no
- * support phone line, so none is chosen for it (CLAUDE.md open questions). Its dealt moment is the support
+ * here (#warranty, #faq). The intro's pair is WhatsApp, AIMS's published channel, and the contact page; AIMS names
+ * no support phone line, so none is chosen for it (CLAUDE.md open questions). Its dealt moment is the support
  * route in the process section (SupportRoute): the two published channels draw into AIMS's support team.
  */
 export default async function Support() {
@@ -44,19 +44,12 @@ export default async function Support() {
         primary={
           <ContactLink kind="whatsapp" href={whatsappUrl()} className="home-button">
             {c.whatsapp}
+            <ArrowIcon width="18" height="18" className="home-action-arrow rtl:-scale-x-100" />
           </ContactLink>
         }
-        secondary={
-          // The email and the contact page share the secondary slot, as published before Phase 1 (polish log).
-          <>
-            <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="home-secondary">
-              {c.email}
-            </ContactLink>
-            <Link href={href("/contact")} className="home-secondary">
-              {c.closeSecondary}
-            </Link>
-          </>
-        }
+        // The site's one intro pair (owner review, 2 Dec 2026: at most two actions). The email stays one tap away on
+        // the contact rail and the contact page.
+        secondary={{ href: href("/contact"), label: c.closeSecondary }}
       />
       <div className="ed-layout wrap">
         <OnThisPage

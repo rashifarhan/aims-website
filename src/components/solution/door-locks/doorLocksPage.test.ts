@@ -4,7 +4,7 @@ import { DOOR_LOCKS_PAGE, lockTypeCount } from "./doorLocksPage";
 
 describe("door locks page data", () => {
   it("leads with the hub card's lock and lists six other locks from the family", () => {
-    expect(DOOR_LOCKS_PAGE.hero).toBe("zkteco-tl800-wi-fi-smart-digital-lock");
+    expect(DOOR_LOCKS_PAGE.hero).toBe("zkteco-tl700-fingerprint-smart-door-lock");
     expect(productBySlug(DOOR_LOCKS_PAGE.hero)?.images.length).toBeGreaterThan(0);
     expect(DOOR_LOCKS_PAGE.products).toHaveLength(6);
     expect(new Set(DOOR_LOCKS_PAGE.products).size).toBe(6);

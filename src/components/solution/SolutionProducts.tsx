@@ -4,6 +4,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { fmt } from "@/i18n/format";
 import { AddToQuote } from "@/components/catalogue/AddToQuote";
+import { ArrowIcon } from "@/components/icons";
 import { productBySlug, productsInFamily } from "@/content/catalogue";
 import { keyFacts } from "@/content/facts";
 import { splitModel } from "@/lib/modelCode";
@@ -51,6 +52,7 @@ export async function SolutionProducts({
         link={
           <Link href={localePath(locale, `/products/${page.family}`)} className="home-text-link">
             {fmt(c.all, { count: productsInFamily(page.family).length })}
+            <ArrowIcon width="16" height="16" className="home-action-arrow rtl:-scale-x-100" />
           </Link>
         }
       />

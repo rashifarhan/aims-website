@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowIcon } from "@/components/icons";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { DescribeItem } from "./DescribeItem";
 
@@ -12,6 +13,7 @@ export function EmptyQuote({ t, productsHref }: { t: Dictionary["quote"]; produc
       <p className="text-lg font-semibold text-ink">{t.empty}</p>
       <Link href={productsHref} className="home-button mt-4">
         {t.browse}
+        <ArrowIcon width="18" height="18" className="home-action-arrow rtl:-scale-x-100" />
       </Link>
       <div className="mt-6 border-t border-line pt-2">
         <DescribeItem t={t} productsHref={productsHref} />

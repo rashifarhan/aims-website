@@ -105,14 +105,16 @@ test("phones scroll the terminals sideways without widening the page", async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-// T12: the hero leads with the F18 photograph, preloaded as the LCP image.
-test("the hero shows the F18 photograph beside the copy", async ({ page }) => {
+// T12: the hero's line-up leads with the hub card's iFace 990 Plus, preloaded as the LCP image (owner review, 2 Dec 2026).
+test("the hero shows the hub card's terminal leading a line-up beside the copy", async ({ page }) => {
   await page.goto(PATH);
-  const photo = page.locator(".page-hero-media img");
+  const photo = page.locator(".hero-lineup-lead img");
   await expect(photo).toBeVisible();
-  await expect(photo).toHaveAttribute("src", /f18/);
-  // Next 16's `preload` loads the LCP photo early through a preload link (CLAUDE.md §5).
-  await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="f18"]')).toHaveCount(1);
+  await expect(photo).toHaveAttribute("src", /iface-990-plus/);
+  await expect(page.locator(".hero-lineup-flank img")).toHaveAttribute("alt", "");
+  // Next 16's `preload` loads the lead early through a preload link; the flankers are not preloaded (CLAUDE.md §5).
+  await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="iface-990-plus"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="horus-h1"]')).toHaveCount(0);
   // The entrance plays once and stands.
   const iterations = await page
     .locator(".page-hero-grid")

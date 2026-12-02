@@ -120,9 +120,9 @@ export function CantFindPanel({ initial, preset, hrefs, t, install }: Props) {
         <div className="lst-close-install">
           <h3 className="lst-close-install-title">{install.title}</h3>
           <p>{install.body}</p>
+          {/* The secondary outline, which carries no arrow anywhere on the site (owner review, 2 Dec 2026). */}
           <Link href={install.href} className="home-secondary">
             {install.action}
-            <ArrowIcon width="16" height="16" className="home-action-arrow rtl:-scale-x-100" />
           </Link>
         </div>
       </div>

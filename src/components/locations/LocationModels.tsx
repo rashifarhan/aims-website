@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/catalogue/ProductCard";
+import { ArrowIcon } from "@/components/icons";
 import { toCard } from "@/content/cards";
 import { productBySlug, products } from "@/content/catalogue";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -51,6 +52,7 @@ export async function LocationModels({
         link={
           <Link href={withDestination(localePath(locale, "/products"), preset)} className="home-text-link">
             {fmt(c.modelsAll, { count: products().length })}
+            <ArrowIcon width="16" height="16" className="home-action-arrow rtl:-scale-x-100" />
           </Link>
         }
       />

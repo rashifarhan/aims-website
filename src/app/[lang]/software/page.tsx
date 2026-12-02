@@ -82,6 +82,8 @@ export default async function SoftwareCentre() {
         title={c.title}
         lead={c.lead}
         primary={<SoftwareEnquiryButton slug="guidance" label={c.primary} quoteHref={href("/quote")} />}
+        // The site's one intro pair (owner review, 2 Dec 2026): the guided enquiry, then a person.
+        secondary={{ href: href("/contact"), label: t.common.talkFirst }}
       />
       <Section ground="band" labelledBy="sw-centre-list" className="sw-centre">
         {/* Names the region and keeps headings in order (h1, h2, card h3s), without a second visible title. */}
@@ -97,6 +99,7 @@ export default async function SoftwareCentre() {
         heading={c.close.heading}
         body={c.close.body}
         action={<SoftwareEnquiryButton slug="guidance" label={c.primary} quoteHref={href("/quote")} />}
+        secondary={{ href: href("/contact"), label: t.common.talkFirst }}
       />
     </main>
   );

@@ -73,12 +73,14 @@ export function ContactRouter({ t, hrefs, showroom }: Props) {
         {/* Micro (site polish): name the line that answers this need, from AIMS's own routing; no hours. */}
         {lineKey && <p className="mt-1 text-sm text-ink-600">{fmt(t.answeredBy, { line: t.lineNames[lineKey] })}</p>}
 
-        {/* Design Doc 10.1 T9 mobile: channels as large buttons. Side by side only where both fit whole. */}
+        {/* Design Doc 10.1 T9 mobile: channels as large buttons. Side by side only where both fit whole. The site's
+            one contact pair (owner review, 2 Dec 2026): WhatsApp's outline beside the call outline, as on the
+            listings and the product page, never a filled green. */}
         <div className="mt-4 grid gap-3 @2xl:grid-cols-2">
           <ContactLink
             kind="whatsapp"
             href={whatsappUrl(chatText, digits(line.tel))}
-            className="home-button home-button-whatsapp"
+            className="home-button home-button-outline home-button-whatsapp"
           >
             <WhatsAppIcon width={18} height={18} />
             <span>{t.whatsapp}</span>

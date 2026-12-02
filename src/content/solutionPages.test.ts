@@ -5,8 +5,9 @@ import { SOLUTION_PAGES, methodCount } from "./solutionPages";
 describe("T3 solution page data", () => {
   for (const page of Object.values(SOLUTION_PAGES)) {
     it(`${page.slug}: every product, the hero and the software exist in the catalogue`, () => {
-      // The hero is the hub card's product; F18 (time attendance) is filed under access control, so only its photo is required.
+      // The hero leads with the hub card's product, from the page's own family.
       expect(productBySlug(page.hero)?.images.length).toBeGreaterThan(0);
+      expect(productBySlug(page.hero)?.family).toBe(page.family);
       for (const slug of page.products) expect(productBySlug(slug)?.family, slug).toBe(page.family);
       expect(new Set(page.products).size).toBe(page.products.length);
       // The hero photo is not repeated in the product row (taste: one view once).

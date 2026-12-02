@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * The one dealt moment is the site plan, "One site, five systems" (SolutionSite; Design Doc 8 SIGNAL), after the
  * cards: they answer "what", the plan "where on my site".
  * The hero is the compact one, with no photograph: the old split hero held a controller photo no card shows and a
- * full screen of blank space; now the five cards, which are the page, begin on the first screen.
+ * full screen of blank space; now the cards, which are the page, begin on the first screen under the intro's pair.
  */
 export default async function SolutionsHub() {
   const t = await getDictionary();
@@ -44,6 +44,9 @@ export default async function SolutionsHub() {
         ]}
         title={t.solutionsHub.title}
         lead={t.solutionsHub.lead}
+        // The site's one intro pair under the lead, the closing band's own actions (owner review, 2 Dec 2026).
+        primary={{ href: localePath(locale, "/quote?need=install"), label: cta.action }}
+        secondary={{ href: localePath(locale, "/contact"), label: cta.secondary }}
       />
       {/* Each card's h2 names its need; the grid itself needs no heading. */}
       <Section ground="band" className="solution-grid-section">

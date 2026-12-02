@@ -4,6 +4,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { countLabel } from "@/i18n/format";
 import { productBySlug, productsInFamily } from "@/content/catalogue";
+import { cutoutFor } from "@/content/cutouts";
 import type { SolutionCardData } from "@/content/solutions";
 import { ArrowIcon } from "@/components/icons";
 import { navigationHref } from "@/lib/navigationHref";
@@ -13,7 +14,10 @@ export async function SolutionCard({ solution }: { solution: SolutionCardData })
   const locale = await getLocale();
   const copy = t.solutionsHub.cards[solution.slug];
   const product = productBySlug(solution.product);
-  const photo = product?.images[0];
+  // The card shows its product's cut-out, the same picture that leads the solution page's line-up (SolutionIntro).
+  const studio = product?.images[0];
+  const cutout = cutoutFor(solution.product);
+  const photo = studio && (cutout ? { ...cutout, alt: studio.alt } : studio);
   const count = productsInFamily(solution.family).length;
   const titleId = `solution-${solution.slug}`;
   return (

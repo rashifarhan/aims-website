@@ -52,7 +52,8 @@
     "partnerConfirmed": "Authorized ZKTeco Distributor · UAE",
     "home": "Home",
     "breadcrumb": "Breadcrumb",
-    "externalSite": "opens aimsuae.me"
+    "externalSite": "opens aimsuae.me",
+    "talkFirst": "Talk to AIMS first"
   },
   "notFound": {
     "title": "Page not found",
@@ -1826,7 +1827,6 @@
     "title": "ZKTeco support and warranty",
     "lead": "ZKTeco's warranty policy, how to get help from AIMS, and answers to common setup questions.",
     "whatsapp": "Message AIMS on WhatsApp",
-    "email": "Email AIMS",
     "warrantyHeading": "ZKTeco warranty policy",
     "warrantyNote": "ZKTeco's hardware warranty policy.",
     "processHeading": "How to get support",

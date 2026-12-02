@@ -10,16 +10,19 @@ import type { ProductType } from "@/content/taxonomy";
 export const EP_PAGE = defineSolutionPage({
   slug: "entrance-parking",
   family: "entrance-control",
-  // The hub card's product, so hub and page show the same photograph (as time attendance does).
-  hero: SOLUTION_CARDS.find((card) => card.slug === "entrance-parking")?.product ?? "barrier-gates-bgm-1045",
-  // One model per kind of lane (tripod, flap, swing, full height, boom, plate recognition); none repeats
-  // the hero. An editorial choice, not stock or sales data (CLAUDE.md §1).
+  // The hub card's product leads the hero's line-up, so hub and page show the same picture.
+  hero:
+    SOLUTION_CARDS.find((card) => card.slug === "entrance-parking")?.product ??
+    "zkteco-mars-b1200-double-swing-barrier-gate",
+  // One model per kind of lane (tripod, flap, swing, full height, boom, plate recognition); none repeats the hero's
+  // line-up (the BGM 1060 stands in it, so the BGM 1045 is the boom here). An editorial choice, not stock or sales
+  // data (CLAUDE.md §1).
   products: [
     "zkteco-ts1022-pro-tripod-turnstile-w-controller-and-combination-of-fingerprint-rfid-reader",
     "fbl5000",
     "zkteco-mars-b1022-single-lane-swing-barrier-turnstile",
     "fht2300d",
-    "zkteco-barrier-gates-bgm-1060",
+    "barrier-gates-bgm-1045",
     "lprs4000",
   ],
   // Only the two platforms whose own data names parking (CVSecurity overview, Bio Security 3.2 summary).

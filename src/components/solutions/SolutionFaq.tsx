@@ -1,5 +1,6 @@
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import Link from "next/link";
+import { ArrowIcon } from "@/components/icons";
 import { localePath } from "@/i18n/config";
 import { Faq } from "@/components/ui/Faq";
 import { Section } from "@/components/ui/Section";
@@ -19,6 +20,7 @@ export async function SolutionFaq() {
             <p className="section-lead">{faq.lead}</p>
             <Link href={localePath(await getLocale(), "/quote")} className="home-text-link mt-6">
               {faq.action}
+              <ArrowIcon width="16" height="16" className="home-action-arrow rtl:-scale-x-100" />
             </Link>
           </>
         }

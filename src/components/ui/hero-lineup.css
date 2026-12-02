@@ -1,0 +1,59 @@
+/* ---------- A solution hero's line-up of cut-outs (ui/HeroLineup.tsx, content/cutouts.ts) ---------- */
+/* The column holds one row at every width: a phone scales the whole row down rather than wrapping or scrolling. */
+.page-hero-media.page-hero-lineup {
+  max-width: 22rem;
+}
+@media (min-width: 1024px) {
+  .page-hero-media.page-hero-lineup {
+    justify-self: center;
+    max-width: 34rem;
+  }
+}
+/* One baseline: every piece stands on the row's bottom edge, centred as a group. */
+.hero-lineup {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+/* Each piece is a box of the photo's own proportion; the cap on its width keeps a wide product (a barrier's boom) in
+   the row, and the photo then sits at the box's foot at its natural shape. */
+.hero-lineup-piece {
+  position: relative;
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  aspect-ratio: var(--ratio);
+}
+.hero-lineup-lead {
+  z-index: 1;
+  height: 100%;
+  max-width: 62%;
+}
+.hero-lineup-flank {
+  height: 68%;
+  max-width: 40%;
+}
+/* The flankers tuck a step behind the lead, toward it from either side. */
+.hero-lineup-lead + .hero-lineup-flank {
+  margin-inline-start: -5%;
+}
+.hero-lineup-flank:has(+ .hero-lineup-lead) {
+  margin-inline-end: -5%;
+}
+/* A lone lead (a family with one cut-out) takes the row's full height, large. */
+.hero-lineup[data-count="1"] .hero-lineup-lead {
+  max-width: 80%;
+}
+/* Two classes and the element, to outrank the single photo's sizing and multiply (ui/sections.css): a cut-out is
+   already transparent, so it keeps its true colours on the ground. */
+.hero-lineup .hero-lineup-piece img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: 50% 100%;
+  mix-blend-mode: normal;
+}

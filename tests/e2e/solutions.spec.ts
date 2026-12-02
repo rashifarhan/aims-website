@@ -47,13 +47,16 @@ for (const locale of ["en", "ar"]) {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${path}$`));
     await expect(page.locator("html")).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
     await expect(page.locator(".solution-card")).toHaveCount(4);
+    // The intro's pair under the lead, the site's one pattern (owner review, 2 Dec 2026).
+    await expect(page.locator(".page-hero-actions .home-button")).toHaveCount(1);
+    await expect(page.locator(".page-hero-actions .home-secondary")).toHaveCount(1);
     const cards = page.locator(".solution-card-action");
     await expect(cards).toHaveCount(4);
     // T11: the shared card, a Plex Mono model chip and the family's product count on every card.
     await expect(page.locator(".solution-card.ui-card.ui-card-interactive")).toHaveCount(4);
     await expect(page.locator(".solution-card .ui-card-photo img")).toHaveCount(4);
     await expect(page.locator(".solution-model")).toHaveCount(4);
-    await expect(page.locator(".solution-model").first()).toContainText("F18");
+    await expect(page.locator(".solution-model").first()).toContainText("iface 990 plus");
     expect(
       await page
         .locator(".solution-model")

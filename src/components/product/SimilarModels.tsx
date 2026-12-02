@@ -29,7 +29,7 @@ export function SimilarModels({ cards, heading, compare, productHref, subtitle, 
         id="similar"
         title={heading}
         link={
-          <MarketLink href={compare.href} className="home-secondary shrink-0">
+          <MarketLink href={compare.href} className="home-text-link shrink-0">
             {compare.label}
             <ArrowIcon width="16" height="16" className="home-action-arrow rtl:-scale-x-100" />
           </MarketLink>

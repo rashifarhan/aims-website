@@ -52,7 +52,8 @@
     "partnerConfirmed": "موزع معتمد لـ ZKTeco · الإمارات",
     "home": "الرئيسية",
     "breadcrumb": "مسار التنقل",
-    "externalSite": "يفتح aimsuae.me"
+    "externalSite": "يفتح aimsuae.me",
+    "talkFirst": "تحدّث إلى AIMS أولًا"
   },
   "notFound": {
     "title": "الصفحة غير موجودة",
@@ -1826,7 +1827,6 @@
     "title": "دعم وضمان ZKTeco",
     "lead": "سياسة ضمان ZKTeco، وكيف تحصل على المساعدة من AIMS، وإجابات عن أسئلة الإعداد الشائعة.",
     "whatsapp": "راسل AIMS عبر واتساب",
-    "email": "راسل AIMS بالبريد الإلكتروني",
     "warrantyHeading": "سياسة ضمان ZKTeco",
     "warrantyNote": "سياسة ضمان أجهزة ZKTeco، باللغة الإنجليزية.",
     "processHeading": "كيف تحصل على الدعم",
