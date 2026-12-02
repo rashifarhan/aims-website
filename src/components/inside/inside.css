@@ -240,6 +240,11 @@
     radial-gradient(circle 0.8rem at 0 var(--notch), transparent 98%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle 0.8rem at 100% var(--notch), transparent 98%, #000) right / 51% 100% no-repeat;
 }
+/* On the cream a ticket is white, as the home page's reviews (owner, 2 Dec 2026: white cards on the cream); on night and
+   on the stage it keeps its cream. */
+.in-paper .in-ticket {
+  background: var(--color-paper);
+}
 .in-ticket-title {
   margin: 0 0 1rem;
   font-family: var(--font-display);
@@ -378,11 +383,11 @@ html.lenis body {
   overflow: clip;
 }
 
-/* The short head of a page for choosing (PageHead): crumbs, the H1 and one line on the page's white with a hairline
-   under it (owner feedback, 1 Dec 2026), short enough that the choices share the first screen with it (client
-   decision, 28 Nov 2026). */
+/* The short head of a page for choosing (PageHead; the listings' search head): crumbs, the H1 and one line on the
+   page's cream with a hairline under it (owner, 2 Dec 2026), short enough that the choices share the first screen
+   with it (client decision, 28 Nov 2026). */
 .page-head {
-  border-block-end: 1px solid var(--color-line);
+  border-block-end: 1px solid var(--color-ticket-line);
   background: var(--color-page);
 }
 .page-head-inner {
@@ -390,8 +395,8 @@ html.lenis body {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding-block: 1.25rem 1.75rem;
+  gap: 1rem 2rem;
+  padding-block: 1.25rem 1.5rem;
 }
 .page-head-copy {
   max-inline-size: 40rem;
@@ -413,7 +418,7 @@ html.lenis body {
 }
 @media (min-width: 1024px) {
   .page-head-inner {
-    padding-block: 1.5rem 2.25rem;
+    padding-block: 1.25rem 1.75rem;
   }
   .page-head h1 {
     font-size: var(--text-stage-title);

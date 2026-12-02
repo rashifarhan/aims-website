@@ -25,10 +25,17 @@ const axe = async (page: Page) => {
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 };
 
+// Sending hands off to the email app (window.open with a mailto: link); keep the test on the page.
+test.beforeEach(({ page }) =>
+  page.addInitScript(() => {
+    window.open = () => null;
+  }),
+);
+
 const sendValid = async (page: Page) => {
   await page.getByRole("textbox", { name: "Name" }).fill("Rashid Khan");
   await page.getByRole("textbox", { name: "Mobile or WhatsApp" }).fill("+971 50 123 4567");
-  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await page.getByRole("button", { name: "Send by email" }).click();
 };
 
 test("T7: an installation link with an empty list opens the site fields, led by “Describe your site”", async ({
@@ -68,12 +75,12 @@ test("counts take their own singular: one line of one unit reads “1 item · 1 
   await expect(page.getByText("1 item · 1 unit", { exact: true }).first()).toBeVisible();
 });
 
-test("“Send enquiry” is the primary action; WhatsApp keeps its colour as the outline", async ({ page }) => {
+test("“Send by email” is the primary action; WhatsApp keeps its colour as the outline", async ({ page }) => {
   await seed(page, [{ kind: "product", slug: "f18", qty: 2 }]);
   await page.goto("/quote");
   const summary = page.getByRole("region", { name: "What AIMS receives" });
-  await expect(summary.getByRole("button", { name: "Send enquiry" })).toHaveClass(/home-button/);
-  await expect(summary.getByRole("button", { name: "Send enquiry" })).not.toHaveClass(/home-button-outline/);
+  await expect(summary.getByRole("button", { name: "Send by email" })).toHaveClass(/home-button/);
+  await expect(summary.getByRole("button", { name: "Send by email" })).not.toHaveClass(/home-button-outline/);
   await expect(summary.getByRole("button", { name: "Continue to WhatsApp" })).toHaveClass(
     /home-button-outline.*home-button-whatsapp|home-button-whatsapp.*home-button-outline/,
   );

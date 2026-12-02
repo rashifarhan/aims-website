@@ -31,7 +31,11 @@ export function useListingModel({
   urlState,
   preset,
   hideFamilyFacet = false,
-}: ListingProps & { urlState: FilterState; preset?: Partial<QuoteContext>; hideFamilyFacet?: boolean }) {
+}: Pick<ListingProps, "cards" | "family" | "t" | "familyNames" | "hrefs"> & {
+  urlState: FilterState;
+  preset?: Partial<QuoteContext>;
+  hideFamilyFacet?: boolean;
+}) {
   const { state, update } = useListingState(urlState, family, preset);
 
   const effective = useMemo<FilterState>(() => (family ? { ...state, family } : state), [state, family]);

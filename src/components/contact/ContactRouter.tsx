@@ -47,7 +47,7 @@ export function ContactRouter({ t, hrefs, showroom }: Props) {
           {NEEDS.map((n) => (
             <label
               key={n}
-              className="flex cursor-pointer items-start gap-3 rounded-lg border border-line-strong bg-paper p-4 transition-colors has-checked:border-night-900 has-checked:bg-paper-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-green-700"
+              className="flex cursor-pointer items-start gap-3 rounded-lg border border-line-strong bg-paper p-4 transition-colors has-checked:border-night-900 has-checked:bg-green-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-green-700"
             >
               <input
                 type="radio"

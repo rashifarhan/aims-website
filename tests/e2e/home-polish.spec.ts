@@ -42,23 +42,13 @@ for (const locale of ["en", "ar"] as const) {
   });
 }
 
-test("WhatsApp on the home page previews before leaving", async ({ page }) => {
+test("WhatsApp on the home page goes straight to AIMS's chat", async ({ page }) => {
   await page.goto("/");
   // Direction 2 drops the floating button: WhatsApp sits with the branches (CLAUDE.md → Design rules, one of each).
+  // Contact links are direct (owner, 2 Dec 2026): no preview dialog in between.
   const contact = page.locator("#showrooms").getByRole("link", { name: /WhatsApp/ });
-  await contact.scrollIntoViewIfNeeded();
-  await contact.click();
-  // The site-wide contact preview (ContactGuard): it says nothing was sent and offers the real link.
-  const notice = page.getByRole("dialog", { name: /Preview/ });
-  await expect(notice).toBeVisible();
-  await expect(notice).toContainText("Nothing has been sent");
-  await expect(notice.getByRole("link", { name: "Open anyway" })).toHaveAttribute("href", /wa.me\/971565240495/);
-  await restMotion(page);
-  const contactAxe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-  expect(contactAxe.violations.map((violation) => violation.id)).toEqual([]);
-  await page.keyboard.press("Escape");
-  await expect(notice).toBeHidden();
-  await expect(contact).toBeFocused();
+  await expect(contact).toHaveAttribute("href", /^https:\/\/wa\.me\/971565240495/);
+  await expect(contact).toHaveAttribute("target", "_blank");
 });
 
 test("the terminal photo paints whole at once, and the stage rests under reduced motion", async ({ page }) => {

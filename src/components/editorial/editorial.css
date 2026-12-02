@@ -48,10 +48,11 @@
   font-size: var(--text-small);
   font-weight: 600;
 }
+/* White boxes on the cream page (owner, 2 Dec 2026: white cards on the cream). */
 .ed-index {
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-ticket-line);
   border-radius: var(--radius-lg);
-  background: var(--color-paper-2);
+  background: var(--color-paper);
 }
 .ed-index summary {
   display: flex;
@@ -258,9 +259,9 @@
 .ed-next {
   margin-block-start: 3.5rem;
   padding: 2rem;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-ticket-line);
   border-radius: var(--radius-lg);
-  background: var(--color-paper-2);
+  background: var(--color-paper);
   box-shadow: var(--shadow-plinth);
 }
 .ed-next-title {

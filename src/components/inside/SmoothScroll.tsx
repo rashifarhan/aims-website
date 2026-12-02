@@ -22,7 +22,9 @@ export function SmoothScroll() {
     void Promise.all([import("lenis"), import("@/components/motion/gsap")]).then(
       ([{ default: Lenis }, { gsap, ScrollTrigger }]) => {
         if (cancelled) return;
-        const lenis = new Lenis({ lerp: 0.1, autoRaf: false, anchors: true });
+        // allowNestedScroll: a wheel over a box that scrolls itself (the filter rail, search results, the quote
+        // message) scrolls that box, not the page (owner, 2 Dec 2026: the filter rail only moved by its scrollbar).
+        const lenis = new Lenis({ lerp: 0.1, autoRaf: false, anchors: true, allowNestedScroll: true });
         const tick = (seconds: number) => lenis.raf(seconds * 1000);
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(tick);

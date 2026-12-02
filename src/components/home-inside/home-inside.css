@@ -44,10 +44,6 @@
 .count-up-digits::before {
   content: attr(data-shown);
 }
-/* The reviews are white tickets on the paper (inside/ReviewTicket; cream would vanish into the cream ground). */
-.hf .rv {
-  background: var(--color-paper);
-}
 .hf-reviews h3 {
   margin: 0 0 1.25rem;
   font-weight: 400;

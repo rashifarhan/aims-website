@@ -1,17 +1,14 @@
 /*
  * The panel after an inner page's intro (FamilyInside, LocationInside, SoftwareInside; direction 2): the page's facts
  * on a ticket, its summary and the ways on, on the ticket's cream with a white ticket (owner feedback, 1 Dec 2026:
- * inner pages are light). The products lists' paper and family tabs follow. On cream: ink 16.7:1, ink-600 6.9:1,
- * green-700 5.7:1.
+ * inner pages are light). The product listings' family cards and closing ask follow. On cream: ink 16.4:1, ink-600
+ * 6.9:1, green-700 5.4:1.
  */
 .ps-glass {
   display: grid;
   gap: 1.5rem;
   padding-block: 2.5rem 3rem;
   padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
-}
-.ps-glass .in-ticket {
-  background: var(--color-paper);
 }
 .ps-head {
   display: flex;
@@ -101,68 +98,311 @@
   }
 }
 
-/* The list on paper. */
+/* The list on the cream. The head above holds the search, so the families start right under its hairline. */
 .pl {
-  padding-block: 1.75rem 5rem;
+  padding-block: 1.5rem 4rem;
 }
 @media (min-width: 1024px) {
   .pl {
-    padding-block: 2rem 6.5rem;
+    padding-block: 1.75rem 5rem;
   }
 }
 
-/* The family tabs (FamilyTabs.tsx): one row, scrolling inside itself on a phone. */
-.family-tabs ul {
+/* The listing head (Listing.tsx): the head's words at the start and the search at the end on a laptop, so the
+   families and the first products share the first screen (owner, 2 Dec 2026: less empty space). */
+.pl-search {
+  inline-size: 100%;
+}
+@media (min-width: 1024px) {
+  .pl-search {
+    inline-size: 24rem;
+  }
+}
+
+/* The family cards (FamilyCards.tsx): white cards on the cream, a heading above. One row scrolling inside itself on a
+   phone (remove, don't shrink: the products stay near the top), three a row on tablets, six from 1200px. */
+.fam-cards-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+:lang(ar) .fam-cards-title {
+  letter-spacing: 0;
+}
+.fam-cards ul {
   display: flex;
-  gap: 0.5rem;
-  margin: 0 -0.25rem;
+  gap: 0.625rem;
+  margin: -0.25rem;
   padding: 0.25rem;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   list-style: none;
 }
-.family-tabs li {
-  flex: none;
+.fam-cards li {
+  flex: 0 0 12.5rem;
+  scroll-snap-align: start;
 }
-.family-tabs :is(a, button) {
-  display: inline-flex;
+@media (min-width: 640px) {
+  .fam-cards ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+@media (min-width: 1200px) {
+  .fam-cards ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.fam-card {
+  display: flex;
   align-items: center;
-  gap: 0.6rem;
-  min-block-size: 3rem;
-  padding-inline: 1.15rem;
-  border-radius: var(--radius-pill);
+  gap: 0.75rem;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 5.5rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.5rem 0.875rem;
   border: 1px solid var(--color-ticket-line);
+  border-radius: 1rem;
   background: var(--color-paper);
   color: var(--color-ticket-ink);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  white-space: nowrap;
+  text-align: start;
   transition:
-    background-color var(--duration-base) ease,
-    color var(--duration-base) ease,
-    border-color var(--duration-base) ease;
+    transform var(--duration-card) var(--ease-out),
+    border-color var(--duration-hover) ease;
 }
-.family-tabs :is(a, button):hover {
-  border-color: var(--color-ticket-ink);
+.fam-card-img {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 4.25rem;
 }
-.family-tabs-count {
+/* The cut-out fills the well's box and keeps its shape (a tall terminal and a wide gate both stay whole). */
+.fam-card-img img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+.fam-card-copy {
+  display: grid;
+  gap: 0.375rem;
+  justify-items: start;
+  min-inline-size: 0;
+}
+.fam-card-name {
+  font-weight: 650;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.fam-card-count {
+  padding-block: 0.125rem;
+  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--color-ink-600);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.family-tabs :is([aria-pressed="true"], [aria-current="page"]) {
+/* The family in front: an ink edge, and its count in lime on an ink pill, as the home page's lit chip. */
+.fam-card:is([aria-pressed="true"], [aria-current="page"]) {
   border-color: var(--color-ticket-ink);
-  background: var(--color-ticket-ink);
-  color: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-ticket-ink);
 }
-.family-tabs :is([aria-pressed="true"], [aria-current="page"]) .family-tabs-count {
+.fam-card:is([aria-pressed="true"], [aria-current="page"]) .fam-card-count {
+  padding-inline: 0.5rem;
+  background: var(--color-ticket-ink);
   color: var(--color-lime);
 }
-.family-tabs :is(a, button):focus-visible {
-  outline: 2px solid var(--color-green-700);
-  outline-offset: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .fam-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-ticket-ink);
+  }
 }
+.fam-card:active {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fam-card,
+  .fam-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* "Can't find your model?" (CantFindPanel.tsx): the listing's closing section on the night green, before the footer
+   (owner, 2 Dec 2026: a section like the home page's closing ask, no giant word). Flat stage-900 with a stage-800
+   light at the top end, not the home stage's bright centre: the lead, the lime pills and the links sit where that
+   centre would be, and on stage-600 lime (3.3:1) and night-muted (3.8:1) fail. On stage-800 to stage-900: word
+   12.0–16.3:1, night-muted 6.5–8.8:1, lime 5.7–7.7:1. Content on the stage edges, clear of the contact rail. */
+.cf {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 4rem;
+  padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
+  background: radial-gradient(70% 120% at 90% 0%, var(--color-stage-800), var(--color-stage-900));
+}
+.cf :focus-visible {
+  outline-color: var(--color-lime);
+}
+.cf-ask {
+  max-inline-size: 40rem;
+}
+.cf-form {
+  margin-block-start: 2rem;
+}
+.cf-label {
+  display: block;
+  margin-block-end: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+/* The field and its button as one white row; the ring goes round the row. */
+.cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  border-radius: 1.25rem;
+  background: var(--color-paper);
+}
+.cf-field:focus-within {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+.cf-field input {
+  min-inline-size: 0;
+  block-size: 3rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: transparent;
+  color: var(--color-ticket-ink);
+  font-size: 1rem;
+}
+.cf-field input:focus-visible {
+  outline: none;
+}
+.cf-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 3rem;
+  padding-block: 0.375rem;
+  padding-inline: 1.25rem 0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ticket-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.cf-submit .in-pill-arrow {
+  background: var(--color-lime);
+  color: var(--color-ticket-ink);
+}
+.cf-submit:hover {
+  transform: translateY(-1px);
+}
+.cf-submit:hover .in-pill-arrow {
+  translate: 3px 0;
+}
+[dir="rtl"] .cf-submit:hover .in-pill-arrow {
+  translate: -3px 0;
+}
+.cf-submit:active {
+  transform: translateY(1px);
+}
+.cf-status {
+  min-block-size: 1.5rem;
+  margin: 0.875rem 0 0;
+  color: var(--color-night-muted);
+  font-size: var(--text-small);
+}
+.cf-added {
+  color: var(--color-lime);
+  font-weight: 600;
+}
+.cf :is(.cf-status, .cf-links) a {
+  color: var(--color-word);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.cf :is(.cf-status, .cf-links) a:hover {
+  color: var(--color-lime);
+}
+.cf-side-label {
+  margin: 0 0 1rem;
+  color: var(--color-night-muted);
+}
+.cf-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.cf-whatsapp {
+  color: var(--color-whatsapp-on-night);
+}
+.cf-links {
+  display: grid;
+  gap: 0.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cf-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+@media (min-width: 640px) {
+  .cf-field {
+    flex-direction: row;
+    align-items: center;
+    border-radius: var(--radius-pill);
+  }
+  .cf-field input {
+    flex: 1;
+    padding-inline: 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  .cf {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: end;
+    padding-block: 5.5rem;
+  }
+  .cf-side {
+    justify-self: end;
+    max-inline-size: 26rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-submit,
+  .cf-submit:hover,
+  .cf-submit .in-pill-arrow {
+    transition: none;
+    transform: none;
+    translate: none;
+  }
+}
+
 /* Product cards on paper: the photograph and the facts divided like a ticket stub. */
 @media (min-width: 640px) {
   .pl .product-card .ui-card-photo {

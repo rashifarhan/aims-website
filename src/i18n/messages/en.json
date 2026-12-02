@@ -166,6 +166,7 @@
     "cantFindWhatsappText": "Hi AIMS, I'm looking for: {text}",
     "cantFindWhatsappGeneric": "Hi AIMS, I'm looking for a product that isn't listed.",
     "cantFindCall": "Call the showroom",
+    "cantFindTalk": "Or ask AIMS directly",
     "cantFindSolutions": "Not sure what you need? Compare solutions",
     "cantFindShowroom": "See products at our Deira showroom",
     "closestTitle": "Closest models",
@@ -1969,8 +1970,7 @@
     "rowBrand": "Brand",
     "jumpTo": "Jump to",
     "seeAll": "See all {count} products",
-    "tabsLabel": "Product families",
-    "tabAll": "All",
+    "familiesTitle": "Product families",
     "fullSpecs": "See the full specifications"
   },
   "softwareStage": {

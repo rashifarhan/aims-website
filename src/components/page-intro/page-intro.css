@@ -1,12 +1,13 @@
 /*
- * The inner pages' intro (PageIntro.tsx; direction 2, owner feedback 1 Dec 2026): light and calm, on the page's white
- * with a hairline under it. The copy at the start, a facts ticket or the product photograph at the end. On white:
- * ink 18:1, ink-600 7.8:1, green-700 6.1:1. Static apart from the copy rising once on load.
+ * The inner pages' intro (PageIntro.tsx; direction 2, owner feedback 1 Dec 2026): light and calm, on the page's cream
+ * (owner, 2 Dec 2026) with a hairline under it. The copy at the start, a white facts ticket or the product photograph
+ * on a white panel at the end. On cream: ink 16.4:1, ink-600 6.9:1, green-700 5.4:1. Static apart from the copy
+ * rising once on load.
  */
 .pi {
   padding-block: 1.5rem 3rem;
   padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
-  border-block-end: 1px solid var(--color-line);
+  border-block-end: 1px solid var(--color-ticket-line);
   background: var(--color-page);
 }
 .pi[data-compact] {
@@ -90,13 +91,14 @@
   text-transform: none;
 }
 
-/* The photograph, whole, on a plain light surface: no frame colour, no glow. A photograph still on its studio white
-   multiplies into the surface, so no white box shows around the product. */
+/* The photograph, whole, on a white panel on the cream (owner, 2 Dec 2026): no frame colour, no glow. A photograph
+   still on its studio white multiplies into the panel, so no second white box shows around the product. */
 .pi-photo {
   position: relative;
   aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-ticket-line);
   border-radius: var(--radius-lg);
-  background: var(--color-paper-2);
+  background: var(--color-paper);
 }
 .pi-photo-in {
   position: absolute;
@@ -111,14 +113,10 @@
 }
 
 @media (min-width: 1024px) {
+  /* As tall as its content (owner, 2 Dec 2026: too much empty space): the intro no longer stretches to a full screen
+     around a short ticket, so the page's next section starts on the first screen. */
   .pi {
-    padding-block: 1.75rem 4rem;
-  }
-  /* With a ticket or a photograph the intro holds the first screen alone (taste House rule 3), content centred. */
-  .pi[data-side]:not([data-compact]) {
-    display: grid;
-    align-content: center;
-    min-block-size: calc(100svh - 4.5rem - 1px);
+    padding-block: 1.75rem 3.5rem;
   }
   .pi[data-compact] {
     padding-block-end: 3rem;

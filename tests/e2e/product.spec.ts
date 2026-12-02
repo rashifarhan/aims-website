@@ -32,7 +32,8 @@ test.describe("product page (T5)", () => {
 
   // Owner feedback, 1 Dec 2026: a calm, light product page. The photograph large and whole on a plain light surface
   // (no dark stage, no giant word), beside the H1, the key facts, Add to quote and Ask on WhatsApp, all on the first
-  // screen at 1440x900; the photograph starts on the header's edge.
+  // screen at 1440x900; the photograph starts on the header's edge. Owner, 2 Dec 2026: the page stands on the home
+  // page's cream and the photograph on a white card.
   for (const path of ["/product/f18", "/ar/product/f18", "/product/zkteco-barrier-gates-bgm-1060"]) {
     test(`${path}: the photograph stands on a light surface beside the facts and the purchase`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
@@ -40,8 +41,8 @@ test.describe("product page (T5)", () => {
       await page.goto(path);
       const hero = page.locator("main .pd");
       await expect(page.locator("main .in-word, main .in-stage")).toHaveCount(0);
-      await expect(hero).toHaveCSS("background-color", "rgb(255, 255, 255)");
-      await expect(hero.locator(".pd-photo")).toHaveCSS("background-color", "rgb(247, 250, 248)");
+      await expect(hero).toHaveCSS("background-color", "rgb(245, 241, 232)");
+      await expect(hero.locator(".pd-photo")).toHaveCSS("background-color", "rgb(255, 255, 255)");
       await expect(hero.locator(".pd-photo img")).toHaveAttribute("src", /product-cutouts/);
 
       const ar = path.startsWith("/ar");

@@ -345,13 +345,13 @@ test.describe("quick picks", () => {
 });
 
 test.describe("facet groups", () => {
-  test("the family tabs replace the Family group; Brand starts closed and opens", async ({ page, isMobile }) => {
+  test("the family cards replace the Family group; Brand starts closed and opens", async ({ page, isMobile }) => {
     test.skip(isMobile, "the rail is desktop; the sheet uses the same panel");
     await page.goto("/products", { waitUntil: "load" });
     const rail = page.getByRole("complementary", { name: "Filters" });
-    // Direction 2 (client request, 27 Nov 2026): the families are tabs above the list, so the rail drops its group.
-    const tabs = page.getByRole("group", { name: "Product families" });
-    await expect(tabs.getByRole("button", { name: /^Time attendance/ })).toBeVisible();
+    // Direction 2 (27 Nov 2026; cards since 2 Dec 2026): the families sit above the list, so the rail drops its group.
+    const families = page.getByRole("group", { name: "Product families" });
+    await expect(families.getByRole("button", { name: /^Time attendance/ })).toBeVisible();
     await expect(rail.getByRole("checkbox", { name: /^Time attendance/ })).toHaveCount(0);
     await expect(rail.getByRole("checkbox", { name: /^ZKTeco/ })).toBeHidden();
 

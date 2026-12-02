@@ -11,7 +11,7 @@ type Input = {
   searchOrder: string[] | null;
   /** Set on a family listing; the family facet is then hidden. */
   family?: string;
-  /** The families are tabs above the list (FamilyTabs), so the rail leaves them out. */
+  /** The families are cards above the list (FamilyCards), so the rail leaves them out. */
   hideFamily?: boolean;
   t: Dictionary["catalogue"];
   familyNames: Record<string, string>;

@@ -2,12 +2,12 @@
 
 import { SearchIcon } from "@/components/icons";
 
-type Props = { value: string; onChange: (q: string) => void; label: string; placeholder: string };
+type Props = { value: string; onChange: (q: string) => void; label: string; placeholder: string; className?: string };
 
 /** The listing's own search field (Design Doc 10, T4): filters as you type; the value lives in the URL. */
-export function ListingSearch({ value, onChange, label, placeholder }: Props) {
+export function ListingSearch({ value, onChange, label, placeholder, className }: Props) {
   return (
-    <form role="search" onSubmit={(e) => e.preventDefault()} className="relative mt-6 max-w-xl">
+    <form role="search" onSubmit={(e) => e.preventDefault()} className={`relative ${className ?? ""}`}>
       <label htmlFor="listing-search" className="sr-only">
         {label}
       </label>

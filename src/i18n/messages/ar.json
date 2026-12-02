@@ -166,6 +166,7 @@
     "cantFindWhatsappText": "مرحبًا AIMS، أبحث عن: {text}",
     "cantFindWhatsappGeneric": "مرحبًا AIMS، أبحث عن منتج غير مدرج في الموقع.",
     "cantFindCall": "اتصل بالمعرض",
+    "cantFindTalk": "أو اسأل AIMS مباشرة",
     "cantFindSolutions": "لست متأكدًا مما تحتاج؟ قارن بين الحلول",
     "cantFindShowroom": "شاهد المنتجات في معرضنا في ديرة",
     "closestTitle": "أقرب الطرازات",
@@ -1969,8 +1970,7 @@
     "rowBrand": "العلامة",
     "jumpTo": "انتقل إلى",
     "seeAll": "شاهد كل المنتجات ({count})",
-    "tabsLabel": "فئات المنتجات",
-    "tabAll": "الكل",
+    "familiesTitle": "فئات المنتجات",
     "fullSpecs": "عرض المواصفات الكاملة"
   },
   "softwareStage": {

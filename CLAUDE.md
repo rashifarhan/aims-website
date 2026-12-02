@@ -36,17 +36,19 @@ approves them with the first mockups** (`docs/mockups/direction-2/`). Once appro
 The home page is a **stage**: one real AIMS product, cut out, stands in front of one giant word, and scrolling flies
 the product at you until its screen fills the view and the content opens out of that screen (on phones and tablets
 too, run by the browser in CSS; owner reviews, 28 Nov 2026). Facts sit on cream **tickets** (mono rows, dashed
-dividers, punched notches). Everything else is calm: cream and white paper sections, one lime accent.
+dividers, punched notches). Everything else is calm: cream sections with white cards on them, one lime accent.
 
 ### Home and inner pages (owner, 1 Dec 2026)
 
 - **The home hero's signature stays on the home page.** The giant word, the dark night-green stage and the dive
   belong to `/` and `/ar` only. Never reuse them on an inner page.
 - **Inner pages do a job** (compare, read specs, request a quote) and look like a professional product site. They open
-  on one calm, light intro (`page-intro/PageIntro.tsx`): crumbs, the H1, the lead and at most two actions on the
-  page's white, and at the end either the facts on the cream ticket or AIMS's photograph large and whole on the faint
-  band tint. The product page (`product-inside/ProductHero.tsx`) shows the photograph, the facts, quantity, Add to
+  on one calm, light intro (`page-intro/PageIntro.tsx`): crumbs, the H1, the lead and at most two actions, and at the end either the facts on a ticket or AIMS's photograph large and whole in a white
+  card. The product page (`product-inside/ProductHero.tsx`) shows the photograph, the facts, quantity, Add to
   quote and WhatsApp on the first screen. No giant word, no night ground or frame around a product, no glow.
+- **One page ground, as on home** (owner, 2 Dec 2026): every page body is the home cream (`--color-page` =
+  `--color-ticket`), with white cards, chips, fields, photo panels and tickets on it (`--color-paper`). No white
+  full-width bands anywhere; only the site header is white. Night bands and the footer stay.
 - Before reusing any home component elsewhere, ask whether it helps that page's job; default to the plain intro and
   the light ground. Details in README → Decisions. Where the rules below describe word stages or night stages on inner
   pages, this section supersedes them.
@@ -110,11 +112,14 @@ dividers, punched notches). Everything else is calm: cream and white paper secti
   aimsuae.me): WhatsApp (with a pre-filled message), the showroom line and email, fixed at the inline-end edge and
   centred vertically. Plain links: one tap opens the app. Text never runs under it (`--rail-space`), and the quote
   tray ends before it.
-- **Family tabs** (one row of pills, count in mono): the five families plus All above every product list. On
-  `/products` they filter the list in place (`?family=`); on a family page they link to the other family pages.
+- **Family cards** (`catalogue/FamilyCards.tsx`, owner 2 Dec 2026): a "Product families" heading over one row of
+  compact white cards (cut-out, name, mono count), "All products" first, above every product list. On `/products`
+  they filter in place (`?family=`); on a family page they link (`aria-current="page"`). The "Popular" quick picks
+  stay small chips under them, so the two never look alike. Listing heads carry no "Request a quote" (a quote needs
+  an item first). "Can't find your model?" is the night closing section before the footer.
   Product cards on paper are white with a dashed divider under the photograph.
 - **Shared cards** (`.ui-card`, via `.d2` + `src/components/inside/skin.css`): no shadow, no green tint; white with the
-  ticket hairline on cream, cream on a white band, a screen frame on night. Icon tiles are outlined ink rounds;
+  ticket hairline on cream, a screen frame on night. Icon tiles are outlined ink rounds;
   counts and kinds in mono. The closing band stands on the stage's ground.
 - Cards don't nest more than two deep; one radius scale (8, 14, 16px, pill).
 

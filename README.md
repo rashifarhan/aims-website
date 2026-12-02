@@ -54,6 +54,39 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### One cream ground, family cards and a closing ask on the listings (owner, 2 Dec 2026)
+
+The owner found a continuity problem: home stands on the cream with white cards on it, while the inner pages opened
+on white bands and only turned cream lower down. Every page now follows the home pattern. This supersedes "White
+pages, faint bands" (24 Nov 2026) and the white intros of 1 Dec 2026.
+
+- **Tokens, not page patches.** `--color-page` is the home cream (`#f5f1e8`, the same as `--color-ticket`), so the body,
+  every intro (`PageHead`, `PageIntro`, the product hero, `PageHero`) and every band (`.section-band`) are cream. The
+  header stays white (`bg-paper/94`, and `themeColor` stays white to match it). `--color-paper` is white for cards,
+  chips, fields, menus, dialogs, the trays and photo panels. Tickets on the cream turn white (`.in-paper .in-ticket`),
+  as home's reviews already were; on night they keep the cream. Photo panels (`.pi-photo`, `.pd-photo`, the specs
+  close-up) are white cards with the ticket hairline instead of the grey-green tint, and the product tile plinth runs
+  white into cream. `--color-paper-2` is now only a hover wash inside white surfaces. The green hero glow on the
+  older `PageHero` pages is gone (a green tint on cream). `--color-line` became a warm `#dcd5c5` (1.3:1 on cream; the
+  old green hairline measured 1.1:1 there and vanished), which also warms the header's bottom hairline everywhere.
+- **Contrast on the cream** (measured): ink 16.4:1, ink-700 12.1:1, ink-600 6.9:1, ink-400 4.6:1, green-700 5.4:1,
+  error 5.8:1, warn 5.6:1; line-strong 3.3:1 as a field boundary. No token needed to change for AA.
+- **No "Request a quote" in the listing heads** (`/products` and the five family pages). A quote needs at least one
+  item; the header's Quote link with its count, the quote tray after the first add and "Can't find your model?"
+  already cover every way there. The listing head now holds the search at its end instead, so the families and the
+  first products start higher on the first screen.
+- **Families as cards** (`catalogue/FamilyCards.tsx`, replacing `FamilyTabs`): a "Product families" heading, then one
+  white card per family plus "All products", each with AIMS's own cut-out (the home showcase's images), the name and
+  the count in mono; the current one has an ink edge and its count in lime on an ink pill. Buttons filtering in place
+  (`?family=`) on `/products`, links with `aria-current="page"` on the family pages. Six in a row from 1200px, three
+  on tablets, one row scrolling inside itself on a phone. "Popular" stays as small chips under them.
+- **"Can't find your model?" is the listings' closing section** on the night green before the footer, like home's
+  closing ask but with no giant word: heading and lead, the field and "Add to quote request" as one white row, and
+  WhatsApp, Call and the two links at the end. Its ground is flat stage-900 with a stage-800 light at the top end, not
+  home's bright stage centre, because lime (3.3:1) and night-muted (3.8:1) fail on stage-600.
+- **Intros are as tall as their content.** `PageIntro` no longer stretches to a full screen around a short ticket
+  (about, services, locations…), and the listing head's padding is a step tighter.
+
 ### Real-site wording and direct contact (owner, 2 Dec 2026)
 
 The owner asked for the site to read as AIMS's own website, not a demo, using AIMS's existing wording and facts only

@@ -17,9 +17,11 @@
  * "one or two screens per section" rule on 23 Nov 2026 (README Decisions): forcing short sections to a full screen
  * left whole screens empty. Only the heroes fill the first screen.
  */
+/* A band is the same cream as the page (owner, 2 Dec 2026: one page ground); the ticket hairline parts it from its
+   neighbours and its cards stay white. */
 .section-band {
-  border-block: 1px solid var(--color-line);
-  background: var(--color-paper-2);
+  border-block: 1px solid var(--color-ticket-line);
+  background: var(--color-page);
 }
 /* Night green: text and lime keep their measured contrast here (globals.css: 15.0:1, 8.6:1, 7.5:1). */
 .section-night {
@@ -213,16 +215,14 @@ main > .section-band:last-child {
 }
 /* ---------- Page hero (ui/PageHero.tsx): one hero for every family (Design Doc 9-10) ---------- */
 .page-hero {
-  /* The hero is its own stacking context on an opaque white ground with the green light at its top (AIMS's hero
-     signature, client decision, 24 Nov 2026): the ridge motif (ui/ridges.css) sits on that ground and the
-     product photograph multiplies onto both, so the rings pass behind the product with no white box around it. */
+  /* The hero is its own stacking context on the page's opaque cream (owner, 2 Dec 2026: one page ground; the green
+     light it had at its top read as a tint on the cream): the ridge motif (ui/ridges.css) sits on that ground and the
+     product photograph multiplies onto it, so the rings pass behind the product with no white box around it. */
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding-block: 1.5rem var(--section-space);
-  background:
-    var(--gradient-hero-glow) no-repeat,
-    var(--color-page);
+  background: var(--color-page);
 }
 .page-hero-compact {
   padding-block-end: 2.5rem;
@@ -291,7 +291,7 @@ main > .section-band:last-child {
   width: 100%;
   height: auto;
   /* AIMS's product shots are photographed on white, not cut out: multiplied onto the ground, their white takes the
-     page's white and the studio light instead of showing a white or grey box (the product stage does the same,
+     page's ground and the studio light instead of showing a white or grey box (the product stage does the same,
      product.css). */
   mix-blend-mode: multiply;
 }
