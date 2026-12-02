@@ -1718,3 +1718,19 @@ composition.
   edge (night-muted keeps 5.4:1 or more over it), and paper sections carry a faint mint wash from the top end corner
   (`--gradient-paper-wash`). Bands meet on a clean edge. Where two night bands meet elsewhere (the about page's proof
   and reach) a night hairline parts them.
+
+### Owner review, 2 Dec 2026 (product page reading sections, direction 2)
+
+- **No white frame round the product photograph.** The hero photo stands on the page's cream; the studio white
+  multiplies into it (the box paints the cream so the blend has a ground inside the entrance animation's layer).
+- **Specifications without the photograph.** AIMS has one photograph per product, already whole in the first screen,
+  so the close-up beside the list is gone, and with it the "picture develops" moment that played on it. Pages without
+  the "How it connects" diagram now have no dealt moment: the owner's instruction wins over the motion rule
+  (CLAUDE.md, when sources disagree, 1). The specs are a full-width table on a white card, label and value on one
+  row, two columns of rows from 1024px.
+- **Overview laid out by its shape** (`content/overviewLayout.ts`): the opening as a lead, headings that each carry
+  one sentence as a feature grid, lists as a checklist card, the rest as titled prose; every word kept in order.
+  Imported headings in capitals read in sentence case (`lib/headingCase.ts`). From 1024px a sticky card beside the
+  copy holds the model, name, Add to quote and WhatsApp, so the copy no longer leaves half the section empty.
+- **No rules on the cream.** The hairline under page intros and the ones round bands are gone; one ground and the
+  section rhythm separate them, and two cream sections in a row share the gap (the second starts at half).

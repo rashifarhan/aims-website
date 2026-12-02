@@ -42,7 +42,9 @@ test.describe("product page (T5)", () => {
       const hero = page.locator("main .pd");
       await expect(page.locator("main .in-word, main .in-stage")).toHaveCount(0);
       await expect(hero).toHaveCSS("background-color", "rgb(245, 241, 232)");
-      await expect(hero.locator(".pd-photo")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      // No white frame (owner, 2 Dec 2026): the photograph stands on the page's own cream.
+      await expect(hero.locator(".pd-photo")).toHaveCSS("background-color", "rgb(245, 241, 232)");
+      await expect(hero.locator(".pd-photo")).toHaveCSS("border-top-width", "0px");
       await expect(hero.locator(".pd-photo img")).toHaveAttribute("src", /product-cutouts/);
 
       const ar = path.startsWith("/ar");
@@ -117,6 +119,26 @@ test.describe("product page (T5)", () => {
 
     await page.goto("/product/kr600");
     await expect(page.getByRole("region", { name: "How it connects" })).toHaveCount(0);
+  });
+
+  test("specifications never repeat the photograph; the overview reads by shape beside its purchase card", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/product/biopro-mh20");
+    // Owner, 2 Dec 2026: one photograph per product, already whole in the first screen.
+    await expect(page.getByRole("region", { name: "Specifications" }).locator("img")).toHaveCount(0);
+    const overview = page.getByRole("region", { name: "Overview" });
+    await expect(overview.getByRole("complementary", { name: /Add the .* to your quote/ })).toBeVisible();
+    // Headings that each carry one sentence form a feature grid under their group title.
+    await expect(overview.getByRole("heading", { name: "Advantages of BioPro MH20" })).toBeVisible();
+    await expect(overview.locator(".pd-ov-features li")).toHaveCount(5);
+
+    // A heading in capitals in AIMS's copy ("KEY FEATURES") reads in sentence case.
+    await page.goto("/product/al-m180");
+    await expect(
+      page.getByRole("region", { name: "Overview" }).getByRole("heading", { name: "Key features" }),
+    ).toBeVisible();
   });
 
   test("the stepper appears only after Add to quote, bound to the list; changes are announced (T2)", async ({

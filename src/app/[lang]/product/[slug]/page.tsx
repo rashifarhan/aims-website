@@ -66,6 +66,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
     increase: t.catalogue.increase,
   };
 
+  const whatsappMessage = fmt(t.product.whatsappText, { name: `${p.name} (${absoluteUrl(`/product/${p.slug}`)})` });
+
   const links = connections(p);
   const hasConnects = nodeCount(links) >= MIN_CONNECTS_NODES;
   const fitted = fittedWith(p);
@@ -138,10 +140,22 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         }}
         data={data}
         ground={grounds.specs}
-        moment={!hasConnects}
       />
 
-      <ProductDetails p={p} heading={t.product.overview} data={data} ground={grounds.details} />
+      <ProductDetails
+        p={p}
+        heading={t.product.overview}
+        data={data}
+        ground={grounds.details}
+        buy={{
+          slug: p.slug,
+          model: p.model,
+          name: p.name,
+          whatsappMessage,
+          label: fmt(t.product.overviewAside, { model: p.model }),
+          labels: { ...addLabels, askWhatsapp: t.product.askWhatsapp },
+        }}
+      />
 
       <JsonLd
         data={{

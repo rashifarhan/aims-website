@@ -6,7 +6,6 @@
 .pd {
   padding-block: 1rem 3rem;
   padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
-  border-block-end: 1px solid var(--color-ticket-line);
   background: var(--color-page);
 }
 .pd-grid {
@@ -14,14 +13,14 @@
   gap: 1.5rem;
   margin-block-start: 0.5rem;
 }
+/* The product stands on the page's own cream, with no frame (owner, 2 Dec 2026). The box paints the same cream so the
+   multiply below has a ground to blend with inside the entrance animation's layer. */
 .pd-photo {
   position: relative;
   aspect-ratio: 4 / 3;
-  border: 1px solid var(--color-ticket-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-paper);
+  background: var(--color-page);
 }
-/* A photograph still on its studio white multiplies into the surface: no white box around the product. */
+/* A photograph still on its studio white multiplies into the cream: no white box around the product. */
 .pd-photo-in {
   position: absolute;
   inset: 8%;
@@ -39,7 +38,7 @@
 .pd-brand {
   margin: 0;
   color: var(--color-green-700);
-  font-size: var(--text-sm);
+  font-size: var(--text-small);
   font-weight: 600;
 }
 .pd-brand a {
@@ -100,7 +99,7 @@
   align-items: center;
   min-block-size: 2.75rem;
   color: var(--color-green-700);
-  font-size: var(--text-sm);
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -215,5 +214,221 @@
 @keyframes pd-settle {
   from {
     transform: scale(0.97);
+  }
+}
+
+/* The overview beside its purchase card (ProductDetails, OverviewAside): one column on phones, where the sticky
+   purchase bar does the card's job; from 1024px the copy and a sticky white card that stays clear of the header. */
+.pd-aside {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .pd-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 4rem;
+    align-items: start;
+  }
+  .pd-aside {
+    position: sticky;
+    inset-block-start: 6rem;
+    display: grid;
+    gap: 0.875rem;
+    justify-items: start;
+    padding: 1.5rem;
+    border: 1px solid var(--color-ticket-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+  }
+}
+.pd-aside-name {
+  margin: 0 0 0.375rem;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--color-ticket-ink);
+  text-wrap: balance;
+}
+:lang(ar) .pd-aside-name {
+  letter-spacing: 0;
+}
+
+/* The overview copy laid out by its shape (Overview.tsx, layoutOverview): lead, feature grid, checklist card, prose.
+   Parts sit 3rem apart; text keeps a readable measure; the grid and the card use the column's width. */
+.pd-ov {
+  display: grid;
+  gap: 3rem;
+  color: var(--color-ink-700);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.pd-ov p {
+  margin: 0;
+}
+.pd-ov-lead,
+.pd-ov-prose {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 68ch;
+}
+.pd-ov-lead p:first-child {
+  color: var(--color-ticket-ink);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+.pd-ov-title {
+  margin: 0 0 1.25rem;
+  color: var(--color-ticket-ink);
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.pd-ov-prose .pd-ov-title {
+  margin-block-end: 0.25rem;
+}
+:lang(ar) .pd-ov-title {
+  letter-spacing: 0;
+}
+.pd-ov-features {
+  display: grid;
+  gap: 0 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .pd-ov-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pd-ov-features li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.875rem;
+  row-gap: 0.375rem;
+  align-content: start;
+  padding-block: 1.25rem 1.5rem;
+  border-block-start: 1px solid var(--color-ticket-line);
+}
+.pd-ov-tick {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-block-start: 0.0625rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-green-50);
+  color: var(--color-green-700);
+}
+.pd-ov-feature {
+  margin: 0;
+  align-self: center;
+  color: var(--color-ticket-ink);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.pd-ov-features p {
+  grid-column: 2;
+  color: var(--color-ink-600);
+}
+.pd-ov-checks {
+  display: grid;
+  gap: 0.875rem 2.5rem;
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--color-ticket-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  list-style: none;
+}
+@media (min-width: 1280px) {
+  .pd-ov-checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pd-ov-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.pd-ov-check {
+  flex: none;
+  margin-block-start: 0.25rem;
+  color: var(--color-green-700);
+}
+
+/* The spec table (SpecList): a white card on the cream, label and value on one row, two columns of rows from
+   1024px with a rule between the columns, hairlines between rows. */
+.pd-specs {
+  display: grid;
+  gap: 1.75rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--color-ticket-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+}
+.pd-specs-group {
+  margin: 1rem 0 0;
+  color: var(--color-ticket-ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.pd-specs dl {
+  display: grid;
+  margin: 0;
+}
+.pd-specs dl > div {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.875rem;
+  border-block-end: 1px solid var(--color-line);
+}
+.pd-specs dl > div:last-child {
+  border-block-end: 0;
+}
+.pd-specs dt {
+  color: var(--color-ink-600);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+.pd-specs dd {
+  margin: 0;
+  color: var(--color-ticket-ink);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pd-specs-hint {
+  display: block;
+  margin-block-start: 0.125rem;
+  color: var(--color-ink-600);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+@media (min-width: 640px) {
+  .pd-specs dl > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
+@media (min-width: 1024px) {
+  .pd-specs {
+    padding: 0.5rem 2rem;
+  }
+  .pd-specs dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4rem;
+  }
+  /* Both cells of the last row pair lose their rule. */
+  .pd-specs dl > div:nth-last-child(2):nth-child(odd) {
+    border-block-end: 0;
   }
 }

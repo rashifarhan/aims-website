@@ -10,31 +10,32 @@ type Props = {
 
 /**
  * Specifications exactly as AIMS publishes them (verbatim values), with a plain-language hint in the page's
- * language under labels buyers may not know (review decision 3). Label and value pairs run in two columns
- * from 640px and one on a phone (Design Doc 10, T5). Long unbroken values wrap inside their cell so the list
- * never widens the page at 390px (CLAUDE.md 4: reflow).
+ * language under labels buyers may not know (review decision 3). A spec table on a white card (owner review,
+ * 2 Dec 2026): label and value share a row, rows run in two columns from 1024px so a short list never stretches
+ * across the page, and a phone stacks the label over its value. Long unbroken values wrap inside their cell so the
+ * table never widens the page at 390px (CLAUDE.md 4: reflow).
  */
 export function SpecList({ groups, hints, data }: Props) {
   return (
-    <div className="min-w-0 space-y-8">
+    <div className="pd-specs">
       {groups.map((g) => (
         <div key={g.title}>
           {groups.length > 1 && (
-            <h3 className="mb-2 text-base font-semibold text-ink">
+            <h3 className="pd-specs-group">
               <span {...data}>{g.title}</span>
             </h3>
           )}
-          <dl className="grid grid-cols-[minmax(0,1fr)] gap-x-8 sm:grid-cols-2">
+          <dl>
             {g.rows.map((r) => {
               const hint = specHint(r.label, hints);
               return (
-                <div key={r.label} className="border-b border-line py-3">
-                  <dt className="text-sm wrap-anywhere text-ink-600">
+                <div key={r.label}>
+                  <dt>
                     <span {...data}>{r.label}</span>
-                    {hint && <span className="mt-1 block text-xs leading-snug text-ink-400">{hint}</span>}
+                    {hint && <span className="pd-specs-hint">{hint}</span>}
                   </dt>
                   {/* An inline isolate keeps "3000 Templates" in order on Arabic pages (G4). */}
-                  <dd className="mt-1 font-medium wrap-anywhere text-ink tabular-nums">
+                  <dd>
                     <span {...data}>{r.value}</span>
                   </dd>
                 </div>

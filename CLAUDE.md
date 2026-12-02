@@ -44,11 +44,14 @@ dividers, punched notches). Everything else is calm: cream sections with white c
   belong to `/` and `/ar` only. Never reuse them on an inner page.
 - **Inner pages do a job** (compare, read specs, request a quote) and look like a professional product site. They open
   on one calm, light intro (`page-intro/PageIntro.tsx`): crumbs, the H1, the lead and at most two actions, and at the end either the facts on a ticket or AIMS's photograph large and whole in a white
-  card. The product page (`product-inside/ProductHero.tsx`) shows the photograph, the facts, quantity, Add to
-  quote and WhatsApp on the first screen. No giant word, no night ground or frame around a product, no glow.
+  card. The product page (`product-inside/ProductHero.tsx`) shows the photograph straight on the cream (no white
+  frame), the facts, Add to quote and WhatsApp on the first screen, and never repeats the photograph further down:
+  specifications are a full-width table, the overview is laid out by shape beside a sticky purchase card (owner,
+  2 Dec 2026). No giant word, no night ground or frame around a product, no glow.
 - **One page ground, as on home** (owner, 2 Dec 2026): every page body is the home cream (`--color-page` =
   `--color-ticket`), with white cards, chips, fields, photo panels and tickets on it (`--color-paper`). No white
-  full-width bands anywhere; only the site header is white. Night bands and the footer stay.
+  full-width bands anywhere; only the site header is white. Night bands and the footer stay. No rules on the cream
+  either: no hairline under page intros or between sections; the rhythm separates them.
 - Before reusing any home component elsewhere, ask whether it helps that page's job; default to the plain intro and
   the light ground. Details in README → Decisions. Where the rules below describe word stages or night stages on inner
   pages, this section supersedes them.
