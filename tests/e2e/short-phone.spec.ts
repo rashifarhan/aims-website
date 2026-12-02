@@ -20,8 +20,9 @@ for (const prefix of ["", "/ar"]) {
     await page.goto(`${prefix}/`);
     expect(await inView(page, "main .dv-copy .in-pill")).toBe(true);
     await page.goto(`${prefix}/software`);
-    // Direction 2: the software hub opens on its short head, its one action a link (no stage: 28 Nov 2026).
-    expect(await inView(page, "main .page-head .in-link")).toBe(true);
+    // Direction 2: the software hub opens on its short head with the intro pair under the lead (no stage: 28 Nov
+    // 2026; one pair everywhere: 2 Dec 2026).
+    expect(await inView(page, "main .page-head .in-pill")).toBe(true);
     await page.goto(`${prefix}/product/f18`);
     expect(await inView(page, "main button.home-button")).toBe(true);
     // Nothing reflows sideways.

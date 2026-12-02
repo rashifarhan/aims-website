@@ -161,7 +161,10 @@ test("first screens share the header edges and show their product or facts, with
     };
     const shellEdge = ar ? shell.x + shell.width : shell.x;
     expect(await edge(".pi-copy")).toBeCloseTo(shellEdge, 0);
-    await expect(page.locator(path === "/about" ? ".pi-ticket" : ".pi-photo img")).toBeVisible();
+    // A location's photograph or a solution's line-up (owner review, 2 Dec 2026).
+    await expect(
+      page.locator(path === "/about" ? ".pi-ticket" : ".pi-photo img, .sl-item[data-lead] img"),
+    ).toBeVisible();
     await expect(page.locator("main .in-word, main .in-stage")).toHaveCount(0);
     await expect(page.locator("main h1")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

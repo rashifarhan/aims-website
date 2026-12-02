@@ -54,6 +54,26 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### Solution line-ups, a 2×2 hub and one action pair everywhere (owner, 2 Dec 2026)
+
+- **Solution heroes show a range, not one product.** Each solution page's first screen shows the hub card's product
+  (`SOLUTION_CARDS`) front and centre with two other models of the family beside it, smaller and behind, all on one
+  baseline, straight on the cream with no panel (`SolutionLineup`, `lib/lineup.ts`, the page's `lineup` list). The
+  "View the …" link and the facts ticket's "Featured" row name that same product, so the click from the hub card
+  continues its picture. Line-ups: F18 with BioPro MV30 and OmniAC30; SpeedFace V5L QR with G4 and BioPro SA20; BGM
+  1045 with TS2000 Pro and FBL4200; TL800 with TL400 and LH6000. The F18 belongs to the access control family in the
+  catalogue, but it is the time attendance card's product, so it leads there; its flankers are time attendance
+  models. `SOLUTION_STAGES` is gone; the software pages keep the Horus H1 as `SOFTWARE_STAGE`.
+- **The solutions hub is a clean 2×2**: the full-width last card was left over from five needs.
+- **One action pair.** Every intro (`PageIntro`, `PageHead`, the older `PageHero`) puts its actions under the lead on
+  the start side as the home hero's pair (`IntroActions`: `StagePill` with its arrow circle, then the `.in-link`
+  outline pill), stacked on a phone at their own width as on home. The hubs gained the pair: /solutions "Request a
+  quote" and "Talk to AIMS first", /software "Help me choose software" and "Talk to AIMS first". /support keeps two of
+  its three (WhatsApp and email; the contact page stays in its closing band). The closing band (`ClosePanel`, and the
+  software buttons that fill it) uses the same pair. `.home-secondary` takes the outline pill's size and line, and
+  `.in-light` gives a white panel the light ground's pair without the paper ground's paint. The product page's
+  purchase area and the listing heads are unchanged (owner decisions).
+
 ### One cream ground, family cards and a closing ask on the listings (owner, 2 Dec 2026)
 
 The owner found a continuity problem: home stands on the cream with white cards on it, while the inner pages opened

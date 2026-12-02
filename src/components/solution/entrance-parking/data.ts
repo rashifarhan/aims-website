@@ -12,6 +12,8 @@ export const EP_PAGE = defineSolutionPage({
   family: "entrance-control",
   // The hub card's product, so hub and page show the same photograph (as time attendance does).
   hero: SOLUTION_CARDS.find((card) => card.slug === "entrance-parking")?.product ?? "barrier-gates-bgm-1045",
+  // The barrier with two pedestrian lanes beside it, a tripod turnstile and a flap barrier: the page's two halves.
+  lineup: ["ts2000-pro-series", "fbl4200"],
   // One model per kind of lane (tripod, flap, swing, full height, boom, plate recognition); none repeats
   // the hero. An editorial choice, not stock or sales data (CLAUDE.md §1).
   products: [

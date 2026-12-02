@@ -1,5 +1,4 @@
 import type { FamilySlug } from "@/content/taxonomy";
-import type { SolutionSlug } from "@/lib/nav";
 import { SHOWCASE, type Cutout } from "@/components/inside/showcase";
 import type { LocationMarket } from "@/lib/locationPages";
 
@@ -44,33 +43,14 @@ export const FAMILY_STAGES: Record<FamilySlug, ProductStage> = {
   },
 };
 
-/** /solutions: the InBio Pro 260 controller, the box every install wires back to; the dive flies into its face. */
 /**
- * The solution pages' stages: again a product no other stage shows (direction 2), each one a part of that need's
- * install: the Horus H1 clocking in, a KR600 reader at the door, the BGM 1060 barrier (it dives into its cabinet's
- * face) and the LH6500 hotel lock (its reader panel).
+ * A software page with no picture of its own shows a terminal it runs on, the Horus H1, a product no other page's first
+ * screen shows (direction 2). The solution pages show their family's line-up instead (SolutionIntro).
  */
-export const SOLUTION_STAGES: Record<SolutionSlug, ProductStage> = {
-  "time-attendance": {
-    model: "Horus H1",
-    productSlug: "zkteco-horus-h1",
-    image: cut("zkteco-horus-h1", 514, 748),
-  },
-  "access-control": {
-    model: "KR600",
-    productSlug: "kr600",
-    image: cut("kr600", 371, 573),
-  },
-  "entrance-parking": {
-    model: "BGM 1060",
-    productSlug: "zkteco-barrier-gates-bgm-1060",
-    image: cut("zkteco-barrier-gates-bgm-1060", 816, 290),
-  },
-  "door-locks": {
-    model: "LH6500",
-    productSlug: "zkteco-lh6500-door-lock",
-    image: cut("zkteco-lh6500-door-lock", 409, 717),
-  },
+export const SOFTWARE_STAGE: ProductStage = {
+  model: "Horus H1",
+  productSlug: "zkteco-horus-h1",
+  image: cut("zkteco-horus-h1", 514, 748),
 };
 
 /** The families in the client's order (handoff: access control first, time attendance second), as on the home page. */

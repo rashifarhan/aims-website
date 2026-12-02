@@ -270,7 +270,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.75rem;
+  gap: 0.75rem 1rem;
   margin-block-start: 2rem;
 }
 .page-hero-fact {
@@ -361,16 +361,10 @@ main:has(> .page-hero-split) {
   .page-hero-lead {
     font-size: var(--text-base);
   }
+  /* Stacked under the lead at their own width, as the home hero's pair (owner review, 2 Dec 2026). */
   .page-hero-actions {
     flex-direction: column;
-    align-items: stretch;
-  }
-  .page-hero-actions .home-secondary {
-    justify-content: center;
-  }
-  /* The magnetic wrapper (ui/Magnetic.tsx) stretches with the column; the button inside fills it. */
-  .page-hero-primary > .home-button {
-    flex: 1;
+    align-items: flex-start;
   }
 }
 /* Short phones (audit B4): the software hub's title took seven lines at 320x480 and hid its action. One hero, so

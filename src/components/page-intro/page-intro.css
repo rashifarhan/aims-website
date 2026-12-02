@@ -44,11 +44,19 @@
 .pi[data-compact] .pi-lead {
   margin-block-end: 0;
 }
+/* The pair stacks under the lead on a phone, as the home hero's does, and sits side by side from 640 up. */
 .pi-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.75rem 1rem;
+}
+@media (min-width: 640px) {
+  .pi-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
 }
 .pi-fact {
   margin: 1.5rem 0 0;
@@ -90,6 +98,15 @@
   text-transform: none;
 }
 
+/* A picture with no panel (a solution's line-up): centred in its column, settling from its own baseline. */
+.pi-visual {
+  display: flex;
+  justify-content: center;
+}
+.pi-visual > * {
+  transform-origin: 50% 100%;
+}
+
 /* The photograph, whole, on a white panel on the cream (owner, 2 Dec 2026): no frame colour, no glow. A photograph
    still on its studio white multiplies into the panel, so no second white box shows around the product. */
 .pi-photo {
@@ -124,7 +141,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
     gap: 4rem;
   }
-  .pi:has(.pi-photo) .pi-grid {
+  .pi:has(.pi-photo, .pi-visual) .pi-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   }
   .pi-side {
@@ -148,7 +165,8 @@
     animation-delay: 0.15s;
   }
   /* The photograph only settles (no fade), so the LCP paints at once. */
-  .pi-photo-in {
+  .pi-photo-in,
+  .pi-visual > * {
     animation: pi-settle 1.1s var(--ease-out) both;
   }
 }

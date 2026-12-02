@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "@/components/icons";
+import { PillArrow } from "@/components/inside/StagePill";
 import { fmt } from "@/i18n/format";
 import { dispatchQuote, useQuote } from "@/lib/quote/useQuote";
 
@@ -47,7 +48,7 @@ export function AddSoftwareToQuote({ slug, name, quoteHref, labels }: Props) {
       ) : (
         <button
           type="button"
-          className="home-button"
+          className="in-pill"
           onClick={() => {
             justAdded.current = true;
             dispatchQuote({ type: "requestSoftware", slug, text: fmt(labels.line, { name }) });
@@ -55,6 +56,7 @@ export function AddSoftwareToQuote({ slug, name, quoteHref, labels }: Props) {
           }}
         >
           {labels.add}
+          <PillArrow />
         </button>
       )}
       <span role="status" className="sr-only">

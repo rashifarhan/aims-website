@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowIcon } from "@/components/icons";
+import { PillArrow } from "@/components/inside/StagePill";
 
 type Props = { slug: string; label: string; quoteHref: string; compact?: boolean };
 
@@ -13,10 +13,11 @@ export function SoftwareEnquiryButton({ slug, label, quoteHref, compact }: Props
     <Link
       href={`${quoteHref}?software=${encodeURIComponent(slug)}`}
       prefetch={false}
-      className={compact ? "home-text-link relative z-1 mt-3 min-h-11 self-start" : "home-button"}
+      // Full size it is the one primary pill with its arrow circle (owner review, 2 Dec 2026: one pair everywhere).
+      className={compact ? "home-text-link relative z-1 mt-3 min-h-11 self-start" : "in-pill"}
     >
       {label}
-      {!compact && <ArrowIcon width="18" height="18" className="home-action-arrow rtl:-scale-x-100" />}
+      {!compact && <PillArrow />}
     </Link>
   );
 }

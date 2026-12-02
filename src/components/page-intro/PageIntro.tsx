@@ -1,31 +1,28 @@
 import Image from "next/image";
-import Link from "next/link";
-import { isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
-import { StagePill } from "@/components/inside/StagePill";
 import { Ticket, type TicketRow } from "@/components/inside/Ticket";
 import { getDictionary } from "@/i18n/dictionaries";
+import { IntroActions, type IntroAction } from "./IntroActions";
 import "@/components/inside/inside.css";
 import "./page-intro.css";
 
-type Action = { href: string; label: string };
 type Photo = { src: string; w: number; h: number; alt: string };
-
-/** A link with a query string is not prefetched: such links loop through the locale rewrite (lib/prefetchSafe.ts). */
-const noPrefetch = (href: string) => (href.includes("?") ? false : undefined);
 
 type Props = {
   id: string;
   crumbs: Crumb[];
   title: string;
   lead: string;
-  primary?: Action | ReactElement;
-  secondary?: Action;
+  primary?: IntroAction | ReactElement;
+  secondary?: IntroAction;
   fact?: ReactNode;
   /** Facts on a cream ticket at the end side: only what src/lib/site.ts states (CLAUDE.md, Truth). */
   ticket?: { title: string; rows: TicketRow[]; note?: string };
   /** AIMS's own product photograph at the end side, large and whole on a plain light surface. */
   photo?: Photo;
+  /** Any other picture at the end side, standing straight on the cream with no panel (a solution's line-up). */
+  visual?: ReactNode;
   /** A form page (contact, quote) keeps its intro short, so the form starts on the first screen
    * (client decision, 28 Nov 2026: nothing stands between a visitor and what they came to do). */
   compact?: boolean;
@@ -38,13 +35,13 @@ type Props = {
  * once on load, then everything stands (CLAUDE.md §3).
  */
 export async function PageIntro(props: Props) {
-  const { id, crumbs, title, lead, primary, secondary, fact, ticket, photo, compact } = props;
+  const { id, crumbs, title, lead, primary, secondary, fact, ticket, photo, visual, compact } = props;
   const t = await getDictionary();
   return (
     <section
       className="pi in-paper"
       data-compact={compact ? "" : undefined}
-      data-side={ticket || photo ? "" : undefined}
+      data-side={ticket || photo || visual ? "" : undefined}
       aria-labelledby={id}
       data-enter
     >
@@ -53,23 +50,7 @@ export async function PageIntro(props: Props) {
           <Breadcrumbs items={crumbs} label={t.common.breadcrumb} />
           <h1 id={id}>{title}</h1>
           <p className="pi-lead">{lead}</p>
-          {(primary || secondary) && (
-            <div className="pi-actions">
-              {primary &&
-                (isValidElement(primary) ? (
-                  primary
-                ) : (
-                  <StagePill href={primary.href} prefetch={noPrefetch(primary.href)}>
-                    {primary.label}
-                  </StagePill>
-                ))}
-              {secondary && (
-                <Link href={secondary.href} className="in-link" prefetch={noPrefetch(secondary.href)}>
-                  {secondary.label}
-                </Link>
-              )}
-            </div>
-          )}
+          <IntroActions primary={primary} secondary={secondary} />
           {fact && <p className="pi-fact">{fact}</p>}
         </div>
         {ticket && (
@@ -90,6 +71,7 @@ export async function PageIntro(props: Props) {
             </div>
           </div>
         )}
+        {visual && <div className="pi-visual">{visual}</div>}
       </div>
     </section>
   );

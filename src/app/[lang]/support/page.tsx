@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ContactLink } from "@/components/contact/ContactLink";
+import { PillArrow } from "@/components/inside/StagePill";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { SUPPORT_SECTIONS, SupportSections } from "@/components/company/SupportSections";
 import { PageHero } from "@/components/ui/PageHero";
@@ -41,21 +41,18 @@ export default async function Support() {
         ]}
         title={c.title}
         lead={c.lead}
+        // The home pair, two actions at most (owner review, 2 Dec 2026): WhatsApp and email, AIMS's published support
+        // channels. The contact page stays one step away in the closing band's secondary action.
         primary={
-          <ContactLink kind="whatsapp" href={whatsappUrl()} className="home-button">
+          <ContactLink kind="whatsapp" href={whatsappUrl()} className="in-pill">
             {c.whatsapp}
+            <PillArrow />
           </ContactLink>
         }
         secondary={
-          // The email and the contact page share the secondary slot, as published before Phase 1 (polish log).
-          <>
-            <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="home-secondary">
-              {c.email}
-            </ContactLink>
-            <Link href={href("/contact")} className="home-secondary">
-              {c.closeSecondary}
-            </Link>
-          </>
+          <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="in-link">
+            {c.email}
+          </ContactLink>
         }
       />
       <div className="ed-layout wrap">

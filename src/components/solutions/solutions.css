@@ -141,10 +141,8 @@
 }
 @media (min-width: 640px) {
   .solution-grid {
+    /* Four needs since POS left (1 Dec 2026): a clean two by two, every card the same width and, per row, height. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .solution-card:last-child {
-    grid-column: 1 / -1;
   }
   .solution-industries ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));

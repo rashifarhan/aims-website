@@ -391,9 +391,6 @@
   .sw-features-split .sw-feature-list {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sw-add > .home-button {
-    inline-size: 100%;
-  }
   .sw-card {
     gap: 1rem;
   }

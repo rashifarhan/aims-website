@@ -124,11 +124,13 @@
   color: var(--color-lime);
   transition: translate var(--duration-base) var(--ease-out);
 }
-.in-paper .in-pill {
+/* A light ground: the paper ground, or `.in-light` for a light surface that paints its own background (a white panel,
+   a legacy hero), so the pair keeps one look everywhere without the paper ground's paint (owner review, 2 Dec 2026). */
+:is(.in-paper, .in-light) .in-pill {
   background: var(--color-ticket-ink);
   color: var(--color-paper);
 }
-.in-paper .in-pill-arrow {
+:is(.in-paper, .in-light) .in-pill-arrow {
   background: var(--color-lime);
   color: var(--color-ticket-ink);
 }
@@ -172,12 +174,12 @@
 .in-link:active {
   transform: translateY(1px);
 }
-.in-paper .in-link {
+:is(.in-paper, .in-light) .in-link {
   border-color: var(--color-green-700);
   background: var(--color-paper);
   color: var(--color-green-700);
 }
-.in-paper .in-link:hover {
+:is(.in-paper, .in-light) .in-link:hover {
   background: var(--color-green-50);
 }
 
@@ -389,12 +391,12 @@ html.lenis body {
 .page-head {
   background: var(--color-page);
 }
+/* One column: the actions sit under the lead on the start side, as in every intro (owner review, 2 Dec 2026). */
 .page-head-inner {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
   padding-block: 1.25rem 1.5rem;
 }
 .page-head-copy {

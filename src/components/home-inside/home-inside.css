@@ -720,9 +720,6 @@
 .hv-tel:hover {
   text-decoration-color: currentColor;
 }
-.hv-actions .in-link {
-  min-block-size: 2.75rem;
-}
 .hv-more {
   justify-content: start !important;
 }

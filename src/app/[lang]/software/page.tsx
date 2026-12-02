@@ -85,7 +85,8 @@ export default async function SoftwareCentre() {
         // The count is the list's own (the retired ZKAccess 3.5 is left out), never a number in the copy.
         lead={fmt(c.lead, { count: items.length })}
         // The hub's own ask (Help me choose software), the same quote link as SoftwareEnquiryButton.
-        action={{ href: `${href("/quote")}?software=guidance`, label: c.primary }}
+        primary={{ href: `${href("/quote")}?software=guidance`, label: c.primary }}
+        secondary={{ href: href("/contact"), label: c.secondary }}
       />
       <Section ground="band" labelledBy="sw-centre-list" className="sw-centre">
         {/* Names the region and keeps headings in order (h1, h2, card h3s), without a second visible title. */}

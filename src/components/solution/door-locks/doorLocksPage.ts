@@ -9,6 +9,8 @@ export const DOOR_LOCKS_PAGE = defineSolutionPage({
   slug: "door-locks",
   family: "door-locks",
   hero: SOLUTION_CARDS.find((card) => card.slug === "door-locks")?.product ?? "zkteco-tl800-wi-fi-smart-digital-lock",
+  // A home smart lock and a hotel card lock beside it: the page's two doors.
+  lineup: ["tl400", "lh6000"],
   // Smart locks for homes, the glass door lock, the face lock, then two hotel card locks: an editorial pick.
   products: [
     "zkteco-tl700-fingerprint-smart-door-lock",

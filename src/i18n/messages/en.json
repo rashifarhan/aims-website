@@ -1069,6 +1069,7 @@
     "title": "ZKTeco software for attendance and access control",
     "lead": "{count} ZKTeco software platforms, supplied and set up by AIMS across the UAE. AIMS sends each installer on request, with the version that fits your terminals.",
     "primary": "Help me choose software",
+    "secondary": "Talk to AIMS first",
     "filterLabel": "Software type",
     "all": "All software",
     "types": {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
+import { StagePill } from "@/components/inside/StagePill";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { articleSolution } from "@/lib/editorial";
@@ -19,7 +20,7 @@ export async function ArticleNext({ slug }: { slug: string }) {
     ? { href: solutionPath(solution), name: t.solutions[solution].name, summary: t.solutions[solution].summary }
     : { href: "/solutions", name: c.hub, summary: c.hubSummary };
   return (
-    <section className="ed-next" aria-labelledby="article-next-title">
+    <section className="ed-next in-light" aria-labelledby="article-next-title">
       <h2 id="article-next-title" className="ed-next-title">
         {c.nextHeading}
       </h2>
@@ -33,10 +34,8 @@ export async function ArticleNext({ slug }: { slug: string }) {
           </Link>
           <p className="ed-next-summary">{target.summary}</p>
         </div>
-        <Link href={localePath(locale, "/quote")} className="home-button">
-          {c.quote}
-          <ArrowIcon width="18" height="18" className="home-action-arrow" />
-        </Link>
+        {/* The one primary pill with its arrow circle, as everywhere (owner review, 2 Dec 2026). */}
+        <StagePill href={localePath(locale, "/quote")}>{c.quote}</StagePill>
       </div>
     </section>
   );

@@ -27,10 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Design Doc 10.1 T2; Master Plan 12: five needs, industries and FAQs, on white and band grounds, then the closing band.
+ * Design Doc 10.1 T2; Master Plan 12: four needs, industries and FAQs, on white and band grounds, then the closing band.
  * The one dealt moment is the site plan, "One site, five systems" (SolutionSite; Design Doc 8 SIGNAL), after the
  * cards: they answer "what", the plan "where on my site".
- * The head is the short one (PageHead), with no stage: the five cards are the page, so they begin on the first
+ * The head is the short one (PageHead), with no stage: the four cards are the page, so they begin on the first
  * screen (client decision, 28 Nov 2026).
  */
 export default async function SolutionsHub() {
@@ -46,7 +46,8 @@ export default async function SolutionsHub() {
         ]}
         title={t.solutionsHub.title}
         lead={t.solutionsHub.lead}
-        action={{ href: localePath(locale, "/quote?need=install"), label: cta.action }}
+        primary={{ href: localePath(locale, "/quote?need=install"), label: cta.action }}
+        secondary={{ href: localePath(locale, "/contact"), label: cta.secondary }}
       />
       {/* Each card's h2 names its need; the grid itself needs no heading. */}
       <Section ground="band" id="needs" className="solution-grid-section">

@@ -1,0 +1,45 @@
+/*
+ * The solution hero's line-up (SolutionLineup.tsx; owner review, 2 Dec 2026): transparent cut-outs straight on the
+ * page's cream, no panel, border or white box. The row's width follows from the lead's height (--sl-h) and the sum of
+ * the products' shares (--sl-ratio, set inline), less the overlaps, so the lead stands exactly --sl-h tall until the
+ * column is narrower; then the whole row scales down in one line (no horizontal scroll at 320).
+ */
+.sl {
+  /* The lead's height: below every lead's own pixels (674 to 1100), so no cut-out is upscaled. */
+  --sl-h: 15rem;
+  /* How far each flanker tucks behind the lead. */
+  --sl-overlap: 0.75rem;
+  display: flex;
+  align-items: flex-end;
+  inline-size: min(100%, calc(var(--sl-h) * var(--sl-ratio) - var(--sl-flankers) * var(--sl-overlap)));
+  margin-inline: auto;
+}
+.sl-item {
+  position: relative;
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-inline-size: 0;
+}
+/* The lead in front; the flankers tuck behind it from either side. */
+.sl-item[data-lead] {
+  z-index: 1;
+}
+.sl-item:first-child:not([data-lead]) {
+  margin-inline-end: calc(-1 * var(--sl-overlap));
+}
+.sl-item:last-child:not([data-lead]) {
+  margin-inline-start: calc(-1 * var(--sl-overlap));
+}
+.sl-item img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+@media (min-width: 1024px) {
+  .sl {
+    /* Tall enough to answer the copy, short enough that the next section starts on the first screen. */
+    --sl-h: min(27rem, calc(100svh - 16rem));
+    --sl-overlap: 1.5rem;
+  }
+}

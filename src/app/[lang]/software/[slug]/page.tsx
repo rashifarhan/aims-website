@@ -14,7 +14,7 @@ import { ClosePanel } from "@/components/ui/ClosePanel";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
 import Link from "next/link";
 import { PageIntro } from "@/components/page-intro/PageIntro";
-import { SOLUTION_STAGES, type ProductStage } from "@/components/products-inside/stages";
+import { SOFTWARE_STAGE, type ProductStage } from "@/components/products-inside/stages";
 import { SoftwareInside } from "@/components/software-inside/SoftwareInside";
 import { fmt } from "@/i18n/format";
 import "@/components/software/software.css";
@@ -55,7 +55,7 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
         productSlug: slug,
         image: { src: software.image.src, w: software.image.width, h: software.image.height },
       }
-    : SOLUTION_STAGES["time-attendance"];
+    : SOFTWARE_STAGE;
   const addToQuote = (
     <AddSoftwareToQuote slug={slug} name={software.name} quoteHref={href("/quote")} labels={addLabels} />
   );

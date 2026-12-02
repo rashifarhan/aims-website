@@ -2,12 +2,13 @@ import { isValidElement, type CSSProperties, type ReactElement, type ReactNode }
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
-import { ArrowIcon } from "@/components/icons";
+import { StagePill } from "@/components/inside/StagePill";
 import { HeroScene, type SceneName } from "./HeroScene";
 import { HeroSignature } from "./HeroSignature";
 import { Magnetic } from "./Magnetic";
 import { getDictionary } from "@/i18n/dictionaries";
 import "@/components/motion/entrance.css";
+import "@/components/inside/inside.css";
 
 type Action = { href: string; label: string };
 type Photo = { src: string; alt: string; width: number; height: number };
@@ -57,15 +58,16 @@ export async function PageHero(props: Props) {
       )}
       {(props.primary || props.secondary) && (
         <div className="page-hero-actions hero-enter">
-          {props.primary && renderAction(props.primary, "home-button")}
-          {props.secondary && renderAction(props.secondary, "home-secondary")}
+          {props.primary && renderAction(props.primary, true)}
+          {props.secondary && renderAction(props.secondary, false)}
         </div>
       )}
       {fact && <p className="page-hero-fact hero-enter">{fact}</p>}
     </div>
   );
   return (
-    <section className={`page-hero page-hero-${variant} aims-hero`} aria-labelledby={id} data-enter>
+    // `in-paper` sets the light ground's action colours (inside.css): the hero's own cream background still wins.
+    <section className={`page-hero page-hero-${variant} aims-hero in-paper`} aria-labelledby={id} data-enter>
       <HeroSignature variant={variant} />
       {/* One in-flow .wrap, the content line every section shares (layout-v4.md 2, SR-6). */}
       <div className="wrap">
@@ -112,21 +114,19 @@ export async function PageHero(props: Props) {
   );
 }
 
-function renderAction(action: Action | ReactElement, className: string) {
+/** The home hero's pair (owner review, 2 Dec 2026: one pattern everywhere): the arrow-circle pill, then the outline pill. */
+function renderAction(action: Action | ReactElement, primary: boolean) {
   if (isValidElement(action)) return action;
-  if (className !== "home-button")
+  if (!primary)
     return (
-      <Link href={action.href} className={className}>
+      <Link href={action.href} className="in-link">
         {action.label}
       </Link>
     );
   // The primary leans toward a fine pointer, as on the home hero (premium pass, client decision 7).
   return (
     <Magnetic className="page-hero-primary">
-      <Link href={action.href} className={className}>
-        {action.label}
-        <ArrowIcon width="18" height="18" className="home-action-arrow rtl:-scale-x-100" />
-      </Link>
+      <StagePill href={action.href}>{action.label}</StagePill>
     </Magnetic>
   );
 }

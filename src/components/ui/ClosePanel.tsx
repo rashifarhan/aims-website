@@ -1,9 +1,10 @@
 import { isValidElement, type ReactElement } from "react";
 import Link from "next/link";
-import { ArrowIcon } from "@/components/icons";
+import { StagePill } from "@/components/inside/StagePill";
 import { Magnetic } from "./Magnetic";
 import { Section } from "./Section";
 import { Ridges } from "./Ridges";
+import "@/components/inside/inside.css";
 
 type Action = { href: string; label: string };
 
@@ -13,7 +14,8 @@ type Action = { href: string; label: string };
  * centred over the ridge motif, with the inverted signature button, so the page's last ask reads as its most
  * important. The action is a link, or a ready element when it does more than navigate (software's add-to-quote
  * button). Every page that closes with an ask uses this band, the solution and location pages included (client
- * request, 25 Nov 2026: their small mint panel read as a weaker, different ending).
+ * request, 25 Nov 2026: their small mint panel read as a weaker, different ending). Its two actions are the home
+ * page's pair, the pill with the arrow circle and the outline pill, as on the home close (owner review, 2 Dec 2026).
  */
 export function ClosePanel({
   id,
@@ -41,14 +43,11 @@ export function ClosePanel({
           action
         ) : (
           <Magnetic>
-            <Link href={action.href} className="home-button">
-              {action.label}
-              <ArrowIcon width="18" height="18" className="home-action-arrow rtl:-scale-x-100" />
-            </Link>
+            <StagePill href={action.href}>{action.label}</StagePill>
           </Magnetic>
         )}
         {secondary && (
-          <Link href={secondary.href} className="home-secondary">
+          <Link href={secondary.href} className="in-link">
             {secondary.label}
           </Link>
         )}

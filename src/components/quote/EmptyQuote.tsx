@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { StagePill } from "@/components/inside/StagePill";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { DescribeItem } from "./DescribeItem";
 
@@ -8,11 +8,12 @@ import { DescribeItem } from "./DescribeItem";
  */
 export function EmptyQuote({ t, productsHref }: { t: Dictionary["quote"]; productsHref: string }) {
   return (
-    <div className="ui-panel mt-8">
+    // `in-light`: the white panel takes the light ground's pill (inside.css), the one primary of every page.
+    <div className="ui-panel in-light mt-8">
       <p className="text-lg font-semibold text-ink">{t.empty}</p>
-      <Link href={productsHref} className="home-button mt-4">
+      <StagePill href={productsHref} className="mt-4">
         {t.browse}
-      </Link>
+      </StagePill>
       <div className="mt-6 border-t border-line pt-2">
         <DescribeItem t={t} productsHref={productsHref} />
       </div>
