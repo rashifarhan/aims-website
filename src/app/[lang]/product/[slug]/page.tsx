@@ -4,20 +4,25 @@ import { AddToQuote } from "@/components/catalogue/AddToQuote";
 import { JsonLd } from "@/components/JsonLd";
 import { ConnectsDiagram } from "@/components/product/ConnectsDiagram";
 import { FittedWith } from "@/components/product/FittedWith";
-import { ProductDetails } from "@/components/product/ProductDetails";
+import { ProductOverview } from "@/components/product/ProductOverview";
 import { ProductSummary } from "@/components/product/ProductSummary";
+import { SimilarModels } from "@/components/product/SimilarModels";
 import { SpecsSection } from "@/components/product/SpecsSection";
 import { connections, MIN_CONNECTS_NODES, nodeCount } from "@/components/product/connects";
 import { englishData } from "@/components/product/englishData";
 import { productGrounds } from "@/components/product/grounds";
 import "@/components/catalogue/catalogue.css";
 import "@/components/product/product.css";
+import { cardLabels } from "@/components/catalogue/cardLabels";
 import { ClosePanel } from "@/components/ui/ClosePanel";
+import { toCard } from "@/content/cards";
+import { similarModels } from "@/content/similar";
 import { fittedWith, productBySlug, products, uniqueName } from "@/content/catalogue";
 import type { FamilySlug } from "@/content/taxonomy";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
+import { MAX_COMPARE } from "@/lib/filters";
 import { absoluteUrl, alternates, fitTitle } from "@/lib/seo";
 
 /** Every live product gets a page from this template (review decision 6). */
@@ -65,6 +70,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   const hasConnects = nodeCount(links) >= MIN_CONNECTS_NODES;
   const fitted = fittedWith(p);
   const grounds = productGrounds({ connects: hasConnects, fitted: fitted.length > 0 });
+  const similar = similarModels(p, products()).map(toCard);
+  // The compare page takes MAX_COMPARE products: this one and the closest of the similar models.
+  const compareItems = [p.slug, ...similar.slice(0, MAX_COMPARE - 1).map((c) => c.slug)].join(",");
+  const typeLabels = t.catalogue.types as Record<string, string>;
 
   return (
     // pb-20 below 1024px keeps the last section clear of the sticky purchase bar (audit T3).
@@ -98,6 +107,12 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         note={t.product.fittedWithNote}
         href={href}
         addLabels={addLabels}
+        addAllLabels={{
+          addAll: t.product.addAll,
+          addedAllOne: t.product.addedAllOne,
+          addedAll: t.product.addedAll,
+          allOnList: t.product.allOnList,
+        }}
         data={data}
         ground={grounds.fitted}
       />
@@ -116,11 +131,23 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         moment={!hasConnects}
       />
 
-      <ProductDetails
+      <ProductOverview
         p={p}
-        compareHref={href(`/products/${p.family}?cmp=${p.slug}`)}
-        t={t.product}
+        t={{ overview: t.product.overview, features: t.product.features }}
         data={data}
+        ground={grounds.details}
+      />
+
+      <SimilarModels
+        cards={similar}
+        heading={t.product.similar}
+        compare={{
+          href: href(`/products/compare?items=${compareItems}&from=${encodeURIComponent(href(`/products/${family}`))}`),
+          label: t.product.compareThese,
+        }}
+        productHref={(slug) => href(`/product/${slug}`)}
+        subtitle={(c) => (c.types[0] ? typeLabels[c.types[0]] : undefined) ?? familyName}
+        labels={cardLabels(t.catalogue)}
         ground={grounds.details}
       />
 

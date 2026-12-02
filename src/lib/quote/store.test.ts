@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_QUOTE, MAX_QTY, QUOTE_TTL_MS, parseStored, quoteReducer, type QuoteAction } from "./store";
+import { EMPTY_QUOTE, MAX_QTY, QUOTE_TTL_MS, notOnList, parseStored, quoteReducer, type QuoteAction } from "./store";
 
 const run = (...actions: QuoteAction[]) => actions.reduce((s, a) => quoteReducer(s, a, 1000), EMPTY_QUOTE);
 
@@ -62,5 +62,20 @@ describe("stored quote", () => {
   it("treats corrupt or foreign data as empty", () => {
     expect(parseStored("{not json", 0)).toEqual(EMPTY_QUOTE);
     expect(parseStored(JSON.stringify({ v: 2, lines: [] }), 0)).toEqual(EMPTY_QUOTE);
+  });
+});
+
+describe("notOnList", () => {
+  it("keeps only the products not on the list yet, in the set's order", () => {
+    const lines = run(
+      { type: "add", slug: "al-m280", qty: 3 },
+      { type: "addCustom", id: "x", text: "id-card-thin", qty: 1 },
+    ).lines;
+    expect(notOnList(lines, ["al-m280", "alf-b21-exit-button", "id-card-thin"])).toEqual([
+      "alf-b21-exit-button",
+      "id-card-thin",
+    ]);
+    expect(notOnList([], ["a", "b"])).toEqual(["a", "b"]);
+    expect(notOnList(run({ type: "add", slug: "a", qty: 1 }).lines, ["a"])).toEqual([]);
   });
 });

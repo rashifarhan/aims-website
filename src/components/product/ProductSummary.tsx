@@ -8,6 +8,7 @@ import { fmt } from "@/i18n/format";
 import { absoluteUrl } from "@/lib/seo";
 import type { DataAttrs } from "./englishData";
 import { KeySpecs } from "./KeySpecs";
+import { ProductAssurance } from "./ProductAssurance";
 import { ModelChip } from "./ModelChip";
 import { ProductPurchase } from "./ProductPurchase";
 import "@/components/motion/entrance.css";
@@ -25,9 +26,10 @@ type Props = {
 
 /**
  * The T5 hero (Design Doc 10, T5; taste sections.md "Every product page"): AIMS's own photograph big and
- * whole on a lit ground, no box, beside the name, model code, lead, key specs and two actions (quantity +
- * Add to quote, Ask on WhatsApp; CLAUDE.md §2 "at most two actions"). The datasheet, compare link and
- * install note sit lower on the page. It enters once on load and then stands (ui/sections.css .hero-enter).
+ * whole on a plain paper panel, beside the name, model code, lead, key specs and two actions (Add to quote, Ask on
+ * WhatsApp; "at most two actions"). Under them one quiet row of text links (full specs, datasheet, compare) and the
+ * buying facts (ProductAssurance; owner review, 2 Dec 2026). It enters once on load and then stands
+ * (ui/sections.css .hero-enter).
  */
 export function ProductSummary({ p, name, familyName, crumbs, href, addLabels, t, data }: Props) {
   const image = p.images[0];
@@ -86,12 +88,30 @@ export function ProductSummary({ p, name, familyName, crumbs, href, addLabels, t
               <ProductPurchase
                 slug={p.slug}
                 name={p.name}
-                model={p.model}
-                quoteHref={href("/quote")}
                 whatsappMessage={fmt(t.product.whatsappText, {
                   name: `${p.name} (${absoluteUrl(`/product/${p.slug}`)})`,
                 })}
-                labels={{ ...addLabels, viewQuote: t.catalogue.viewQuote, askWhatsapp: t.product.askWhatsapp }}
+                labels={{ ...addLabels, askWhatsapp: t.product.askWhatsapp }}
+              />
+              <ProductAssurance
+                p={p}
+                hrefs={{
+                  compare: href(`/products/${p.family}?cmp=${p.slug}`),
+                  warranty: `${href("/support")}#warranty`,
+                  install: href("/quote?need=install"),
+                }}
+                t={{
+                  fullSpecs: t.product.fullSpecs,
+                  datasheet: t.product.datasheet,
+                  datasheetNote: t.product.datasheetNote,
+                  compareSimilar: t.product.compareSimilar,
+                  linksLabel: t.product.linksLabel,
+                  trustLabel: t.product.trustLabel,
+                  partner: t.common.partnerConfirmed,
+                  warrantyLine: t.product.warrantyLine,
+                  installLine: t.product.installLine,
+                  needInstall: t.product.needInstall,
+                }}
               />
             </div>
           </div>

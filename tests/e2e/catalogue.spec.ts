@@ -38,11 +38,13 @@ test.describe("installer journey (AT-01, catalogue part)", () => {
     test.skip(isMobile, "header search is desktop; mobile covered by compare task");
     await page.goto("/product/f18", { waitUntil: "load" });
 
-    const qty = page.getByRole("textbox", { name: "Quantity", exact: true }).first();
+    // The product page shows the stepper only once the product is on the list (owner review, 2 Dec 2026).
+    const hero = page.locator(".product-hero");
+    await hero.getByRole("button", { name: "Add to quote" }).click();
+    const qty = hero.getByRole("textbox", { name: /^Quantity/ });
     await qty.fill("12");
     await qty.press("Enter");
-    await page.getByRole("button", { name: "Add to quote" }).first().click();
-    await expect(page.getByRole("status").filter({ hasText: "On your list" })).toContainText("× 12");
+    await expect(qty).toHaveValue("12");
 
     const fitted = page.getByRole("region", { name: "Often fitted with" });
     const lockItem = fitted.getByRole("listitem").filter({ hasText: "AL M280" });
@@ -347,14 +349,18 @@ test.describe("quick picks", () => {
 });
 
 test.describe("categories", () => {
-  test("picking a category filters the list in place and offers its types", async ({ page }) => {
+  // Owner review, 2 Dec 2026: the families are a headed row of link cards ("Product families"), "All products" first
+  // and current by default; on the hub a card filters in place and its link carries the same ?family= state.
+  test("picking a family card filters the list in place and offers its types", async ({ page }) => {
     await page.goto("/products", { waitUntil: "load" });
-    const picker = page.getByRole("navigation", { name: "Product categories" });
-    const entry = picker.getByRole("button", { name: /Entrance & parking/ });
-    // A click before hydration does nothing; click again only while it is still unpressed (a second click unpicks).
+    const picker = page.getByRole("navigation", { name: "Product families" });
+    await expect(picker.getByRole("link", { name: /All products/ })).toHaveAttribute("aria-current", "true");
+    const entry = picker.getByRole("link", { name: /Entrance & parking/ });
+    await expect(entry).toHaveAttribute("href", "/products?family=entrance-control");
+    // A click before hydration follows the link to the same filtered URL; either way the card ends current.
     await expect(async () => {
-      if ((await entry.getAttribute("aria-pressed")) !== "true") await entry.click({ timeout: 1000 });
-      await expect(entry).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+      if ((await entry.getAttribute("aria-current")) !== "true") await entry.click({ timeout: 1000 });
+      await expect(entry).toHaveAttribute("aria-current", "true", { timeout: 1000 });
     }).toPass();
     await expect(page).toHaveURL(/family=entrance-control/);
     await expect(page).toHaveURL(/\/products\?/);
@@ -366,20 +372,22 @@ test.describe("categories", () => {
     await expect(page).toHaveURL(/type=parking/);
     await expect(page.getByRole("article")).toHaveCount(7);
 
-    await picker.getByRole("button", { name: /All products/ }).click();
+    await picker.getByRole("link", { name: /All products/ }).click();
     await expect(page).not.toHaveURL(/family=/);
     await expect(page.locator("#results-heading")).toHaveText("All products");
   });
 
-  test("a family page opens on a calm header: breadcrumb, h1, count and family tabs", async ({ page }) => {
+  test("a family page opens on a calm header: breadcrumb, h1, count and the family cards", async ({ page }) => {
     await page.goto("/products/door-locks", { waitUntil: "load" });
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Smart & hotel locks");
     await expect(
       page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "All products" }),
     ).toBeVisible();
+    // The cards carry their model count beside the name, so the current one contains the name.
     const tabs = page.getByRole("navigation", { name: "Product families" });
-    await expect(tabs.locator('a[aria-current="page"]')).toHaveText("Smart & hotel locks");
-    await expect(tabs.getByRole("link", { name: "Accessories" })).toHaveAttribute("href", "/products/door-hardware");
+    await expect(tabs.locator('a[aria-current="page"]')).toContainText("Smart & hotel locks");
+    await expect(tabs.getByRole("link", { name: /^Accessories/ })).toHaveAttribute("href", "/products/door-hardware");
+    await expect(tabs.getByRole("link", { name: /^All products/ })).toHaveAttribute("href", "/products");
     // The home hero's treatments stay on the home page (owner feedback, 1 Dec 2026): no giant word, no flood stage.
     await expect(page.locator("main .giant-word, main .fam-frame, main .flood")).toHaveCount(0);
     await expect(page.getByRole("searchbox").first()).toBeVisible();

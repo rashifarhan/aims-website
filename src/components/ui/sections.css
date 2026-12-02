@@ -213,16 +213,14 @@ main > .section-band:last-child {
 }
 /* ---------- Page hero (ui/PageHero.tsx): one hero for every family (Design Doc 9-10) ---------- */
 .page-hero {
-  /* The hero is its own stacking context on an opaque white ground with the green light at its top (AIMS's hero
-     signature, client decision, 24 Nov 2026): the ridge motif (ui/ridges.css) sits on that ground and the
-     product photograph multiplies onto both, so the rings pass behind the product with no white box around it. */
+  /* The hero is its own stacking context on the opaque page ground (direction 3: plain chalk, no glow; owner review,
+     2 Dec 2026): the ridge motif (ui/ridges.css) sits on that ground and the product photograph multiplies onto
+     both, so the rings pass behind the product with no white box around it. */
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding-block: 1.5rem var(--section-space);
-  background:
-    var(--gradient-hero-glow) no-repeat,
-    var(--color-page);
+  background: var(--color-page);
 }
 .page-hero-compact {
   padding-block-end: 2.5rem;

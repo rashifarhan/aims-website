@@ -18,14 +18,16 @@ export function KeySpecs({ tiles, heading, data }: { tiles: SpecRow[]; heading: 
       <dl className="grid grid-cols-2 gap-x-6">
         {tiles.map((f) => (
           // English data keeps "3000 Templates" in order on Arabic pages and still lines up with the
-          // page's start edge (G4; rtl:text-end resolves to the right inside the LTR tile).
+          // page's start edge (G4; rtl:text-end resolves to the right inside the LTR tile). The value shows above
+          // its label while the label stays first in the DOM; a top-packed grid (not a reversed flex column, which
+          // packs at the bottom) starts every fact at the top of its row beside a two-line neighbour (owner, 2 Dec).
           <div
             key={f.label}
             {...data}
-            className="flex min-w-0 flex-col-reverse border-t border-line py-3 wrap-anywhere rtl:text-end"
+            className="grid min-w-0 content-start border-t border-line py-3 wrap-anywhere rtl:text-end"
           >
-            <dt className="mt-1 text-caption text-ink-600">{f.label}</dt>
-            <dd className="text-lg leading-snug font-semibold text-ink tabular-nums">{f.value}</dd>
+            <dt className="row-start-2 mt-1 text-caption text-ink-600">{f.label}</dt>
+            <dd className="row-start-1 text-lg leading-snug font-semibold text-ink tabular-nums">{f.value}</dd>
           </div>
         ))}
       </dl>

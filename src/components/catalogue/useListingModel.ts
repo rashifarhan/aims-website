@@ -31,7 +31,10 @@ export function useListingModel({
   hrefs,
   urlState,
   preset,
-}: ListingProps & { urlState: FilterState; preset?: Partial<QuoteContext> }) {
+}: Pick<ListingProps, "cards" | "family" | "t" | "familyNames" | "hrefs"> & {
+  urlState: FilterState;
+  preset?: Partial<QuoteContext>;
+}) {
   const { state, update } = useListingState(urlState, family, preset);
 
   const effective = useMemo<FilterState>(() => (family ? { ...state, family } : state), [state, family]);
@@ -68,6 +71,7 @@ export function useListingModel({
   const typeTotal = applyFilters(cards, { ...effective, type: [] }, order).length;
   const onType = (value: string | undefined) =>
     update({ type: value ? [value as FilterState["type"][number]] : [], page: 1 });
+
   const onFamily = (value: FamilySlug | undefined) => update({ family: value, type: [], page: 1 });
 
   const onToggle = (groupId: string, value: string) => {

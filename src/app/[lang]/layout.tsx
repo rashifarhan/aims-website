@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff", // --color-page, the white page (client decision, 24 Nov 2026)
+  themeColor: "#ffffff", // --color-paper: the white header the browser bar meets at the top of every page
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {

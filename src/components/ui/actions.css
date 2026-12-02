@@ -279,7 +279,7 @@
     /* Hover darkens like the green button's green-800 layer; mixed from tokens, no new raw colour. */
     background: color-mix(in srgb, var(--color-whatsapp) 82%, var(--color-ink));
   }
-  /* Outline form where another action is the primary one (quote summary: "Send enquiry" leads). */
+  /* Outline form where another action is the primary one (quote summary: "Send by email" leads). */
   .home-button-outline.home-button-whatsapp,
   .home-button-outline.home-button-whatsapp:hover {
     border-color: var(--color-whatsapp);

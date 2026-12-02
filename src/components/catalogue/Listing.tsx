@@ -24,9 +24,10 @@ import { FilterSheet } from "./FilterSheet";
 import { ListingSearch } from "./ListingSearch";
 import { AppliedFilters } from "./AppliedFilters";
 import { CantFindPanel } from "./CantFindPanel";
-import { CategoryPicker, type PickerItem } from "./CategoryPicker";
+import { FamilyCards, type FamilyCardItem } from "./FamilyCards";
 import { SelectionHead } from "./SelectionHead";
-import { cardLabels, ResultsGrid } from "./ResultsGrid";
+import { cardLabels } from "./cardLabels";
+import { ResultsGrid } from "./ResultsGrid";
 import { useListingModel } from "./useListingModel";
 import { Pagination } from "./Pagination";
 import { QuickPicks } from "./QuickPicks";
@@ -39,12 +40,12 @@ export type ListingProps = {
   t: Dictionary["catalogue"];
   familyNames: Record<string, string>;
   hrefs: { listing: string; product: string; compare: string; quote: string; solutions: string; showroom: string };
-  /** The hub's heading block (breadcrumb, h1, lead), rendered by the server beside the search. */
-  intro?: ReactNode;
-  /** The hub's category picker. */
-  picker?: { label: string; all: { name: string; count: string }; items: PickerItem[] };
-  /** A panel beside "Can't find your model?" (the install note). */
-  aside?: ReactNode;
+  /** The heading block (breadcrumb, h1, lead), rendered by the server beside the search. */
+  intro: ReactNode;
+  /** The "Product families" row; each item's href is its family page. */
+  families: { heading: string; all: { name: string; count: string; href: string }; items: FamilyCardItem[] };
+  /** The installation note in the closing band. */
+  install: { title: string; body: string; action: string; href: string };
 };
 
 /** Reads the URL. Rendered inside <Suspense>; the fallback is the unfiltered list. */
@@ -72,8 +73,8 @@ export function ListingView({
   urlState = EMPTY,
   preset,
   intro,
-  picker,
-  aside,
+  families,
+  install,
 }: ListingProps & { urlState?: FilterState; preset?: Partial<QuoteContext> }) {
   const {
     state,
@@ -110,128 +111,132 @@ export function ListingView({
   const typeLabels = t.types as Record<string, string>;
   const subtitle = (c: Card) => (c.types[0] ? typeLabels[c.types[0]] : familyNames[c.family]) ?? "";
 
-  const pickerHas = !family && picker;
-  const chosen = effective.family;
-  const sel = (
-    <SelectionHead
-      title={chosen ? (familyNames[chosen] ?? t.allTitle) : t.allTitle}
-      titleHidden={Boolean(family)}
-      link={
-        pickerHas && chosen
-          ? { href: `${hrefs.listing}/${chosen}`, label: fmt(t.familyPage, { name: familyNames[chosen] ?? "" }) }
-          : undefined
-      }
-      types={{
-        label: t.facets.type,
-        all: { label: t.allTypes, count: typeTotal, pressed: !state.type.length },
-        chips: typeChips,
-      }}
-      onType={onType}
-    >
-      {!chosen && <QuickPicks label={t.quickPicks} picks={picks} onPick={onPick} />}
-    </SelectionHead>
-  );
+  // The URL schema only accepts the five family slugs (filters.ts); it types them as plain strings.
+  const chosen = effective.family as FamilySlug | undefined;
+  // On the hub a family card filters in place; its link carries the same state, so a new tab shows the same list.
+  const familyHref = (f: FamilySlug | undefined) =>
+    `${hrefs.listing}${serializeFilters({ ...state, family: f, type: [], page: 1 })}`;
 
   return (
     <div className={compareItems.length ? "pb-28" : ""}>
-      <div className="lst-head">
-        {intro ?? sel}
-        <ListingSearch
-          value={state.q}
-          onChange={(q) => update({ q })}
-          label={t.searchLabel}
-          placeholder={t.searchPlaceholder}
-        />
-      </div>
-
-      {pickerHas && (
-        <CategoryPicker
-          label={picker.label}
-          all={picker.all}
-          items={picker.items}
-          selected={state.family as FamilySlug | undefined}
-          onSelect={onFamily}
-        />
-      )}
-
-      <div className="lst-grid">
-        <FacetRail groups={groups} onToggle={onToggle} label={t.filters} trayOpen={compareItems.length > 0} />
-
-        <section aria-labelledby="results-heading" className="lst-results">
-          {intro && sel}
-
-          <ResultsBar
-            count={results.length}
-            countText={countLabel(results.length, t.resultsOne, t.resultsCount)}
-            cause={serializeFilters({ ...effective, q: "", cmp: [], page: 1, sort: "relevance" })}
-            filtersLabel={filterCount ? fmt(t.filtersCount, { count: filterCount }) : t.filters}
-            onOpenFilters={() => sheet.current?.showModal()}
-            sort={{
-              label: t.sortLabel,
-              value: state.sort,
-              options: SORT_KEYS.map((k) => ({ value: k, label: t.sort[k] })),
-              onChange: (v) => onSort(v as SortKey),
-            }}
+      <div className="wrap">
+        <div className="lst-head">
+          {intro}
+          <ListingSearch
+            value={state.q}
+            onChange={(q) => update({ q })}
+            label={t.searchLabel}
+            placeholder={t.searchPlaceholder}
           />
+        </div>
+        {/* "Popular" belongs to the search: one row of small presets right under the head, never mistaken for the
+            family cards below it. */}
+        {!chosen && <QuickPicks label={t.quickPicks} picks={picks} onPick={onPick} />}
 
-          {filterCount > 0 && (
-            <AppliedFilters
-              groups={groups}
-              onToggle={onToggle}
-              onClear={clearFilters}
-              labels={{ clearFilters: t.clearFilters, clearAll: t.clearAll }}
-            />
-          )}
+        <FamilyCards
+          heading={families.heading}
+          mode={family ? "page" : "filter"}
+          selected={chosen}
+          onSelect={onFamily}
+          all={family ? families.all : { ...families.all, href: familyHref(undefined) }}
+          items={family ? families.items : families.items.map((f) => ({ ...f, href: familyHref(f.slug) }))}
+        />
 
-          {results.length > 0 ? (
-            <ResultsGrid
-              results={pageResults}
-              productHref={hrefs.product}
-              preset={preset}
-              subtitle={subtitle}
-              labels={cardLabels(t)}
-              familyLabel={chosen ? undefined : (c) => familyNames[c.family]}
-              compare={(c) => ({
-                checked: state.cmp.includes(c.slug),
-                disabled: !state.cmp.includes(c.slug) && state.cmp.length >= MAX_COMPARE,
-                onToggle: () => update({ cmp: toggle(state.cmp, c.slug) }),
-              })}
+        <div className="lst-grid">
+          <FacetRail groups={groups} onToggle={onToggle} label={t.filters} trayOpen={compareItems.length > 0} />
+
+          <section aria-labelledby="results-heading" className="lst-results">
+            {/* The h1 and the current family card already name the list, so the results heading is kept for screen
+                readers and pagination's focus; a family picked on the hub shows its name and its own page link. */}
+            <SelectionHead
+              title={chosen ? (familyNames[chosen] ?? t.allTitle) : t.allTitle}
+              titleHidden={Boolean(family) || !chosen}
+              link={
+                !family && chosen
+                  ? {
+                      href: `${hrefs.listing}/${chosen}`,
+                      label: fmt(t.familyPage, { name: familyNames[chosen] ?? "" }),
+                    }
+                  : undefined
+              }
+              types={{
+                label: t.facets.type,
+                all: { label: t.allTypes, count: typeTotal, pressed: !state.type.length },
+                chips: typeChips,
+              }}
+              onType={onType}
             />
-          ) : (
-            <EmptyResults
-              q={state.q}
-              hasFilters={filterCount > 0}
-              asked={asked}
-              quoteHref={hrefs.quote}
-              t={t}
-              onClearSearch={() => update({ q: "" })}
-              onClearFilters={clearFilters}
-              closest={closest}
-              relax={relax}
-              onAsk={() => {
-                dispatchQuote({ type: "addCustom", id: `ask-${Date.now()}`, text: state.q, qty: 1, preset });
-                setAsked(state.q);
+
+            <ResultsBar
+              count={results.length}
+              countText={countLabel(results.length, t.resultsOne, t.resultsCount)}
+              cause={serializeFilters({ ...effective, q: "", cmp: [], page: 1, sort: "relevance" })}
+              filtersLabel={filterCount ? fmt(t.filtersCount, { count: filterCount }) : t.filters}
+              onOpenFilters={() => sheet.current?.showModal()}
+              sort={{
+                label: t.sortLabel,
+                value: state.sort,
+                options: SORT_KEYS.map((k) => ({ value: k, label: t.sort[k] })),
+                onChange: (v) => onSort(v as SortKey),
               }}
             />
-          )}
 
-          <Pagination
-            page={paged.page}
-            pageCount={paged.pageCount}
-            from={paged.from}
-            to={paged.to}
-            total={results.length}
-            hrefFor={hrefForPage}
-            onGo={onGoToPage}
-            labels={{ nav: t.pagination, showing: t.showing, prev: t.prevPage, next: t.nextPage, pageN: t.pageN }}
-          />
-        </section>
+            {filterCount > 0 && (
+              <AppliedFilters
+                groups={groups}
+                onToggle={onToggle}
+                onClear={clearFilters}
+                labels={{ clearFilters: t.clearFilters, clearAll: t.clearAll }}
+              />
+            )}
+
+            {results.length > 0 ? (
+              <ResultsGrid
+                results={pageResults}
+                productHref={hrefs.product}
+                preset={preset}
+                subtitle={subtitle}
+                labels={cardLabels(t)}
+                familyLabel={chosen ? undefined : (c) => familyNames[c.family]}
+                compare={(c) => ({
+                  checked: state.cmp.includes(c.slug),
+                  disabled: !state.cmp.includes(c.slug) && state.cmp.length >= MAX_COMPARE,
+                  onToggle: () => update({ cmp: toggle(state.cmp, c.slug) }),
+                })}
+              />
+            ) : (
+              <EmptyResults
+                q={state.q}
+                hasFilters={filterCount > 0}
+                asked={asked}
+                quoteHref={hrefs.quote}
+                t={t}
+                onClearSearch={() => update({ q: "" })}
+                onClearFilters={clearFilters}
+                closest={closest}
+                relax={relax}
+                onAsk={() => {
+                  dispatchQuote({ type: "addCustom", id: `ask-${Date.now()}`, text: state.q, qty: 1, preset });
+                  setAsked(state.q);
+                }}
+              />
+            )}
+
+            <Pagination
+              page={paged.page}
+              pageCount={paged.pageCount}
+              from={paged.from}
+              to={paged.to}
+              total={results.length}
+              hrefFor={hrefForPage}
+              onGo={onGoToPage}
+              labels={{ nav: t.pagination, showing: t.showing, prev: t.prevPage, next: t.nextPage, pageN: t.pageN }}
+            />
+          </section>
+        </div>
       </div>
 
-      <div className="lst-helps">
-        <CantFindPanel initial={state.q} preset={preset} hrefs={hrefs} t={t} />
-        {aside}
-      </div>
+      <CantFindPanel initial={state.q} preset={preset} hrefs={hrefs} t={t} install={install} />
 
       <FilterSheet
         sheetRef={sheet}

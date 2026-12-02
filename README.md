@@ -54,6 +54,41 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### Owner review, 2 Dec 2026 (Direction 3: listing and product pages)
+
+Thirteen owner notes were audited against the built pages; eleven were real and are
+fixed, two were not present.
+
+- **One chalk ground.** `--color-page` is now chalk (`#f1efe8`), so the body, page heroes and the `section-paper` /
+  `section-band` grounds read as one surface; white is kept for cards, the header and inputs. Two grounds in a row
+  collapse their shared padding. The hero glow is gone (D3: no glows on grounds; over chalk it also dropped ink-400
+  to 4.38:1). Measured on chalk: ink 16.09, ink-700 11.85, ink-600 6.74, ink-400 4.51, green-700 5.27:1.
+- **Family cards row.** The hub's tall toggle tiles and the family pages' pill tabs are one headed row of link cards
+  ("Product families"), "All products" first and selected when no family is chosen. On the hub a card filters in
+  place (`?family=`); on a family page it links to that family. Phones scroll the row sideways.
+- **Tighter listing head.** Smaller gaps above the grid; the popular searches sit on their own row under the head.
+  The first product row now starts about 605 px down on the hub (was 880) and 517 px on a family page (was 563).
+- **"Can't find your model?"** is a full-width night closing band with the request form, WhatsApp and call, and the
+  installation note as a glass panel linking to `/quote?need=install`. Lime links on the night ground (about 7.5:1).
+- **Product purchase area.** Add to quote shows no stepper until the product is on the list; after adding, focus
+  moves to "+". Under it: full specs, datasheet and compare links, then a trust line (ZKTeco partner, behind
+  `ZKTECO_AUTHORIZATION_CONFIRMED`; warranty, ZKTeco brand only; "Need it installed?" to `/quote?need=install`). The
+  separate Downloads column is gone.
+- **Overview** is full width; the product's feature list becomes a two-column checklist (`src/content/overview.ts`
+  picks it without relabelling lists that sit under other headings).
+- **Similar models** (same family, up to four, `src/content/similar.ts`) with "Compare these", which opens the compare
+  page with this product and the first two similar ones (the compare page holds three).
+- **"Add all to quote"** on "Often fitted with" adds only what isn't on the list yet and says how many it added.
+- **Key facts** are top-aligned: each value sits on the first grid row, so a two-line label no longer pushes its
+  value down.
+- **Not present:** no "Request a quote" button sat in the listing heads (the foot's "Review quote request" moved into
+  the closing band as a text link). The filter rail already takes the wheel: Lenis only runs on the home page and is
+  torn down on client navigation, so its config is unchanged; `tests/e2e/nested-scroll.spec.ts` guards it.
+
+Specs changed for the new UI: `product.spec.ts`, `catalogue.spec.ts`, `short-phone.spec.ts`; new
+`nested-scroll.spec.ts`. They were written during the owner's review, when e2e runs were paused, and have not been
+run yet. Arabic strings added here are drafts.
+
 ### Real-site wording and direct contact (owner, 2 Dec 2026)
 
 The owner asked for the site to read as AIMS's own website, not a demo, using AIMS's existing wording and facts only

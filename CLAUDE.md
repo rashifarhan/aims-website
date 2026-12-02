@@ -57,8 +57,9 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
 - **Lime** `--color-signal #a6d65a`: the one accent. Small doses only, and only on dark grounds (access, pos, night,
   parts): the wordmark dot, step numbers, the active counter, the dot inside the primary button. Never on chalk, and
   on the time green only at display size (the 64px step numbers: 3.6:1, which passes for large text).
-- On the home page floods and chalk alternate; never two identical grounds touching. Inner pages stay on chalk and
-  paper.
+- On the home page floods and chalk alternate; never two identical grounds touching. **Inner pages sit on one chalk
+  ground** (owner, 2 Dec 2026: the page token is chalk): white cards, header, chips and fields on it, and no white
+  full-width bands anywhere. Dark closing bands and the footer stay.
 - No gradients on grounds, no glows, no glass except the frosted tab bar and the "Featured" chip that sit over moving
   product.
 
@@ -106,6 +107,16 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
   tap opens the app. Text never runs under it (`--rail-space`), and the quote tray stays clear of it.
 - **Glass panel** on a flood: `rgb(255 255 255 / .07)` fill, 1px `rgb(255 255 255 / .14)` hairline, 24px radius.
 - **White card** on chalk: 22px radius, no shadow.
+- **Family cards** (`catalogue/FamilyCards.tsx`, owner 2 Dec 2026): a "Product families" heading over one row of
+  cards above every product list, "All products" (white) first and selected by default, then each family on its own
+  ground with its cut-out and a mono count. On `/products` they filter in place (`?family=`); on a family page they
+  link. The "Popular" quick picks stay small chips, so the two never look alike. Listing heads carry no "Request a
+  quote" (a quote needs an item first); a listing closes with "Can't find your model?" as a dark band.
+- **Product page** (owner, 2 Dec 2026): "Add to quote" alone until the product is added, then the stepper; a row of
+  text links under it (full specifications, datasheet, compare) and the trust line (the authorised-distributor line
+  behind its flag, the ZKTeco warranty on ZKTeco models only, installation with "Need it installed?"). Overview full
+  width with features as a checklist; "Often fitted with" has "Add all to quote"; "Similar models" with "Compare
+  these".
 - Hover: cards lift 2px and their product lifts a further 6px; buttons step 1px; underlines draw; 150–250ms.
 
 ### Imagery

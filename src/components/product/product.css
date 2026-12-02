@@ -3,8 +3,8 @@
  */
 
 /* ---------- Hero: the photograph big and whole on a lit ground (no border box) ---------- */
-/* Premium pass (client decisions 5 and 7, 24 Nov 2026): the hero is its own stacking context on an opaque white
-   ground with the green light at its top, like every inner hero (ui/sections.css .page-hero). The ridge motif and
+/* Premium pass (client decisions 5 and 7, 24 Nov 2026): the hero is its own stacking context on the opaque chalk
+   page ground, like every inner hero (ui/sections.css .page-hero). The ridge motif and
    the still studio light sit on that ground behind the stage, and the photograph multiplies onto all of it, so the
    rings pass behind the product with no white box around it. */
 .product-hero {
@@ -73,6 +73,135 @@
     aspect-ratio: 1;
     max-height: calc(100svh - var(--home-header-block) - 7rem);
     min-height: 28rem;
+  }
+}
+
+/* ---------- Purchase area: two actions, one quiet row of links, the buying facts (owner review, 2 Dec 2026) ---------- */
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
+}
+.product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+.product-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0 0;
+  border-block-start: 1px solid var(--color-chalk-line);
+  list-style: none;
+  font-size: var(--text-small);
+  color: var(--color-ink-600);
+}
+.product-trust li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+.product-trust-mark {
+  flex: none;
+  color: var(--color-green-700); /* decorative beside the words; green-700 is 5.3:1 on chalk */
+}
+
+/* ---------- Overview: the feature checklist on a white card, AIMS's copy below it ---------- */
+.product-features {
+  padding: var(--card-pad);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+}
+.product-features-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+:lang(ar) .product-features-title {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+.product-checklist {
+  display: grid;
+  gap: 0.875rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.55;
+  color: var(--color-ink-700);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  .product-checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.product-checklist li {
+  position: relative;
+  padding-inline-start: 2rem;
+}
+/* The tick: lime on the access ground (10.1:1), the direction's one accent on a dark dose. */
+.product-checklist li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ground-access);
+}
+.product-checklist li::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.4375rem;
+  top: 0.375rem;
+  width: 0.375rem;
+  height: 0.625rem;
+  border: solid var(--color-signal);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+/* ---------- Often fitted with: "Add all to quote" at the heading's end ---------- */
+.fitted-all {
+  display: grid;
+  justify-items: end;
+  gap: 0.25rem;
+}
+.fitted-all-status {
+  min-height: 1.25rem;
+  margin: 0;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-green-700);
+}
+@media (max-width: 639px) {
+  .fitted-all {
+    justify-items: start;
+  }
+}
+
+/* ---------- Similar models: one row of four cards at desktop ---------- */
+.similar-grid {
+  margin: 0;
+}
+@media (min-width: 80rem) {
+  .similar-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

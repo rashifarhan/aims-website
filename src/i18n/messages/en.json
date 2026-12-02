@@ -248,17 +248,16 @@
     "viewQuote": "Review quote request",
     "familyPage": "{name} page",
     "allTypes": "All",
-    "categories": "Product categories",
-    "models": "{count} models"
+    "categories": "Product families",
+    "models": "{count} models",
+    "installAction": "Get an installation quote"
   },
   "product": {
     "keySpecs": "Key specifications",
     "specs": "Specifications",
     "overview": "Overview",
-    "downloads": "Downloads",
     "datasheet": "Datasheet",
     "datasheetNote": "PDF",
-    "noDatasheet": "Ask us for the datasheet and we'll send it.",
     "noSpecs": "Specifications on request. Ask us and we'll send them.",
     "askSpecs": "Ask for the specifications",
     "askWhatsapp": "Ask on WhatsApp",
@@ -274,7 +273,7 @@
     "notListed": "On request",
     "connects": {
       "title": "How it connects",
-      "lead": "Taken from the {model} spec sheet. Ask us about anything not listed.",
+      "lead": "What the {model} connects to and drives at the door. Ask us about anything not shown.",
       "links": "Connects over",
       "door": "Drives at the door"
     },
@@ -296,7 +295,19 @@
       "auxInput": "An extra input for a sensor or alarm contact.",
       "doorThickness": "The range of door thickness the lock fits.",
       "sensor": "The type of fingerprint scanner."
-    }
+    },
+    "features": "Key features",
+    "fullSpecs": "See the full specifications",
+    "linksLabel": "More about this model",
+    "trustLabel": "Buying from AIMS",
+    "warrantyLine": "One-year ZKTeco limited warranty",
+    "installLine": "Installation across the UAE by AIMS",
+    "similar": "Similar models",
+    "compareThese": "Compare these",
+    "addAll": "Add all to quote",
+    "addedAllOne": "1 item added to your quote request.",
+    "addedAll": "{count} items added to your quote request.",
+    "allOnList": "All of these are on your list."
   },
   "compare": {
     "title": "Compare products",
@@ -1471,7 +1482,7 @@
       "directions": "Directions",
       "mapsNewTab": "Google Maps, opens in a new tab",
       "modelsHeading": "Products to start from",
-      "modelsLead": "Two terminals, a door controller and a lock from AIMS's catalogue. Open a model for its full specifications, or add it to your quote.",
+      "modelsLead": "Two terminals, a door controller and a lock from the AIMS range. Open a model for its full specifications, or add it to your quote.",
       "modelsAll": "Browse all {count} products",
       "stepsLabel": "How it works",
       "allLocations": "All locations"

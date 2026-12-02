@@ -4,22 +4,24 @@
  */
 
 /* ---------- the listing section ---------- */
+/* Owner review, 2 Dec 2026: the head, families, search and first row sit tighter, so the first products start on the
+   first screen at 1440 × 900. The page's chalk is the body's own ground. */
 .lst {
-  padding-block: 2.5rem 8rem;
+  padding-block-start: 1.5rem;
 }
 .lst-head {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 1.5rem 4rem;
+  gap: 1.25rem 4rem;
 }
 .lst-head > :first-child {
   flex: 1 1 28rem;
   min-width: 0;
 }
 .lst-title {
-  margin: 1.25rem 0 0;
+  margin: 0.75rem 0 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-stretch: 112%;
@@ -29,7 +31,7 @@
 }
 .lst-lead {
   max-width: 35rem;
-  margin: 1rem 0 0;
+  margin: 0.5rem 0 0;
   font-size: 1.125rem;
   line-height: 1.55;
   color: var(--color-ink-600);
@@ -37,49 +39,6 @@
 :lang(ar) .lst-title {
   letter-spacing: 0;
   line-height: 1.3;
-}
-
-/* A family page's tabs: the families as links, the current one inked (ListingPage). */
-.lst-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-block-start: 1.5rem;
-}
-.lst-tab {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding-inline: 1.125rem;
-  border: 1px solid var(--color-chalk-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-size: var(--text-small);
-  font-weight: 500;
-  white-space: nowrap;
-  transition: border-color var(--duration-fast) ease;
-}
-.lst-tab:hover {
-  border-color: var(--color-ink);
-}
-.lst-tab[aria-current="page"] {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-.lst-tab:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
-@media (width < 40rem) {
-  .lst-tabs {
-    flex-wrap: nowrap;
-    margin-inline: -0.25rem;
-    padding: 0.25rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
 }
 
 /* The search: a white pill with an ink ring (Inputs never below 16px). */
@@ -98,7 +57,7 @@
 }
 .lst-search-input {
   width: 100%;
-  height: 4rem;
+  height: 3.5rem;
   padding-inline: 3.5rem 1.5rem;
   border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-pill);
@@ -114,118 +73,145 @@
   outline-offset: 3px;
 }
 
-/* ---------- the five major categories (CategoryPicker) ---------- */
-.cat-picker ul {
+/* ---------- "Product families" (FamilyCards; owner review, 2 Dec 2026) ---------- */
+/* Direction 3's family tile at a small size: the family's ground, AIMS's cut-out at the end edge with its ellipse
+   shadow, the name and a mono count in white (AA on every ground, lowest time 6.1:1). No giant word: home only. */
+.fam-cards {
+  margin-block-start: 1.75rem;
+}
+.fam-cards-title {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-flood-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-flood-label);
+  text-transform: uppercase;
+  color: var(--color-ink-600);
+}
+:lang(ar) .fam-cards-title {
+  font-size: var(--text-caption);
+  letter-spacing: 0;
+}
+.fam-cards ul {
   display: grid;
-  grid-template-columns: 1fr repeat(6, 1.12fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 2.5rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.cat-tile {
+.fam-card {
   position: relative;
-  display: block;
-  width: 100%;
-  height: 13.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  height: 6rem;
+  padding: 0.75rem 0.875rem;
+  padding-inline-end: 34%;
   overflow: clip;
   border-radius: var(--radius-card);
+  background: var(--g);
+  color: var(--color-paper);
+  transition: translate var(--duration-card) var(--ease-flood);
+}
+.fam-card-all {
+  padding-inline-end: 0.875rem;
   background: var(--color-paper);
   box-shadow: inset 0 0 0 1px var(--color-chalk-line);
   color: var(--color-ink);
-  text-align: start;
-  container-type: inline-size;
-  cursor: pointer;
-  transition: translate var(--duration-card) var(--ease-flood);
 }
-.cat-swatches {
+.fam-card-product {
   position: absolute;
-  inset: 1.25rem 1.25rem auto;
+  inset-block: 0.5rem;
+  inset-inline-end: 0.5rem;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.3rem;
-}
-.cat-swatches i {
-  aspect-ratio: 1.3;
-  border-radius: 0.5rem;
-}
-.cat-product {
-  position: absolute;
-  left: 50%;
-  top: 36%;
-  width: var(--w);
-  translate: -50% -50%;
+  place-items: center;
+  width: 32%;
+  isolation: isolate;
   transition: translate var(--duration-card) var(--ease-flood);
 }
-.cat-product img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.cat-foot {
+.fam-card-product::after {
+  content: "";
   position: absolute;
-  inset: auto 1rem 0.875rem;
+  inset-inline: 15%;
+  bottom: 0.125rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-stage-shadow);
+  filter: blur(4px);
+  z-index: -1;
 }
-.cat-name {
+.fam-card-product img {
   display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+.fam-card-swatches {
+  display: flex;
+  gap: 0.25rem;
+  margin-block-end: auto;
+}
+.fam-card-swatches i {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.25rem;
+}
+.fam-card-name {
   font-family: var(--font-display);
   font-weight: 700;
   font-stretch: 108%;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
-.cat-count {
-  display: block;
+.fam-card-count {
   margin-block-start: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.78125rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
+}
+.fam-card-all .fam-card-count {
   color: var(--color-ink-600);
 }
-:lang(ar) .cat-name {
+:lang(ar) .fam-card-name {
   font-family: var(--font-sans);
   letter-spacing: 0;
 }
-.cat-tile[aria-pressed="true"] {
+/* The current card: an ink ring off its edge (it reads on chalk beside every ground) and a lime dot. */
+.fam-card[aria-current] {
   outline: 2.5px solid var(--color-ink);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
-.cat-tile[aria-pressed="true"]::after {
-  content: "✓";
+.fam-card[aria-current]::before {
+  content: "";
   position: absolute;
   top: 0.75rem;
-  inset-inline-end: 0.75rem;
-  display: grid;
-  place-items: center;
-  width: 1.625rem;
-  height: 1.625rem;
+  inset-inline-start: 0.875rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: var(--radius-pill);
   background: var(--color-signal);
-  color: var(--color-ink);
-  font-size: 0.875rem;
-  font-weight: 700;
 }
-.cat-all[aria-pressed="true"]::after {
-  background: var(--color-ink);
-  color: var(--color-signal);
+.fam-card-all[aria-current]::before {
+  display: none;
 }
-.cat-tile:focus-visible {
+.fam-card:focus-visible {
   outline: 2.5px solid var(--color-ink);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .cat-tile:hover {
+  .fam-card:hover {
     translate: 0 -2px;
   }
-  .cat-tile:hover .cat-product {
-    translate: -50% calc(-50% - 6px);
+  .fam-card:hover .fam-card-product {
+    translate: 0 -4px;
   }
 }
 
 /* ---------- results ---------- */
 .lst-grid {
-  margin-block-start: 3.5rem;
+  margin-block-start: 2rem;
 }
 @media (width >= 64rem) {
   .lst-grid {
@@ -236,6 +222,11 @@
 }
 .sel-head {
   margin-block-end: 1.5rem;
+}
+/* With only its screen-reader heading inside (nothing chosen on the hub, or a family page without sub-types), the
+   head takes no room. */
+.sel-head:not(:has(.sel-title, .sel-chips)) {
+  margin: 0;
 }
 .sel-row {
   display: flex;
@@ -262,6 +253,11 @@
   align-items: center;
   gap: 0.75rem;
   margin-block-start: 1rem;
+}
+/* The presets stay small white chips on the chalk, plainly unlike the family cards below them. */
+.sel-picks .sel-chip {
+  padding-inline: 0.875rem;
+  font-size: var(--text-caption);
 }
 .sel-picks-label {
   flex: none;
@@ -566,77 +562,137 @@
   }
 }
 
-/* ---------- can't find + install ---------- */
-.lst-helps {
+/* ---------- "Can't find your model?": the closing band (CantFindPanel; owner review, 2 Dec 2026) ---------- */
+/* The access ground, plain (no gradient), like the home page's closing band without its giant word. On it: white
+   17.1:1, night-muted 8.6:1, the lime links 7.5:1 (sections.css .section-night). */
+.section-night.lst-close {
+  margin-block-start: var(--section-space);
+  padding-block: var(--close-space);
+  background: var(--color-ground-access);
+}
+/* The contact rail is fixed at the inline-end edge; where the page's gutter is narrower than the rail, the band's
+   content keeps clear of it (CLAUDE.md → Contact rail). */
+.lst-close-grid {
   display: grid;
-  gap: 1.25rem;
-  margin-block-start: 4rem;
+  gap: 2.5rem 4rem;
+  padding-inline-end: max(0px, calc(var(--rail-clear) - (100vw - 100%) / 2));
 }
 @media (width >= 64rem) {
-  .lst-helps {
-    grid-template-columns: 1.5fr 1fr;
+  .lst-close-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
   }
 }
-.lst-cantfind.ui-panel {
-  margin: 0;
-  border: 0;
-  border-radius: 22px;
-  background: #fff;
-  padding: 2rem;
-}
-/* A light panel beside "Can't find it?" (owner feedback, 1 Dec 2026: inner pages stay light). */
-.lst-install {
-  border-radius: var(--radius-card);
-  padding: 2rem;
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-.lst-install-title {
+.lst-close-title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-stretch: 112%;
-  font-size: 1.875rem;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: var(--text-flood-h2);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-paper);
 }
-:lang(ar) .lst-install-title {
+:lang(ar) .lst-close-title {
   letter-spacing: 0;
   line-height: 1.3;
 }
-.lst-install p {
-  margin: 0.75rem 0 1.75rem;
+.lst-close-body {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
   line-height: 1.55;
-  color: var(--color-ink-600);
+  color: var(--color-night-muted);
 }
+.lst-close-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin-block-start: 2rem;
+}
+.lst-close-form > :first-child {
+  flex: 1 1 16rem;
+}
+.lst-close-label {
+  display: block;
+  margin-block-end: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-night-text);
+}
+.lst-close-input {
+  width: 100%;
+  height: var(--home-button-height);
+  padding-inline: 1.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+.lst-close-input:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+/* Text links on the ground take lime (7.5:1; green-700 would fail here). */
+.lst-close .ui-link {
+  color: var(--color-lime);
+}
+.lst-close .ui-link:hover {
+  color: var(--color-night-text);
+}
+.lst-close-status {
+  min-height: 2.75rem;
+  margin: 0.5rem 0 0;
+  font-size: var(--text-small);
+  color: var(--color-night-text);
+}
+/* The installation note: the direction's glass panel on the ground. */
+.lst-close-install {
+  padding: var(--card-pad);
+  border: 1px solid var(--color-stage-hairline);
+  border-radius: 24px;
+  background: var(--color-stage-glass);
+  color: var(--color-night-muted);
+  line-height: 1.55;
+}
+.lst-close-install-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: var(--color-paper);
+}
+:lang(ar) .lst-close-install-title {
+  font-family: var(--font-sans);
+}
+.lst-close-install p {
+  margin: 0 0 0.75rem;
+}
+
 @media (width < 40rem) {
-  .lst {
-    padding-block: 1.5rem 5.5rem;
-  }
   .lst-search-input {
-    height: 3.5rem;
     font-size: 1rem;
   }
-  .cat-picker ul {
+  /* Phones: the family cards run in one row that scrolls inside itself (remove, don't shrink); the page never
+     scrolls sideways. */
+  .fam-cards ul {
     display: flex;
-    gap: 0.625rem;
-    margin: 1.75rem -0.3rem 0;
+    margin-inline: -0.3rem;
     padding: 0.3rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .cat-picker li {
+  .fam-cards li {
     flex: none;
-    width: 9.25rem;
-  }
-  .cat-tile {
-    height: 11rem;
-  }
-  .cat-name {
-    font-size: 0.9375rem;
+    width: 10rem;
   }
   .lst-grid {
-    margin-block-start: 2.25rem;
+    margin-block-start: 1.5rem;
   }
   .sel-chips {
     flex-wrap: nowrap;
@@ -651,17 +707,15 @@
   .sel-picks-label {
     display: none;
   }
-  .lst-cantfind.ui-panel,
-  .lst-install {
-    padding: 1.5rem;
-  }
-  .lst-install-title {
-    font-size: 1.5rem;
+}
+@media (40rem <= width < 64rem) {
+  .fam-cards ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cat-tile,
-  .cat-product,
+  .fam-card,
+  .fam-card-product,
   .pc,
   .pc-photo {
     transition: none;

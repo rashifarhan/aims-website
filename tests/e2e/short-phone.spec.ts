@@ -33,14 +33,12 @@ test("on a phone, keyboard order on the product page matches the reordered purch
   const context = await browser.newContext({ viewport: { width: 390, height: 664 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto("/product/f18");
-  // The model chip sits right above the quantity stepper on a phone; the next Tab stops are the stepper's controls,
-  // then Add to quote, as they appear.
-  const decrease = page.getByRole("button", { name: /decrease|fewer/i }).first();
+  // The model chip sits right above Add to quote on a phone, the next Tab stop, as it appears. (No stepper shows
+  // before the product is on the list: owner review, 2 Dec 2026.)
   const add = page.locator("main button.home-button").first();
-  const decreaseTop = (await decrease.boundingBox())?.y ?? 0;
+  await expect(add).toHaveText("Add to quote");
   const addTop = (await add.boundingBox())?.y ?? 0;
   const summaryTop = (await page.locator(".product-hero-lead").boundingBox())?.y ?? 0;
-  expect(decreaseTop).toBeLessThan(summaryTop);
   expect(addTop).toBeLessThan(summaryTop);
   await context.close();
 });

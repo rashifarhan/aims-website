@@ -97,6 +97,13 @@ export function quoteReducer(state: QuoteState, action: QuoteAction, now = Date.
   }
 }
 
+/**
+ * The products of a set that are not on the list yet, in the set's order ("Add all to quote" on "Often fitted with",
+ * owner review, 2 Dec 2026): adding all never raises the quantity of something the buyer already added.
+ */
+export const notOnList = (lines: QuoteLine[], slugs: readonly string[]): string[] =>
+  slugs.filter((slug) => !lines.some((l) => l.kind === "product" && l.slug === slug));
+
 /** Parse stored JSON; anything invalid or expired becomes an empty quote. */
 export function parseStored(raw: string | null, now = Date.now()): QuoteState {
   if (!raw) return EMPTY_QUOTE;

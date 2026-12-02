@@ -7,7 +7,7 @@ import type { Block } from "@/content/schema";
  */
 export function Overview({ blocks, data }: { blocks: Block[]; data: { lang?: string; dir?: "ltr" } }) {
   return (
-    <div className="max-w-[68ch] min-w-0 space-y-4 text-base leading-relaxed wrap-anywhere text-ink-700" {...data}>
+    <div className="max-w-[70ch] min-w-0 space-y-4 text-base leading-relaxed wrap-anywhere text-ink-700" {...data}>
       {blocks.map((b, i) =>
         b.type === "h" ? (
           <h3 key={i} className="pt-2 text-home-subtitle font-card text-ink">

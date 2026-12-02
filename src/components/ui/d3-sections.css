@@ -1,15 +1,20 @@
 /*
- * Direction 3 on the shared sections (CLAUDE.md → Design rules): chalk is the light reading ground and white the
- * second light ground, so neighbouring sections still alternate; headings, inner page titles included, take the
- * display cut at 112% width. Inner pages stay light and calm: the giant word is the home page's alone (owner feedback,
- * 1 Dec 2026).
+ * Direction 3 on the shared sections (CLAUDE.md → Design rules): every light section sits on the page's chalk, like
+ * the home page, with white cards, chips, fields and photo panels on it (owner review, 2 Dec 2026: no full-width white
+ * bands on inner pages). Night bands still part the page. Headings, inner page titles included, take the display cut
+ * at 112% width. Inner pages stay light and calm: the giant word is the home page's alone (owner feedback, 1 Dec 2026).
  */
-.section.section-paper {
-  background: var(--color-chalk);
-}
+.section.section-paper,
 .section.section-band {
   border-block-color: transparent;
-  background: #fff;
+  background: var(--color-page);
+}
+/* Two light sections in a row (or a full inner hero and a light section) now read as one ground, so the second one
+   drops its top rhythm: the gap between them stays one --section-space instead of two (owner review, 2 Dec 2026:
+   less empty space on inner pages). */
+.section:is(.section-paper, .section-band) + .section:is(.section-paper, .section-band),
+.page-hero:not(.page-hero-compact) + .section:is(.section-paper, .section-band) {
+  padding-block-start: 0;
 }
 .section .section-title,
 .page-hero h1 {
