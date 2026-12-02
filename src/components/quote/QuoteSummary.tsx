@@ -31,7 +31,7 @@ export function QuoteSummary({ t, countText, message, reference, onWhatsApp, onS
       <p className="mt-1 text-sm text-ink-600 tabular-nums">{countText}</p>
       <p className="mt-4 text-sm font-semibold text-ink">{t.messageHeading}</p>
       <MessagePreview message={message} reference={reference} className="mt-1 max-h-80" />
-      {/* "Send enquiry" is the request itself, so it leads; WhatsApp keeps its own colour as the outline
+      {/* "Send by email" is the request itself, so it leads; WhatsApp keeps its own colour as the outline
           (site polish, 22 Nov 2026; Design Doc 9 Button: one main action). */}
       <div className="mt-5 grid gap-2.5">
         <button type="button" onClick={onSend} className="home-button">
