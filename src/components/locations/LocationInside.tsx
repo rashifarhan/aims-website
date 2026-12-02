@@ -26,7 +26,7 @@ export async function LocationInside({ market, faqId }: { market: LocationMarket
   const call: TicketRow = {
     label: common.call,
     value: (
-      <ContactLink kind="phone" href={`tel:${line.tel}`} target={line.display} className="ps-model">
+      <ContactLink kind="phone" href={`tel:${line.tel}`} className="ps-model">
         <bdi dir="ltr" className="tabular-nums">
           {line.display}
         </bdi>

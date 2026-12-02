@@ -54,6 +54,26 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### Real-site wording and direct contact (owner, 2 Dec 2026)
+
+The owner asked for the site to read as AIMS's own website, not a demo, using AIMS's existing wording and facts only
+(no new claims). This deliberately overrides three earlier rules:
+
+- **No "company-stated" note on the figures** (Design Doc 3.1, CLAUDE.md §1). "Figures stated by AIMS, November 2026"
+  is gone: on AIMS's own site the four figures (11+ years, 2,200+ installations, 200+ corporate clients, 30+
+  countries) are AIMS speaking for itself. They are still only the four AIMS confirmed, from `src/lib/site.ts`.
+- **No preview labelling** (Plan ch. 16, risk R5). The contact guard dialog and `NEXT_PUBLIC_LIVE_CONTACT` are
+  removed: every WhatsApp, phone and email link goes straight to AIMS's published lines.
+- **Quote sending is real, with no backend.** "Send by email" opens the buyer's email app with the request addressed to
+  info@aimsuae.me (`src/lib/quote/email.ts`); "Continue to WhatsApp" opens the chat with the message filled in. The
+  receipt says where the request went. Nothing is sent by the site itself, so AT-07 (no third-party request) holds.
+
+Reviewer-style hedges were rewritten as plain company copy: "as published", "AIMS lists", "this page doesn't
+promise", "hasn't published … yet", "Shown:" labels and "not sent yet". Opening hours are still not stated (AIMS
+publishes none), so pages say "Please call before you visit". Service names and the install process now use AIMS's own
+terms from aimsuae.me: supply and distribution, solution and system design, installation and commissioning, and the
+four integration steps (install, configure and add users, synchronise and test, train and set up reports).
+
 **URLs.** English has no prefix, so every existing aimsuae.me product, software and location URL keeps its address
 and its ranking. Arabic is served under `/ar`. `src/proxy.ts` rewrites `/x` to `/en/x` internally and sends `/en/x`
 to `/x` with a 308.
@@ -494,12 +514,11 @@ For local preview, bind Next to `localhost` (for example `pnpm dev --hostname lo
    are saved with the list for 14 days; **contact details are never stored**.
 3. **WhatsApp needs items and the need only** (the chat is the reply channel); the enquiry also needs a name and one
    valid reply channel. Phones accept any country code (E.164), with no CAPTCHA (honeypot instead).
-4. **Submission goes through `QuoteAdapter`** (`src/lib/quote/adapter.ts`). The preview uses `DemoAdapter`, which
-   makes no network request; the receipt says "Demo: nothing was sent to AIMS" (AT-07). A production adapter (email
-   or CRM via a server action, with a rate limit) plugs in there.
-5. **Contact links are guarded** (Plan risk R5). Every WhatsApp, phone and email link (product pages, menu, footer,
-   quote) opens a preview notice showing who would be contacted and the exact message, with Copy and a deliberate
-   "Open anyway". Set `NEXT_PUBLIC_LIVE_CONTACT=true` in production to make them direct links.
+4. **Submission hands off to AIMS's own channels** (`src/lib/quote/email.ts`): "Send by email" opens the email app
+   addressed to info@aimsuae.me with the subject "Quote request <ref>"; WhatsApp opens the chat with the message.
+   The site makes no network request of its own (AT-07).
+5. **Contact links are direct** (owner, 2 Dec 2026; see Decisions). Every WhatsApp, phone and email link opens the
+   app at once.
 6. **VERIFY on send is built** (Design Doc 8, "signal lines converge into ✓"): when the receipt mounts, three short
    lines labelled with the request's items, need and reply channel draw into a green-700 disc and the hero's tick
    strokes in, once, then stands (`VerifyMark.tsx`, `quote.css`; CSS only). Reduced motion shows the final frame,

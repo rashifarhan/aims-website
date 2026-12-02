@@ -45,13 +45,12 @@ export default async function About() {
         secondary={{ href: href("/quote"), label: c.secondary }}
         fact={ZKTECO_AUTHORIZATION_CONFIRMED ? t.common.partnerConfirmed : t.common.partner}
         ticket={{
-          // Company-stated figures (CLAUDE.md, Truth): src/lib/site.ts, flagged as AIMS's own in the note.
+          // AIMS's company figures (src/lib/site.ts).
           title: t.wordStage.aboutTicket,
           rows: COMPANY_FIGURES.map((f) => ({
             label: t.home.proof[f.key],
             value: <span dir="ltr">{`${f.value.toLocaleString("en")}${f.suffix}`}</span>,
           })),
-          note: t.home.proof.body,
         }}
       />
       <AboutStory />

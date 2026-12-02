@@ -3,6 +3,8 @@
 import type { Ref } from "react";
 import { WhatsAppIcon } from "@/components/icons";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { fmt } from "@/i18n/format";
+import { CONTACT } from "@/lib/site";
 import { MessagePreview } from "./MessagePreview";
 
 type Props = {
@@ -41,12 +43,7 @@ export function QuoteSummary({ t, countText, message, reference, onWhatsApp, onS
         </button>
       </div>
       <p className="mt-3 text-sm text-ink-600">{t.whatsappNote}</p>
-      <p className="mt-3 flex gap-2 rounded-md bg-paper-2 p-3 text-sm text-ink-700">
-        <span aria-hidden="true" className="font-bold text-warn">
-          !
-        </span>
-        {t.demoNote}
-      </p>
+      <p className="mt-1 text-sm text-ink-600">{fmt(t.emailNote, { email: CONTACT.email })}</p>
     </section>
   );
 }

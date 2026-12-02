@@ -54,11 +54,6 @@
 .count-up-digits::before {
   content: attr(data-shown);
 }
-.home-proof-note {
-  margin-block-start: 1.5rem;
-  font-size: var(--text-small);
-  color: var(--color-night-muted);
-}
 .home-proof-points {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

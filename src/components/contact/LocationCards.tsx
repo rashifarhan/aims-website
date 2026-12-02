@@ -38,7 +38,7 @@ export function LocationCards({ t, id }: { t: Dictionary["contactPage"]; id?: st
                 )
               }
               call={
-                <ContactLink kind="phone" href={`tel:${line.tel}`} target={line.display} className="home-text-link">
+                <ContactLink kind="phone" href={`tel:${line.tel}`} className="home-text-link">
                   <PhoneIcon width="16" height="16" />
                   <bdi dir="ltr" className="tabular-nums">
                     {line.display}
@@ -61,7 +61,6 @@ export function LocationCards({ t, id }: { t: Dictionary["contactPage"]; id?: st
         <ContactLink
           kind="email"
           href={`mailto:${CONTACT.email}`}
-          target={CONTACT.email}
           className="inline-flex min-h-11 items-center font-semibold text-ink hover:text-green-700"
         >
           {CONTACT.email}

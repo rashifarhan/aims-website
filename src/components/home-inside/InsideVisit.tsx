@@ -72,7 +72,7 @@ export async function InsideVisit() {
                     </address>
                   </div>
                   <div className="hv-actions">
-                    <ContactLink kind="phone" href={`tel:${line.tel}`} target={line.display} className="hv-tel">
+                    <ContactLink kind="phone" href={`tel:${line.tel}`} className="hv-tel">
                       <span className="sr-only">
                         {l.call} {names[branch.id]}{" "}
                       </span>
@@ -92,19 +92,14 @@ export async function InsideVisit() {
               );
             })}
             <li className="hv-more">
-              <ContactLink
-                kind="whatsapp"
-                href={whatsappUrl()}
-                target={CONTACT.lines.mobile.display}
-                className="hv-tel"
-              >
+              <ContactLink kind="whatsapp" href={whatsappUrl()} className="hv-tel">
                 <bdi dir="ltr">{CONTACT.lines.mobile.display}</bdi>
                 <span className="sr-only">
                   {" "}
                   {t.common.whatsapp}, {l.newTab}
                 </span>
               </ContactLink>
-              <ContactLink kind="email" href={`mailto:${CONTACT.email}`} target={CONTACT.email} className="hv-tel">
+              <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="hv-tel">
                 <bdi dir="ltr">{CONTACT.email}</bdi>
               </ContactLink>
               <Link href={localePath(locale, "/locations")} className="in-link">

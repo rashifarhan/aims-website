@@ -10,7 +10,6 @@ import { Footer } from "@/components/shell/Footer";
 import { QuoteTray } from "@/components/shell/QuoteTray";
 import { ContactRail } from "@/components/shell/ContactRail";
 import { localePath } from "@/i18n/config";
-import { ContactGuardProvider } from "@/components/contact/ContactGuard";
 import { RidgeSymbol } from "@/components/ui/RidgeSymbol";
 import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import "../globals.css";
@@ -60,13 +59,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {t.nav.skipToContent}
         </a>
         <RidgeSymbol />
-        <ContactGuardProvider labels={t.contactGuard}>
-          <Header />
-          {children}
-          <Footer />
-          <QuoteTray href={localePath(locale, "/quote")} labels={t.quoteTray} />
-          <ContactRail />
-        </ContactGuardProvider>
+        <Header />
+        {children}
+        <Footer />
+        <QuoteTray href={localePath(locale, "/quote")} labels={t.quoteTray} />
+        <ContactRail />
         {/* One leaf for every section title's reveal; it reads the path, so it waits behind its own boundary. */}
         <Suspense fallback={null}>
           <HeadingReveal />

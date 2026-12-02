@@ -28,7 +28,7 @@ type Props = {
     call: string;
     language: string;
   };
-  hrefs: { search: string; quote: string; whatsapp: string; whatsappDisplay: string; tel: string; telDisplay: string };
+  hrefs: { search: string; quote: string; whatsapp: string; tel: string };
   otherLocale: Locale;
 };
 

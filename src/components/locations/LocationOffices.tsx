@@ -33,7 +33,7 @@ export async function LocationOffices({ id }: { id: string }) {
               address={place.address}
               addressLang="en"
               call={
-                <ContactLink kind="phone" href={`tel:${line.tel}`} target={line.display} className="home-text-link">
+                <ContactLink kind="phone" href={`tel:${line.tel}`} className="home-text-link">
                   <PhoneIcon width="16" height="16" />
                   <span className="sr-only">
                     {c.call} {name}{" "}

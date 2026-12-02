@@ -72,7 +72,9 @@ test("about: company facts from site.ts, no founding year, the showrooms anchor"
   await page.goto("/about");
   await expect(page.locator(".co-facts")).toContainText("AIMS Security Systems Trading LLC");
   await expect(page.locator("main")).not.toContainText(/established in|founded in|since 20\d\d/i);
-  await expect(page.locator(".home-proof-band")).toContainText("Figures stated by AIMS");
+  // The figures stand as AIMS's own statement, with no "stated by" note (owner, 2 Dec 2026).
+  await expect(page.locator(".home-proof-band")).toContainText("2,200+");
+  await expect(page.locator("main")).not.toContainText(/stated by AIMS/i);
   // Direction 2: the intro's first action.
   await page.locator(".pi-actions .in-pill").click();
   await expect(page).toHaveURL(/\/about#showrooms$/);

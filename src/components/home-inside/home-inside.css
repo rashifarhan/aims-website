@@ -12,10 +12,6 @@
   align-items: end;
   gap: 1rem 2rem;
 }
-.hf-note {
-  margin: 0;
-  color: var(--color-ink-600);
-}
 .hf-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

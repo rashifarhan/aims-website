@@ -75,10 +75,6 @@ export function QuoteTray({ href, labels }: Props) {
             {countLabel(lines.length, labels.itemOne, labels.itemMany)}
             <span className="quote-tray-units"> · {countLabel(units, labels.unitOne, labels.unitMany)}</span>
           </span>
-          <span className="quote-tray-sent">
-            <span className="quote-tray-sep"> · </span>
-            {labels.notSent}
-          </span>
         </span>
       </p>
       <Link href={href} className="home-button home-button-sm quote-tray-action">

@@ -24,7 +24,7 @@ test("each button goes straight to its app", async ({ page }) => {
   await expect(rail(page).getByRole("link", { name: "Email AIMS" })).toHaveAttribute("href", "mailto:info@aimsuae.me");
 });
 
-// Plan risk R5 guards contact links behind a preview notice; the rail skips it by client request (no friction).
+// Every contact link is a plain link to AIMS (owner, 2 Dec 2026); the rail must never open a dialog first.
 test("a tap on WhatsApp opens the chat, with no preview notice", async ({ page, context }) => {
   // The chat opens in a new tab; stop it at the network so the test never reaches WhatsApp.
   await context.route(/wa\.me|whatsapp\.com/, (route) => route.fulfill({ status: 200, body: "" }));

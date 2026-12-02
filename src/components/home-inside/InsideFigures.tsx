@@ -20,7 +20,6 @@ export async function InsideFigures() {
             {t.home.inside.figuresHeading}
           </h2>
         </div>
-        <p className="in-mono hf-note">{p.body}</p>
       </div>
       <ul className="hf-row" data-count-group data-reveal>
         {COMPANY_FIGURES.map(({ key, value, suffix }, order) => (

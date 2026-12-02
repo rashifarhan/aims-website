@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
 
 type Props = {
   labels: { external: string; quote: string; whatsapp: string; call: string; language: string };
-  hrefs: { quote: string; whatsapp: string; whatsappDisplay: string; tel: string; telDisplay: string };
+  hrefs: { quote: string; whatsapp: string; tel: string };
   otherLocale: Locale;
   onNavigate: () => void;
 };
@@ -19,21 +19,11 @@ export function MobileMenuActions({ labels, hrefs, otherLocale, onNavigate }: Pr
         {labels.quote}
       </Link>
       <div className="grid grid-cols-2 gap-2">
-        <ContactLink
-          kind="whatsapp"
-          href={hrefs.whatsapp}
-          target={hrefs.whatsappDisplay}
-          className="home-button home-button-whatsapp"
-        >
+        <ContactLink kind="whatsapp" href={hrefs.whatsapp} className="home-button home-button-whatsapp">
           <WhatsAppIcon width={18} height={18} />
           {labels.whatsapp}
         </ContactLink>
-        <ContactLink
-          kind="phone"
-          href={`tel:${hrefs.tel}`}
-          target={hrefs.telDisplay}
-          className="home-button home-button-outline"
-        >
+        <ContactLink kind="phone" href={`tel:${hrefs.tel}`} className="home-button home-button-outline">
           <PhoneIcon width={18} height={18} />
           {labels.call}
         </ContactLink>
