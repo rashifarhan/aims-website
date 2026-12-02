@@ -9,17 +9,30 @@ import { ExternalLink } from "@/components/home/ExternalLink";
  * Let's talk in person (direction 2, paper): the lanyard from the hero returns as a visitor pass for the Deira showroom
  * (decorative, it repeats the list), beside AIMS's three branches as published, each with its own line and map link,
  * then the mobile and email lines. Opening hours are not published, so the lead asks visitors to call ahead. Numbers
- * stay left to right.
+ * stay left to right. Inner pages reuse it (owner, 2 Dec 2026): /locations, the Dubai page, /contact and /about.
  */
-export async function InsideVisit() {
+export async function InsideVisit({
+  id = "showrooms",
+  eyebrow,
+  showAll = true,
+  fit = false,
+}: {
+  id?: string;
+  eyebrow?: string;
+  /** The "See locations" link; left out on /locations itself. */
+  showAll?: boolean;
+  /** On an inner page the section is as tall as its content (home-inside.css .in-fit). */
+  fit?: boolean;
+} = {}) {
   const t = await getDictionary();
   const locale = await getLocale();
   const l = t.home.locations;
+  const titleId = `${id}-title`;
   const i = t.home.inside;
   const names = { headOffice: l.headOffice, showroom: l.showroom, abuDhabi: l.abuDhabi };
   const branches = [...LOCATIONS].sort((a, b) => Number(b.id === "showroom") - Number(a.id === "showroom"));
   return (
-    <section id="showrooms" className="in-paper in-section hv" aria-labelledby="locations-title">
+    <section id={id} className={`in-paper in-section hv${fit ? "in-fit" : ""}`} aria-labelledby={titleId}>
       <div className="hv-grid">
         <div className="hv-pass" aria-hidden="true">
           <svg className="hv-lanyard" viewBox="0 0 120 330" fill="none">
@@ -55,8 +68,8 @@ export async function InsideVisit() {
           </div>
         </div>
         <div className="hv-text" data-reveal>
-          <p className="in-eyebrow">{t.nav.locations}</p>
-          <h2 id="locations-title" className="in-h2">
+          <p className="in-eyebrow">{eyebrow ?? t.nav.locations}</p>
+          <h2 id={titleId} className="in-h2">
             {l.heading}
           </h2>
           <p className="in-lead">{l.lead}</p>
@@ -102,9 +115,11 @@ export async function InsideVisit() {
               <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="hv-tel">
                 <bdi dir="ltr">{CONTACT.email}</bdi>
               </ContactLink>
-              <Link href={localePath(locale, "/locations")} className="in-link">
-                {l.all}
-              </Link>
+              {showAll && (
+                <Link href={localePath(locale, "/locations")} className="in-link">
+                  {l.all}
+                </Link>
+              )}
             </li>
           </ul>
         </div>

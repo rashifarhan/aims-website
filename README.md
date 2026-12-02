@@ -54,6 +54,49 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### Inner pages get the home page's depth (round 4, owner, 2 Dec 2026)
+
+- **Home's components on the main pages, no new hero motion.** Every main page keeps its own `PageIntro` (crumbs, H1,
+  lead, the `StagePill` + `.in-link` pair under the lead, a real visual or facts ticket at the end) and only the copy's
+  one-time entrance. Below the hero the pages load home's `ScrollReveals` ([data-reveal] blocks) beside the section
+  titles' word rise; a block driven by GSAP never also carries the CSS reveal. Reused: `InsideFigures` (the four
+  company figures counted once plus the published reviews: /about and /services; reviews alone on the night band:
+  /solutions), `JourneyBand` (home's job ticket, generalised from `InsideJourney`: pinned as the dealt moment on
+  /services, /support, /software and time attendance; static as the dark band on the other solution pages),
+  `SoftwareScreen` (home's software screen: /software hero, each solution's software block), `InsideVisit` (home's
+  visit block: /locations, the Dubai page, /contact, /about), `ReachBand` (now with a kicker and a `still` map for a
+  page whose moment is elsewhere: /services coverage), and new product tiles `RangeTiles` (home's cut-outs with real
+  catalogue counts, `familyTiles`, `lib/tileProducts.ts`) wherever a section named product types in words (family
+  ticket on solution pages, /about story, location pages). One dark mid-page band per page; dark bands never touch.
+- **One section-heading system.** `SectionHeader` takes home's mono kicker; every section on these pages opens kicker,
+  heading, lead. Two flat headings got home's voice: "Four services from one supplier" (/services), "Where AIMS works"
+  (coverage). No new facts.
+- **Plan around your space** (/solutions) is four photo cards: the place, one line on its needs, its solutions and the
+  product family with the catalogue count. New stand-in: `public/images/stand-ins/restaurant-seating.webp` (Wikimedia
+  Commons "Restaurant area of Fennia block completely empty" by JIP, CC BY-SA 4.0; cropped, the venue's logo
+  blurred), credited in the footer line. A stand-in, never AIMS's premises or customers.
+- **FAQ, two columns** (`FaqSection`): heading, one line and a "Still have a question?" card (WhatsApp and Call on the
+  sales line) at the start, roomy native disclosures with a +/− sign at the end; /solutions, the solution pages,
+  /software and /support. Two questions added to the hub, each answer already published elsewhere on the site: "Can I
+  see the systems before I buy?" (home proof: the showroom) and "What warranty comes with the hardware?" (services:
+  ZKTeco's one-year limited warranty).
+- **/services**: facts ticket in the hero; home's five job-ticket steps pinned (replacing the VERIFY mark, so
+  `verify-moment.css` is gone); figures and reviews; coverage cards beside the still reach map. **/about**: the fact
+  sheet moves to the hero ticket; the story stands beside the four families it names; figures and reviews replace the
+  old night proof (`HomeProof`, `HomeReviews` removed); reach band then the visit block. **/contact**: router, reach
+  band, visit block (replacing `LocationCards`/`OfficeCard`), then the shared close. **/support**: `PageIntro` with a
+  support ticket, the warranty beside its heading, the three steps as a pinned job ticket (replacing `SupportRoute`),
+  the two-column FAQ.
+- **One intro everywhere.** Legal, blog, article, compare and the 404 moved from `PageHero` to `PageIntro` (now with
+  an optional node lead, `titleLang`, optional crumbs for the 404 and a slot for the 404's search); `PageHero`,
+  `HeroScene`, `HeroSignature`, `PageHead` (the listing keeps `PageHeadCopy`) and `motion/entrance.css` are gone. The
+  global 404 uses the primary pill instead of the filled button.
+- **Software count.** Home's and the hub's screen say "4 of 7": retired platforms no longer count, so the screen agrees
+  with "7 platforms".
+- **Photos melt into the cream.** `.pi-photo` has no frame; its inner box paints the cream, because the entrance makes
+  that box its own layer and a multiply blend over transparency showed a white box. Home's visit block title id is now
+  `showrooms-title` (its id is a prop, so pages can reuse it).
+
 ### Solution line-ups, a 2×2 hub and one action pair everywhere (owner, 2 Dec 2026)
 
 - **Solution heroes show a range, not one product.** Each solution page's first screen shows the hub card's product
@@ -61,7 +104,7 @@ tests/e2e/               Playwright
   baseline, straight on the cream with no panel (`SolutionLineup`, `lib/lineup.ts`, the page's `lineup` list). The
   "View the …" link and the facts ticket's "Featured" row name that same product, so the click from the hub card
   continues its picture. Line-ups: F18 with BioPro MV30 and OmniAC30; SpeedFace V5L QR with G4 and BioPro SA20; BGM
-  1045 with TS2000 Pro and FBL4200; TL800 with TL400 and LH6000. The F18 belongs to the access control family in the
+  1045 with TS2000 Pro alone (round 4: the barrier's two cabinets read busy beside a second flanker); TL800 with TL400 and LH6000. The F18 belongs to the access control family in the
   catalogue, but it is the time attendance card's product, so it leads there; its flankers are time attendance
   models. `SOLUTION_STAGES` is gone; the software pages keep the Horus H1 as `SOFTWARE_STAGE`.
 - **The solutions hub is a clean 2×2**: the full-width last card was left over from five needs.

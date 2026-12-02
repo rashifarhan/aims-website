@@ -1,33 +1,35 @@
-import type { ReactNode } from "react";
 import type { ProcessCopy } from "./types";
-import { ChatIcon, DocumentIcon, HeadsetIcon, SlidersIcon, ToolIcon } from "@/components/icons";
 import { getDictionary } from "@/i18n/dictionaries";
-import { JourneySteps } from "@/components/ui/JourneySteps";
-import { Section } from "@/components/ui/Section";
-
-/** Brief, plan and quote, installation, setup, support: the five steps every solution page shares. */
-const ICONS: readonly ReactNode[] = [
-  <ChatIcon key="brief" />,
-  <DocumentIcon key="quote" />,
-  <ToolIcon key="install" />,
-  <SlidersIcon key="setup" />,
-  <HeadsetIcon key="support" />,
-];
+import { JourneyBand } from "@/components/home-inside/JourneyBand";
+import "@/components/home-inside/home-inside.css";
 
 /**
- * T3 row 5: installation and support process with owners (Plan 14), in the one process design (ui/JourneySteps).
- * No durations: AIMS hasn't published any.
+ * T3 row 5: installation and support process with owners (Plan 14), as home's job ticket on the stage's ground: the
+ * page's one dark mid-page band (owner, 2 Dec 2026: home's ground rhythm). Pinned only where it is the page's dealt
+ * moment (time attendance: the journey ticket); elsewhere the steps stand beside the ticket. No durations: AIMS
+ * hasn't published any.
  */
-export async function SolutionProcess({ idPrefix, copy }: { idPrefix: string; copy: ProcessCopy }) {
-  const { common } = await getDictionary();
+export async function SolutionProcess({
+  idPrefix,
+  copy,
+  pinned = false,
+}: {
+  idPrefix: string;
+  copy: ProcessCopy;
+  pinned?: boolean;
+}) {
+  const t = await getDictionary();
+  const i = t.home.inside;
   return (
-    <Section labelledBy={`${idPrefix}-process-title`}>
-      <JourneySteps
-        heading={{ id: `${idPrefix}-process-title`, title: copy.heading, lead: copy.lead }}
-        done={common.journeyDone}
-        ownerLabel={copy.owner}
-        steps={copy.steps.map((step, i) => ({ ...step, icon: ICONS[i] }))}
-      />
-    </Section>
+    <JourneyBand
+      id={`${idPrefix}-process`}
+      eyebrow={t.common.kickers.process}
+      heading={copy.heading}
+      lead={copy.lead}
+      ownerLabel={copy.owner}
+      ticket={{ title: i.ticket, place: i.ticketPlace, done: i.done, now: i.now }}
+      steps={copy.steps.map((step) => ({ title: step.title, body: step.body, who: step.owner, points: [] }))}
+      pinned={pinned}
+    />
   );
 }

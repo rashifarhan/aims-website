@@ -63,6 +63,10 @@
   color: var(--color-ink-600);
   font-size: var(--text-small);
 }
+/* What a first screen needs under its actions (the 404's search and popular searches). */
+.pi-more {
+  margin-block-start: 2.5rem;
+}
 .pi-fact a {
   display: inline-flex;
   align-items: center;
@@ -107,21 +111,22 @@
   transform-origin: 50% 100%;
 }
 
-/* The photograph, whole, on a white panel on the cream (owner, 2 Dec 2026): no frame colour, no glow. A photograph
-   still on its studio white multiplies into the panel, so no second white box shows around the product. */
+/* The photograph, whole, straight on the cream with no frame or panel (owner, 2 Dec 2026, as on the product page and
+   in the solution line-ups). A photograph still on its studio white multiplies into the cream. The entrance animation
+   makes the inner box its own layer, which would leave the multiply nothing but transparency to blend with and show
+   a white box (round 4 check), so the box paints the cream itself. */
 .pi-photo {
   position: relative;
   aspect-ratio: 4 / 3;
-  border: 1px solid var(--color-ticket-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-paper);
+  background: var(--color-page);
 }
 .pi-photo-in {
   position: absolute;
-  inset: 8%;
+  inset: 4%;
   max-inline-size: var(--native-w);
   max-block-size: var(--native-h);
   margin: auto;
+  background: var(--color-page);
 }
 .pi-photo img {
   object-fit: contain;

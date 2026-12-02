@@ -8,12 +8,13 @@ import { Section } from "@/components/ui/Section";
  * drawing's text equivalent (Design Doc 14).
  */
 export async function LockUnlock({ idPrefix }: { idPrefix: string }) {
-  const { solutionDoorLocks: t } = await getDictionary();
+  const { solutionDoorLocks: t, common } = await getDictionary();
   const c = t.unlock;
   return (
     <Section ground="band" labelledBy={`${idPrefix}-unlock-title`} className="lk-unlock" moment>
       <div>
-        <h2 id={`${idPrefix}-unlock-title`} className="section-title">
+        <p className="in-eyebrow section-kicker">{common.kickers.how}</p>
+        <h2 id={`${idPrefix}-unlock-title`} className="section-title" data-heading-reveal>
           {c.heading}
         </h2>
         <p className="section-lead">{c.lead}</p>

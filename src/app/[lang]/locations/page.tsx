@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { LocationMarkets } from "@/components/locations/LocationMarkets";
-import { LocationOffices } from "@/components/locations/LocationOffices";
+import { InsideVisit } from "@/components/home-inside/InsideVisit";
+import { ScrollReveals } from "@/components/inside/ScrollReveals";
+import { SmoothScroll } from "@/components/inside/SmoothScroll";
+import "@/components/inside/inside.css";
+import "@/components/home-inside/home-inside.css";
 import { ReachMap } from "@/components/home/ReachMap";
 import { ReachBand } from "@/components/ui/ReachBand";
 import { ClosePanel } from "@/components/ui/ClosePanel";
@@ -26,7 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * T2 Locations hub (Master Plan 12 #6; Design Doc 10.1 T2): where to visit in the UAE, then the markets AIMS
  * supplies from Dubai, each a page or a preset export quote ("no orphan markets"). Its one dealt moment is
- * SIGNAL, the routes from Dubai to every market drawing once.
+ * SIGNAL, the routes from Dubai to every market drawing once. Round 4 (owner, 2 Dec 2026): the UAE places are home's
+ * visit block (the visitor pass beside the three branches), and the questions take the two-column FAQ.
  */
 export default async function LocationsHub() {
   const t = await getDictionary();
@@ -57,10 +62,11 @@ export default async function LocationsHub() {
           })),
         }}
       />
-      <LocationOffices id="uae" />
+      <InsideVisit id="uae" eyebrow={t.locations.common.kickers.visit} showAll={false} fit />
       <ReachBand
         id="delivery"
         titleId="delivery-title"
+        kicker={t.locations.common.kickers.delivery}
         heading={c.deliveryHeading}
         lead={c.deliveryLead}
         map={<ReachMap labels={t.home.reach} />}
@@ -75,6 +81,8 @@ export default async function LocationsHub() {
         action={{ href: href("/quote?need=export"), label: c.cta.action }}
         secondary={{ href: href("/contact"), label: c.cta.secondary }}
       />
+      <SmoothScroll />
+      <ScrollReveals />
     </main>
   );
 }

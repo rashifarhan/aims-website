@@ -3,7 +3,8 @@ import { localePath } from "@/i18n/config";
 import { legalPage, type LegalSlug } from "@/content/pages";
 import { outline } from "@/lib/editorial";
 import { EditorialBlocks } from "./EditorialBlocks";
-import { PageHero } from "@/components/ui/PageHero";
+import { PageIntro } from "@/components/page-intro/PageIntro";
+import "@/components/inside/skin.css";
 import { OnThisPage } from "./OnThisPage";
 import "./editorial.css";
 
@@ -19,9 +20,10 @@ export async function LegalPage({ slug }: { slug: LegalSlug }) {
   const page = legalPage(slug);
   const index = outline(page.blocks);
   return (
-    <main id="main" className="w-full flex-1">
-      <PageHero
-        variant="compact"
+    <main id="main" className="d2 w-full flex-1">
+      <PageIntro
+        id="hero-title"
+        compact
         crumbs={[
           { href: localePath(locale, "/"), label: t.common.home },
           { href: localePath(locale, `/${slug}`), label: c[slug] },

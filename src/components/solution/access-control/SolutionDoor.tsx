@@ -15,7 +15,8 @@ export async function SolutionDoor({ idPrefix }: { idPrefix: string }) {
     <section className="section section-band t3-door" aria-labelledby={`${idPrefix}-door-title`}>
       <div className="wrap">
         <div className="t3-door-head">
-          <h2 id={`${idPrefix}-door-title`} className="section-title">
+          <p className="in-eyebrow section-kicker">{t.common.kickers.how}</p>
+          <h2 id={`${idPrefix}-door-title`} className="section-title" data-heading-reveal>
             {c.heading}
           </h2>
           <p className="section-lead">{c.lead}</p>

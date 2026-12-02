@@ -265,7 +265,8 @@
 .hs-runs {
   text-align: end;
 }
-.hs-name h3 {
+.hs-name .hs-title {
+  display: block;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 750;
@@ -273,7 +274,7 @@
   font-size: 1.5rem;
   letter-spacing: -0.01em;
 }
-.hs-name > span {
+.hs-name > span:not(.hs-title) {
   display: block;
   margin-block-start: 0.25rem;
   color: var(--color-night-muted);
@@ -305,7 +306,7 @@
   .hs-runs {
     text-align: start;
   }
-  .hs-name h3 {
+  .hs-name .hs-title {
     font-size: 1.25rem;
   }
 }
@@ -808,4 +809,67 @@
     margin-block: 2.5rem 2rem;
     font-size: 20vw;
   }
+}
+
+/* ---- On inner pages (owner, 2 Dec 2026: inner pages reuse home's sections) ---- */
+/* As tall as its content: an inner page keeps its own rhythm rather than home's one screen per section. */
+.in-section.in-fit {
+  min-height: auto;
+  padding-block: var(--section-space);
+}
+/* The figures and reviews on the night band (the solutions hub): mono labels and lines in night's own tones. */
+.in-night.hf .hf-label,
+.in-night.hf .hf-reviews h3 {
+  color: var(--color-night-muted);
+}
+.in-night.hf .hf-row {
+  border-color: color-mix(in srgb, var(--color-paper) 22%, transparent);
+}
+.in-night.hf .hf-row > li {
+  border-color: color-mix(in srgb, var(--color-paper) 22%, transparent);
+}
+/* The job ticket unpinned on an inner page (JourneyBand pinned={false}): the band keeps the section rhythm and the
+   steps read as a list beside the sticky ticket, a size down from the pinned step. */
+.hj[data-static] .hj-pin {
+  padding-block: var(--section-space);
+}
+.hj[data-static] .hj-step h3 {
+  font-size: 1.6rem;
+  margin-block-end: 0.6rem;
+}
+.hj[data-static] .hj-step + .hj-step {
+  margin-block-start: 0;
+  padding-block-start: 1.75rem;
+  border-block-start: 1px dashed color-mix(in srgb, var(--color-paper) 20%, transparent);
+}
+.hj[data-static] .hj-step {
+  padding-block-end: 1.5rem;
+}
+@media (max-width: 767px) {
+  .hj[data-static] .hj-step h3 {
+    font-size: 1.35rem;
+  }
+}
+/* A package without a built page leaves for aimsuae.me: its ↗ takes a fourth column (SoftwareScreen). */
+.hs-row:has(> .home-external-mark) {
+  grid-template-columns: 2.5rem 1fr auto auto;
+}
+.hs-row > .home-external-mark {
+  color: var(--color-night-muted);
+}
+@media (max-width: 767px) {
+  .hs-row:has(> .home-external-mark) {
+    grid-template-columns: 1fr;
+  }
+}
+/* On an inner page the screen needs no home-height floor: a short list stays a short screen. */
+.in-fit .hs-screen {
+  min-block-size: 0;
+}
+/* The software spotlight as a hero's picture (the software hub): as tall as its rows, the full column wide. */
+.pi-visual .hs-bezel {
+  inline-size: 100%;
+}
+.pi-visual .hs-screen {
+  min-block-size: 0;
 }

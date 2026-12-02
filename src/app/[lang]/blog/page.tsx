@@ -4,7 +4,8 @@ import { localePath } from "@/i18n/config";
 import { fmt } from "@/i18n/format";
 import { alternates } from "@/lib/seo";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
-import { PageHero } from "@/components/ui/PageHero";
+import { PageIntro } from "@/components/page-intro/PageIntro";
+import "@/components/inside/skin.css";
 import { Section } from "@/components/ui/Section";
 import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
 import { ClosePanel } from "@/components/ui/ClosePanel";
@@ -32,9 +33,10 @@ export default async function Blog() {
   const list = articles();
   const href = (p: string) => localePath(locale, p);
   return (
-    <main id="main" className="w-full flex-1">
-      <PageHero
-        variant="compact"
+    <main id="main" className="d2 w-full flex-1">
+      <PageIntro
+        id="hero-title"
+        compact
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/blog"), label: t.blog.crumb },

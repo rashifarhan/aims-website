@@ -25,7 +25,8 @@ export async function SolutionSite() {
   return (
     <Section className="hs-site" moment labelledBy="site-plan-title">
       <div className="hs-heading">
-        <h2 id="site-plan-title" className="section-title">
+        <p className="in-eyebrow section-kicker">{t.solutionsHub.kickers.site}</p>
+        <h2 id="site-plan-title" className="section-title" data-heading-reveal>
           {copy.title}
         </h2>
         <p className="section-lead">{copy.lead}</p>

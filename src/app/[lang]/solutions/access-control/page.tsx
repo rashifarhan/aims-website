@@ -5,6 +5,7 @@ import { alternates } from "@/lib/seo";
 import { SOLUTION_PAGES } from "@/content/solutionPages";
 import { SolutionIntro } from "@/components/solution/SolutionIntro";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
+import { ScrollReveals } from "@/components/inside/ScrollReveals";
 import { SolutionDoor } from "@/components/solution/access-control/SolutionDoor";
 import { SolutionMethods } from "@/components/solution/SolutionMethods";
 import { SolutionProducts } from "@/components/solution/SolutionProducts";
@@ -59,6 +60,7 @@ export default async function AccessControlSolution() {
         secondary={{ href: localePath(locale, `/products/${PAGE.family}`), label: c.cta.secondary }}
       />
       <SmoothScroll />
+      <ScrollReveals />
     </main>
   );
 }

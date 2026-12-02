@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
+import { fmt } from "@/i18n/format";
 import { alternates } from "@/lib/seo";
-import { COMPANY_FIGURES, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
+import { products } from "@/content/catalogue";
+import { FAMILIES } from "@/content/taxonomy";
+import { COMPANY_NAME, CONTACT, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 import { AboutStory } from "@/components/company/AboutStory";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { PageIntro } from "@/components/page-intro/PageIntro";
-import "@/components/inside/skin.css";
 import { ReachMap } from "@/components/home/ReachMap";
 import { ReachBand } from "@/components/ui/ReachBand";
-import { LocationCards } from "@/components/contact/LocationCards";
-import { HomeProof } from "@/components/home/HomeProof";
-import "@/components/home/sections.css";
+import { InsideFigures } from "@/components/home-inside/InsideFigures";
+import { InsideVisit } from "@/components/home-inside/InsideVisit";
+import { ScrollReveals } from "@/components/inside/ScrollReveals";
+import "@/components/inside/skin.css";
 import "@/components/signature/reach.css";
 import "@/components/company/company.css";
+import "@/components/home-inside/home-inside.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { about: c } = await getDictionary();
@@ -21,10 +25,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * About & showrooms (Master Plan 12 #7; Design Doc 10.1 T10: story, fact sheet, showrooms, partner
- * status, testimonials). The company-stated figures and AIMS's published reviews are the homepage's
- * proof section, unchanged. The one dealt moment is SIGNAL, the shared reach map, in a band of its
- * own (as on /contact). No team names or photos: AIMS has not supplied them.
+ * About & showrooms (Master Plan 12 #7; Design Doc 10.1 T10: story, fact sheet, showrooms, partner status,
+ * testimonials). Round 4 (owner, 2 Dec 2026), from home: the fact sheet on the hero's ticket, the products the story
+ * names as family tiles, the four company figures counted once with the published reviews (InsideFigures), the reach
+ * map on the page's one dark band (SIGNAL, the dealt moment) and home's visit block. No team names or photos: AIMS
+ * has not supplied them.
  */
 export default async function About() {
   const t = await getDictionary();
@@ -32,7 +37,7 @@ export default async function About() {
   const c = t.about;
   const href = (p: string) => localePath(locale, p);
   return (
-    <main id="main" className="d2 co-about w-full flex-1">
+    <main id="main" className="d2 w-full flex-1">
       <PageIntro
         id="hero-title"
         crumbs={[
@@ -45,26 +50,29 @@ export default async function About() {
         secondary={{ href: href("/quote"), label: c.secondary }}
         fact={ZKTECO_AUTHORIZATION_CONFIRMED ? t.common.partnerConfirmed : t.common.partner}
         ticket={{
-          // AIMS's company figures (src/lib/site.ts).
-          title: t.wordStage.aboutTicket,
-          rows: COMPANY_FIGURES.map((f) => ({
-            label: t.home.proof[f.key],
-            value: <span dir="ltr">{`${f.value.toLocaleString("en")}${f.suffix}`}</span>,
-          })),
+          // The fact sheet reads site.ts and the catalogue; the partner line stands under the actions.
+          title: c.factsHeading,
+          rows: [
+            { label: c.facts.company, value: <span dir="ltr">{COMPANY_NAME}</span> },
+            { label: c.facts.offices, value: c.facts.officesValue },
+            {
+              label: c.facts.catalogue,
+              value: fmt(c.facts.catalogueValue, { count: products().length, families: FAMILIES.length }),
+            },
+            { label: c.facts.email, value: <span dir="ltr">{CONTACT.email}</span> },
+          ],
         }}
       />
       <AboutStory />
-      {/* Premium pass: proof and reach share one night ground, so the page has one night band before the close. */}
-      <div className="co-night-pair section-night">
-        <HomeProof />
-        <ReachBand
-          titleId="contact-reach-title"
-          heading={t.contactPage.reachTitle}
-          lead={t.contactPage.reachLead}
-          map={<ReachMap labels={t.home.reach} />}
-        />
-      </div>
-      <LocationCards t={t.contactPage} id="showrooms" />
+      <InsideFigures id="about-figures" fit />
+      <ReachBand
+        titleId="contact-reach-title"
+        kicker={c.reachKicker}
+        heading={t.contactPage.reachTitle}
+        lead={t.contactPage.reachLead}
+        map={<ReachMap labels={t.home.reach} />}
+      />
+      <InsideVisit id="showrooms" fit />
       <ClosePanel
         id="about-close-title"
         heading={c.closeHeading}
@@ -72,6 +80,7 @@ export default async function About() {
         action={{ href: href("/quote"), label: c.closeAction }}
         secondary={{ href: href("/contact"), label: c.closeSecondary }}
       />
+      <ScrollReveals />
     </main>
   );
 }

@@ -8,7 +8,10 @@ import { Wordmark } from "./Wordmark";
 import { FooterContact } from "./FooterContact";
 import { FooterLinks, footerLinkClass } from "./FooterLinks";
 
-/** The four stand-in photographs on the home page: Commons file page and author (README → Decisions). */
+/**
+ * The stand-in photographs the site shows (home's places, the solutions hub's place cards): Commons file page and
+ * author (README → Decisions). The restaurant is cropped and its sign blurred, so its credit says "cropped".
+ */
 const STAND_IN_CREDITS = [
   {
     key: "office",
@@ -29,6 +32,11 @@ const STAND_IN_CREDITS = [
     key: "lobby",
     author: "Fabtron",
     href: "https://commons.wikimedia.org/wiki/File:Drop_Arm_Optical_Turnstiles.jpg",
+  },
+  {
+    key: "restaurant",
+    author: "JIP",
+    href: "https://commons.wikimedia.org/wiki/File:Restaurant_area_of_Fennia_block_completely_empty.jpg",
   },
 ] as const;
 

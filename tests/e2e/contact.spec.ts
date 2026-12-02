@@ -94,10 +94,11 @@ test("three branches with real numbers and map links; no embedded map", async ({
     (r) => !r.url().startsWith("http://localhost") && !r.url().startsWith("data:") && external.push(r.url()),
   );
   await page.goto("/contact");
-  const branches = page.getByRole("region", { name: "Visit or call" });
+  // Round 4: the branches are home's visit block, the showroom first.
+  const branches = page.getByRole("region", { name: "Let’s talk in person." });
   await expect(branches.getByRole("heading", { level: 3 })).toHaveText([
-    "Head office, Dubai",
-    "Dubai showroom",
+    "Deira showroom",
+    "Dubai head office",
     "Abu Dhabi office",
   ]);
   for (const tel of ["+97142523253", "+97148808445", "+97125466047"]) {

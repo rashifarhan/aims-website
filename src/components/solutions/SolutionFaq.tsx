@@ -1,28 +1,8 @@
-import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import Link from "next/link";
-import { localePath } from "@/i18n/config";
-import { Faq } from "@/components/ui/Faq";
-import { Section } from "@/components/ui/Section";
+import { getDictionary } from "@/i18n/dictionaries";
+import { FaqSection } from "@/components/ui/FaqSection";
 
+/** The hub's questions before choosing, in the one FAQ section (ui/FaqSection). */
 export async function SolutionFaq() {
-  const t = await getDictionary();
-  const faq = t.solutionsHub.faq;
-  return (
-    <Section labelledBy="solution-faq-title" className="solution-faq">
-      <Faq
-        items={faq.items}
-        intro={
-          <>
-            <h2 id="solution-faq-title" className="section-title">
-              {faq.title}
-            </h2>
-            <p className="section-lead">{faq.lead}</p>
-            <Link href={localePath(await getLocale(), "/quote")} className="home-text-link mt-6">
-              {faq.action}
-            </Link>
-          </>
-        }
-      />
-    </Section>
-  );
+  const faq = (await getDictionary()).solutionsHub.faq;
+  return <FaqSection id="solution-faq-title" title={faq.title} lead={faq.lead} items={faq.items} />;
 }

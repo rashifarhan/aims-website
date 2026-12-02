@@ -70,10 +70,11 @@ test("old warranty and FAQ URLs land on their sections, with AIMS's text", async
 
 test("about: company facts from site.ts, no founding year, the showrooms anchor", async ({ page }) => {
   await page.goto("/about");
-  await expect(page.locator(".co-facts")).toContainText("AIMS Security Systems Trading LLC");
+  // Round 4: the fact sheet is the intro's ticket.
+  await expect(page.locator(".pi-ticket")).toContainText("AIMS Security Systems Trading LLC");
   await expect(page.locator("main")).not.toContainText(/established in|founded in|since 20\d\d/i);
   // The figures stand as AIMS's own statement, with no "stated by" note (owner, 2 Dec 2026).
-  await expect(page.locator(".home-proof-band")).toContainText("2,200+");
+  await expect(page.locator("#about-figures")).toContainText("2,200+");
   await expect(page.locator("main")).not.toContainText(/stated by AIMS/i);
   // Direction 2: the intro's first action.
   await page.locator(".pi-actions .in-pill").click();
@@ -92,91 +93,42 @@ test("services: four cards open live pages; the quote action presets installatio
   await expect(page.locator('main a[href="/ar/quote?need=install"]')).toHaveCount(3);
 });
 
-// The dealt moments play once and only when their band is on screen (taste motion.md; CLAUDE.md §3).
-for (const [path, part] of [["/services", ".verify-line"]] as const) {
-  test(`${path}: the moment waits for its band, plays once, and ends drawn`, async ({ page }) => {
+// Round 4 (owner, 2 Dec 2026): the dealt moment of /services and /support is home's job ticket (JourneyBand), pinned
+// on a desktop; under reduced motion and on a phone every step stands in the flow.
+for (const [path, id, total] of [
+  ["/services", "#services-process", 5],
+  ["/support", "#process", 3],
+] as const) {
+  test(`${path}: the job ticket pins on a desktop and steps through its stages`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "Covered by the reduced-motion test below");
     await page.goto(path);
-    const moment = page.locator("[data-moment]");
-    await expect(moment).toHaveCount(1);
-    await expect(moment).not.toHaveAttribute("data-played", "true");
-    await expect(page.locator("html")).toHaveAttribute("data-effects", "on");
-    await moment.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(moment).toHaveAttribute("data-played", "true");
-    await settle(page);
-    const offsets = await page
-      .locator(`${part}`)
-      .evaluateAll((els) => els.map((el) => getComputedStyle(el).strokeDashoffset));
-    expect(offsets.every((o) => parseFloat(o) === 0)).toBe(true);
-    // Scrolling away and back does not replay it. Only the moment's own animations count.
-    await page.evaluate(() => scrollTo(0, 0));
-    await moment.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    expect(
-      await moment.evaluate(
-        (el) =>
-          el
-            .getAnimations({ subtree: true })
-            .filter((a) => a.playState === "running" && a.timeline instanceof DocumentTimeline).length,
-      ),
-    ).toBe(0);
+    const band = page.locator(id);
+    await expect(band).toHaveAttribute("data-motion", "pinned");
+    await expect(band.locator(".hj-step")).toHaveCount(total);
+    const last = total - 1;
+    await band.evaluate(
+      (el, [i, n]) => {
+        const header = document.querySelector("header")?.offsetHeight ?? 0;
+        const start = el.getBoundingClientRect().top + scrollY - header;
+        const end = start + (el as HTMLElement).offsetHeight - innerHeight + header;
+        scrollTo({ top: start + ((i + 0.5) / n) * (end - start), behavior: "instant" });
+      },
+      [last, total],
+    );
+    await expect(band.locator(".hj-row").nth(last)).toHaveAttribute("data-state", "now");
+    await expect(band.locator(".hj-row").nth(0)).toHaveAttribute("data-state", "done");
   });
 
-  test(`${path}: under reduced motion the moment rests on its final frame`, async ({ browser }) => {
+  test(`${path}: under reduced motion every step stands in the flow`, async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto(path);
-    await expect(page.locator("html")).not.toHaveAttribute("data-effects", "on");
-    const styles = await page
-      .locator(`${part}, .verify-disc`)
-      .evaluateAll((els) =>
-        els.map((el) => ({ offset: getComputedStyle(el).strokeDashoffset, opacity: getComputedStyle(el).opacity })),
-      );
-    expect(styles.length).toBeGreaterThan(0);
-    for (const s of styles) {
-      expect(parseFloat(s.offset || "0")).toBe(0);
-      expect(s.opacity).toBe("1");
-    }
+    await expect(page.locator(id)).not.toHaveAttribute("data-motion");
+    for (const step of await page.locator(`${id} .hj-step`).all()) await expect(step).toBeVisible();
+    await expect(page.locator(`${id} .hj-ticket`)).toHaveAttribute("aria-hidden", "true");
     await context.close();
   });
 }
-
-// Support's dealt moment (CLAUDE.md §3): the support route plays once in view and rests drawn.
-test.describe("support route moment", () => {
-  test("waits for its section, plays once, then stands", async ({ page }) => {
-    await page.goto("/support");
-    await expect(page.locator("html")).toHaveAttribute("data-effects", "on");
-    const section = page.locator("#process");
-    await expect(section).not.toHaveAttribute("data-played");
-    await expect(page.locator(".support-route .sr-disc")).toHaveCSS("opacity", "0");
-    await section.locator(".support-route").evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(section).toHaveAttribute("data-played", "true");
-    await expect(page.locator(".support-route .sr-disc")).toHaveCSS("opacity", "1", { timeout: 4000 });
-    await expect
-      .poll(
-        () =>
-          section.evaluate(
-            (el) =>
-              el
-                .getAnimations({ subtree: true })
-                .filter(
-                  (a) =>
-                    a instanceof CSSAnimation && a.playState === "running" && a.timeline instanceof DocumentTimeline,
-                ).length,
-          ),
-        { timeout: 4000 },
-      )
-      .toBe(0);
-  });
-
-  test("reduced motion shows the finished route", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/ar/support");
-    await expect(page.locator("html")).not.toHaveAttribute("data-effects", "on");
-    for (const part of [".sr-node", ".sr-disc"])
-      await expect(page.locator(`.support-route ${part}`)).toHaveCSS("opacity", "1");
-    // The route is decorative; the steps carry its meaning for screen readers.
-    await expect(page.locator(".support-route")).toHaveAttribute("aria-hidden", "true");
-  });
-});
 
 test("/about: the reach map waits for its band, draws once, and ends drawn", async ({ page }) => {
   await page.goto("/about");

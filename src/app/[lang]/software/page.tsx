@@ -10,7 +10,12 @@ import { SoftwareEnquiryButton } from "@/components/software/SoftwareEnquiryButt
 import { SoftwareCard } from "@/components/software/SoftwareCard";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
-import { PageHead } from "@/components/inside/PageHead";
+import { ScrollReveals } from "@/components/inside/ScrollReveals";
+import { PageIntro } from "@/components/page-intro/PageIntro";
+import { SoftwareScreen } from "@/components/home-inside/SoftwareScreen";
+import { JourneyBand } from "@/components/home-inside/JourneyBand";
+import { FaqSection } from "@/components/ui/FaqSection";
+import "@/components/home-inside/home-inside.css";
 import { Section } from "@/components/ui/Section";
 import { SoftwareFilter, SoftwareFilterView, type SoftwareFilterItem } from "@/components/software/SoftwareFilter";
 import "@/components/catalogue/catalogue.css";
@@ -32,9 +37,12 @@ const ORDER = ["biotime-9-5", "biotimecloud", "zkbio-cvsecurity", "zkbio-cvacces
 const rank = (slug: string) => (ORDER.includes(slug) ? ORDER.indexOf(slug) : ORDER.length);
 
 /**
- * T6 Software Download Centre (Master Plan 12 #4, 14; Design Doc 10.1): title and one action, type
- * filters in the URL, one card per AIMS software page, and a closing band. No file is published yet,
- * so the action is an installation quote, never a download (CLAUDE.md §1).
+ * T6 Software Download Centre (Master Plan 12 #4, 14; Design Doc 10.1): the intro pair, type filters in the URL, one
+ * card per AIMS software page, how software is supplied, questions and a closing band. No file is published yet, so
+ * the action is an installation quote, never a download (CLAUDE.md §1). Round 4 (owner, 2 Dec 2026): the hero's end
+ * side is home's software spotlight (the four platforms AIMS leads with on a terminal's screen, standing still), the
+ * supply steps are home's job ticket on the page's one night band and its dealt moment (pinned), and the questions
+ * take the two-column FAQ.
  */
 export default async function SoftwareCentre() {
   const t = await getDictionary();
@@ -74,9 +82,20 @@ export default async function SoftwareCentre() {
     basePath: href("/software"),
     labels: { label: c.filterLabel, all: c.all, types: c.types, count: c.count, countOne: c.countOne },
   };
+  const h = t.home.software;
+  const spotlight = [
+    { slug: "biotime-9-5", purpose: h.purposeAttendance, runs: h.runsAttendance },
+    { slug: "biotimecloud", purpose: h.purposeCloud, runs: h.runsCloud },
+    { slug: "zkbio-cvsecurity", purpose: h.purposeCvsecurity, runs: h.runsBrowser },
+    { slug: "zkbio-cvaccess", purpose: h.purposeCvaccess, runs: h.runsBrowser },
+  ];
+  const owners = t.services.process.steps;
+  const setup = t.softwarePage.setup;
+  const i = t.home.inside;
   return (
     <main id="main" className="d2">
-      <PageHead
+      <PageIntro
+        id="software-title"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/software"), label: t.softwarePage.software },
@@ -87,6 +106,7 @@ export default async function SoftwareCentre() {
         // The hub's own ask (Help me choose software), the same quote link as SoftwareEnquiryButton.
         primary={{ href: `${href("/quote")}?software=guidance`, label: c.primary }}
         secondary={{ href: href("/contact"), label: c.secondary }}
+        visual={<SoftwareScreen rows={spotlight} reveal={false} nameAs="span" />}
       />
       <Section ground="band" labelledBy="sw-centre-list" className="sw-centre">
         {/* Names the region and keeps headings in order (h1, h2, card h3s), without a second visible title. */}
@@ -97,6 +117,22 @@ export default async function SoftwareCentre() {
           <SoftwareFilter {...filter} />
         </Suspense>
       </Section>
+      <JourneyBand
+        id="sw-supply"
+        eyebrow={c.kickers.setup}
+        heading={setup.heading}
+        lead={c.setupLead}
+        ownerLabel={t.services.process.owner}
+        ticket={{ title: i.ticket, place: i.ticketPlace, done: i.done, now: i.now }}
+        steps={setup.steps.map((step, k) => ({
+          title: step.title,
+          body: step.body,
+          // The first step is the buyer's, the others AIMS's, as each step's own wording says.
+          who: (k === 0 ? owners[0] : owners[1]).owner,
+          points: [],
+        }))}
+      />
+      <FaqSection id="sw-centre-faq" title={c.faqHeading} items={setup.faq} />
       <ClosePanel
         id="sw-centre-close"
         heading={c.close.heading}
@@ -104,6 +140,7 @@ export default async function SoftwareCentre() {
         action={<SoftwareEnquiryButton slug="guidance" label={c.primary} quoteHref={href("/quote")} />}
       />
       <SmoothScroll />
+      <ScrollReveals />
     </main>
   );
 }

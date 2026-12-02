@@ -17,6 +17,7 @@ export type ProcessCopy = SectionCopy & {
   owner: string;
   steps: readonly { title: string; body: string; owner: string }[];
 };
-export type FaqCopy = { heading: string; items: readonly { q: string; a: string }[] };
+/** `lead` is the one line under the heading; `kicker` overrides the shared "Questions" eyebrow. */
+export type FaqCopy = { heading: string; lead?: string; kicker?: string; items: readonly { q: string; a: string }[] };
 /** One option card: `icon` is a path on the 32px explainer grid (optionIcons.ts), `count` a ready label. */
 export type OptionItem = { key: string; icon: string; title: string; body: string; href: string; count: string };

@@ -385,50 +385,142 @@ html.lenis body {
   overflow: clip;
 }
 
-/* The short head of a page for choosing (PageHead; the listings' search head): crumbs, the H1 and one line on the
-   page's cream with no rule under it (owner, 2 Dec 2026: one ground, so space alone separates it), short enough that the choices share the first screen
-   with it (client decision, 28 Nov 2026). */
-.page-head {
-  background: var(--color-page);
-}
-/* One column: the actions sit under the lead on the start side, as in every intro (owner review, 2 Dec 2026). */
-.page-head-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5rem;
-  padding-block: 1.25rem 1.5rem;
-}
+/* The listings' head words beside their search (PageHeadCopy). */
 .page-head-copy {
   max-inline-size: 40rem;
 }
-.page-head h1 {
-  margin: 0.25rem 0 0.4rem;
+
+/* Product tiles (inside/RangeTiles): a white card with AIMS's cut-out standing in it, name and count under a dashed
+   rule, the whole card one link with home's hover layer. Fills the row: two to four a row by the space it has. */
+.rt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Five tiles (the families on the location pages) would leave one alone on a row: three, then two wider ones. */
+@media (min-width: 640px) {
+  .rt[data-count="5"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .rt[data-count="5"] > li {
+    grid-column: span 2;
+  }
+  .rt[data-count="5"] > li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 639px) {
+  .rt[data-count="5"] > li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+.rt-tile {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border: 1px solid var(--color-ticket-line);
+  border-radius: 1rem;
+  background: var(--color-paper);
+  color: var(--color-ticket-ink);
+  transition:
+    transform var(--duration-card) var(--ease-out),
+    border-color var(--duration-hover) ease;
+}
+.rt-well {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  block-size: 9.5rem;
+  padding: 1rem 1rem 0.75rem;
+}
+.rt-well img {
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  transition: transform 600ms var(--ease-out);
+  transform-origin: 50% 100%;
+}
+.rt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-start: auto;
+  padding: 0.85rem 1rem 0.95rem;
+  border-block-start: 1px dashed var(--color-ticket-line);
+}
+.rt-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-inline-size: 0;
+}
+.rt-name {
   font-family: var(--font-display);
   font-weight: 750;
   font-stretch: 112%;
-  font-size: var(--text-stage-title-phone);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
-.page-head p {
-  margin: 0;
-  color: var(--color-ink-600);
-  line-height: 1.5;
+:lang(ar) .rt-name {
+  letter-spacing: 0;
 }
-@media (min-width: 1024px) {
-  .page-head-inner {
-    padding-block: 1.25rem 1.75rem;
+.rt-count {
+  color: var(--color-green-700);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.rt-arrow {
+  flex: none;
+  transition: translate var(--duration-base) var(--ease-out);
+}
+[dir="rtl"] .rt-arrow {
+  scale: -1 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rt-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-ticket-ink);
   }
-  .page-head h1 {
-    font-size: var(--text-stage-title);
+  .rt-tile:hover .rt-well img {
+    transform: scale(1.03);
   }
-  .page-head p {
-    font-size: 1.0625rem;
+  .rt-tile:hover .rt-arrow {
+    translate: 3px 0;
+  }
+  [dir="rtl"] .rt-tile:hover .rt-arrow {
+    translate: -3px 0;
   }
 }
-/* The choices start right under the head, not a full section rhythm below it. */
-.page-head + .section {
-  padding-block-start: clamp(1.75rem, 4vh, 2.5rem);
+.rt-tile:active {
+  transform: translateY(0);
+}
+@media (max-width: 639px) {
+  .rt {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .rt-well {
+    block-size: 7.5rem;
+  }
+  .rt-name {
+    font-size: 0.9375rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt-tile,
+  .rt-well img,
+  .rt-arrow {
+    transition: none;
+  }
 }

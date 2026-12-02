@@ -14,7 +14,9 @@ import { fmt } from "@/i18n/format";
 import { alternates } from "@/lib/seo";
 import { LocationInside } from "./LocationInside";
 import { LocationModels } from "./LocationModels";
-import { LocationOffices } from "./LocationOffices";
+import { InsideVisit } from "@/components/home-inside/InsideVisit";
+import { ScrollReveals } from "@/components/inside/ScrollReveals";
+import "@/components/home-inside/home-inside.css";
 import { LocationSteps } from "./LocationSteps";
 import "@/components/inside/inside.css";
 import "@/components/inside/skin.css";
@@ -34,6 +36,8 @@ export async function locationMetadata(market: LocationMarket): Promise<Metadata
  * T7 location page (Master Plan 12 #32–35, 14) in direction 2 (CLAUDE.md → Design rules): the calm light intro with
  * its hero model (owner feedback, 1 Dec 2026), the place's facts right after it; then where to visit (Dubai), the
  * models with Add to quote, delivery beside the SIGNAL map, FAQ (support and warranty) and the destination-preset quote.
+ * Round 4 (owner, 2 Dec 2026): the place's ticket stands beside the range as product tiles, Dubai's places are home's
+ * visit block, and the hero's model stands on the cream with no frame.
  */
 export async function LocationPage({ market }: { market: LocationMarket }) {
   const t = await getDictionary();
@@ -63,12 +67,13 @@ export async function LocationPage({ market }: { market: LocationMarket }) {
         }
       />
       <LocationInside market={market} faqId={`${id}-faq-title`} />
-      {market === "dubai" && <LocationOffices id="visit" />}
+      {market === "dubai" && <InsideVisit id="visit" eyebrow={common.kickers.visit} fit />}
       {/* Dubai's offices take the band above; Oman and Kenya open on the models, so those take it. */}
       <LocationModels id="models" preset={page.preset} ground={market === "dubai" ? "paper" : "band"} />
       <ReachBand
         id="delivery"
         titleId="delivery-title"
+        kicker={common.kickers.delivery}
         heading={c.reachHeading}
         lead={c.reachLead}
         map={
@@ -89,6 +94,7 @@ export async function LocationPage({ market }: { market: LocationMarket }) {
         secondary={{ href: href("/locations"), label: common.allLocations }}
       />
       <SmoothScroll />
+      <ScrollReveals />
     </main>
   );
 }

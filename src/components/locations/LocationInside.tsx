@@ -6,11 +6,14 @@ import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { LOCATION_PAGES, type LocationMarket } from "@/lib/locationPages";
 import { CONTACT, LOCATIONS } from "@/lib/site";
+import { RangeTiles } from "@/components/inside/RangeTiles";
+import { familyTiles } from "@/components/inside/familyTiles";
 
 /**
  * The panel after a location page's intro (direction 2): the place on a ticket, every value from site.ts
  * or the page's own copy (CLAUDE.md, Truth). Dubai is the showroom to visit; Oman and Kenya are supplied from the
- * Deira head office, and no office there is claimed (lib/locationPages). Then the quote and shortcuts down the page.
+ * Deira head office, and no office there is claimed (lib/locationPages). Beside it the range AIMS supplies there, as
+ * home's family tiles with real counts (owner, 2 Dec 2026: the end side stood empty). Then the quote and shortcuts.
  */
 export async function LocationInside({ market, faqId }: { market: LocationMarket; faqId: string }) {
   const t = await getDictionary();
@@ -78,6 +81,10 @@ export async function LocationInside({ market, faqId }: { market: LocationMarket
       <div className="ps-fam-grid">
         <div className="ps-fam-copy">
           <Ticket title={c.eyebrow} titleAs="h2" rows={rows} className="ps-ticket" />
+          <div className="ps-range">
+            <p className="ps-line">{common.rangeLine}</p>
+            <RangeTiles tiles={familyTiles(t, locale)} label={common.kickers.range} />
+          </div>
         </div>
       </div>
       <div className="ps-bottom">

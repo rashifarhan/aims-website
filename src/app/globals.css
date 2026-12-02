@@ -343,7 +343,6 @@
   .ui-display,
   .home-display,
   .section-title,
-  .page-hero h1,
   .ui-close-title,
   .home-figure {
     font-family: var(--font-display);
@@ -352,7 +351,7 @@
     letter-spacing: var(--tracking-display);
   }
   /* Arabic keeps its own font and spacing (Design Doc 13): no negative tracking on joined letters. */
-  :lang(ar) :is(.ui-display, .home-display, .section-title, .page-hero h1, .ui-close-title) {
+  :lang(ar) :is(.ui-display, .home-display, .section-title, .ui-close-title) {
     letter-spacing: 0;
   }
 }

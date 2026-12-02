@@ -5,12 +5,15 @@ import "@/components/inside/skin.css";
 import { ContactRouter } from "@/components/contact/ContactRouter";
 import { ReachMap } from "@/components/home/ReachMap";
 import { ReachBand } from "@/components/ui/ReachBand";
-import { LocationCards } from "@/components/contact/LocationCards";
+import { ClosePanel } from "@/components/ui/ClosePanel";
+import { InsideVisit } from "@/components/home-inside/InsideVisit";
+import { ScrollReveals } from "@/components/inside/ScrollReveals";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { alternates } from "@/lib/seo";
 import { CONTACT, LOCATIONS } from "@/lib/site";
 import "@/components/signature/reach.css";
+import "@/components/home-inside/home-inside.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
@@ -22,8 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * T9 Contact (Design Doc 10.1; Master Plan ch. 12 row 8, replaces /enquiry). Its one dealt moment is
- * the reach band after the branches: the SIGNAL routes draw once (taste motion.md).
+ * T9 Contact (Design Doc 10.1; Master Plan ch. 12 row 8, replaces /enquiry). Its one dealt moment is the reach band
+ * after the router: the SIGNAL routes draw once (taste motion.md). Round 4 (owner, 2 Dec 2026), from home: the
+ * branches are home's visit block, and the page ends on the shared close.
  */
 export default async function ContactPage() {
   const t = await getDictionary();
@@ -60,13 +64,22 @@ export default async function ContactPage() {
           showroom={{ address: CONTACT.showroomAddress, map: CONTACT.showroomMap }}
         />
       </Section>
-      <LocationCards t={t.contactPage} />
       <ReachBand
         titleId="contact-reach-title"
+        kicker={t.contactPage.reachKicker}
         heading={t.contactPage.reachTitle}
         lead={t.contactPage.reachLead}
         map={<ReachMap labels={t.home.reach} />}
       />
+      <InsideVisit id="branches" eyebrow={t.contactPage.visitKicker} fit />
+      <ClosePanel
+        id="contact-close-title"
+        heading={t.contactPage.closeHeading}
+        body={t.contactPage.salesNext}
+        action={{ href: href("/quote"), label: t.contactPage.closeAction }}
+        secondary={{ href: href("/products"), label: t.contactPage.salesCta }}
+      />
+      <ScrollReveals />
     </main>
   );
 }

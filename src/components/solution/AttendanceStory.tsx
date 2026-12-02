@@ -6,11 +6,11 @@ import { Section } from "@/components/ui/Section";
 
 /** T3 row 2: the "how it works" explainer; the step list is its text equivalent (Design Doc 14). */
 export async function AttendanceStory() {
-  const { solutionTimeAttendance: t } = await getDictionary();
+  const { solutionTimeAttendance: t, common } = await getDictionary();
   const s = t.story;
   return (
     <Section ground="band" labelledBy="ta-story-title">
-      <SectionHeader id="ta-story-title" title={s.heading} lead={s.lead} />
+      <SectionHeader id="ta-story-title" kicker={common.kickers.how} title={s.heading} lead={s.lead} />
       <StoryProgress steps={s.steps.length} label={s.label}>
         <ol className="story-steps">
           {s.steps.map((step, i) => (

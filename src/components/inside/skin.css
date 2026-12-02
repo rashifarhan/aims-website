@@ -17,6 +17,22 @@
   letter-spacing: 0;
   line-height: 1.2;
 }
+/* Home's kicker + heading + lead (owner, 2 Dec 2026: one section-heading system): the kicker is lime on night and
+   green-700 on the cream (5.4:1), the lead takes home's size and measure (inside.css .in-lead). */
+.d2 .section:not(.section-night) .in-eyebrow {
+  color: var(--color-green-700);
+}
+.d2 .section-lead {
+  max-width: 34rem;
+  margin-block-start: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+@media (max-width: 767px) {
+  .d2 .section-lead {
+    font-size: 1.0625rem;
+  }
+}
 
 /*
  * The shared cards (ui/actions.css .ui-card) in direction 2's components (CLAUDE.md → Design rules, Components; owner
@@ -62,14 +78,14 @@
   font-stretch: 112%;
   letter-spacing: -0.015em;
 }
-.d2 :is(.method-count, .home-software-kind, .ui-office-tag, .journey-owner) {
+.d2 :is(.method-count, .home-software-kind, .journey-owner) {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-:lang(ar) .d2 :is(.method-count, .home-software-kind, .ui-office-tag, .journey-owner) {
+:lang(ar) .d2 :is(.method-count, .home-software-kind, .journey-owner) {
   letter-spacing: 0;
 }
 .d2 .method-count {
@@ -85,23 +101,6 @@
 }
 .d2 .journey-icon {
   color: var(--color-ticket-ink);
-}
-
-/* The showroom card: no green plinth; it is the one card in ink, its tag in lime (the accent on a dark ground). */
-.d2 .ui-office-paper.ui-office-featured {
-  border-color: var(--color-ticket-ink);
-  background: var(--color-ticket-ink);
-  color: var(--color-word);
-}
-.d2 .ui-office-paper.ui-office-featured .ui-office-tag {
-  color: var(--color-lime);
-}
-.d2 .ui-office-paper.ui-office-featured .ui-office-address {
-  color: var(--color-night-muted);
-}
-.d2 .ui-office-paper.ui-office-featured .home-text-link,
-.d2 .ui-office-paper.ui-office-featured .home-text-link :is(bdi, span, svg) {
-  color: var(--color-lime);
 }
 
 /* Process steps (ui/JourneySteps): numbers in mono on an ink disc, the path a dashed green-700 line, the finish an

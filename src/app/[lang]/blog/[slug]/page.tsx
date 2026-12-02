@@ -11,7 +11,8 @@ import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
 import { ArticleNext } from "@/components/editorial/ArticleNext";
 import { EditorialBlocks } from "@/components/editorial/EditorialBlocks";
-import { PageHero } from "@/components/ui/PageHero";
+import { PageIntro } from "@/components/page-intro/PageIntro";
+import "@/components/inside/skin.css";
 import { Section } from "@/components/ui/Section";
 import { OnThisPage } from "@/components/editorial/OnThisPage";
 import { articleBySlug, articles } from "@/content/pages";
@@ -48,9 +49,10 @@ export default async function BlogArticle({ params }: PageProps<"/[lang]/blog/[s
   const at = all.indexOf(a);
   const more = [1, 2, 3].map((n) => all[(at + n) % all.length]);
   return (
-    <main id="main" className="w-full flex-1">
-      <PageHero
-        variant="compact"
+    <main id="main" className="d2 w-full flex-1">
+      <PageIntro
+        id="hero-title"
+        compact
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/blog"), label: t.blog.crumb },

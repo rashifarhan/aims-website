@@ -5,6 +5,7 @@ import { alternates } from "@/lib/seo";
 import { SOLUTION_PAGES } from "@/content/solutionPages";
 import { SolutionIntro } from "@/components/solution/SolutionIntro";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
+import { ScrollReveals } from "@/components/inside/ScrollReveals";
 import { AttendanceStory } from "@/components/solution/AttendanceStory";
 import { SolutionMethods } from "@/components/solution/SolutionMethods";
 import { SolutionProducts } from "@/components/solution/SolutionProducts";
@@ -43,7 +44,8 @@ export default async function TimeAttendanceSolution() {
       <AttendanceStory />
       <SolutionMethods idPrefix="ta" page={PAGE} copy={c.methods} />
       <SolutionProducts idPrefix="ta" page={PAGE} copy={c.products} />
-      <SolutionProcess idPrefix="ta" copy={c.process} />
+      {/* The journey ticket is this page's dealt moment (owner, 2 Dec 2026), so it pins here. */}
+      <SolutionProcess idPrefix="ta" copy={c.process} pinned />
       <SolutionSoftware idPrefix="ta" copy={c.software} items={software} />
       <SolutionQuestions idPrefix="ta" copy={c.faq} />
       <ClosePanel
@@ -54,6 +56,7 @@ export default async function TimeAttendanceSolution() {
         secondary={{ href: localePath(locale, `/products/${PAGE.family}`), label: c.cta.secondary }}
       />
       <SmoothScroll />
+      <ScrollReveals />
     </main>
   );
 }

@@ -16,15 +16,19 @@ import { SectionHeader } from "./SectionHeader";
 export function ReachBand({
   id,
   titleId,
+  kicker,
   heading,
   lead,
   link,
   map,
   ground = "night",
+  still = false,
   children,
 }: {
   id?: string;
   titleId: string;
+  /** Home's mono kicker over the heading (one section-heading system, owner 2 Dec 2026). */
+  kicker?: string;
   heading: string;
   lead: string;
   link?: ReactNode;
@@ -32,6 +36,8 @@ export function ReachBand({
   map: ReactNode;
   /** Night green (default), or the light band with the light map. */
   ground?: "night" | "band";
+  /** The finished map with no draw: on a page whose one dealt moment is elsewhere (/services: the job ticket). */
+  still?: boolean;
   children?: ReactNode;
 }) {
   const tone = ground === "band" ? " ui-reach-light" : "";
@@ -40,13 +46,13 @@ export function ReachBand({
       <div className="ui-reach-grid">
         <div className="ui-reach-copy">
           <div className="ui-reach-head">
-            <SectionHeader id={titleId} title={heading} lead={lead} link={link} />
+            <SectionHeader id={titleId} kicker={kicker} title={heading} lead={lead} link={link} />
           </div>
           {children && <div className="ui-reach-body">{children}</div>}
         </div>
         <div className="ui-reach-map">
           {map}
-          <ReachMotion />
+          {!still && <ReachMotion />}
         </div>
       </div>
     </Section>

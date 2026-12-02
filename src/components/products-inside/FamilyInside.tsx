@@ -2,17 +2,21 @@ import Link from "next/link";
 import { StagePill } from "@/components/inside/StagePill";
 import { Ticket } from "@/components/inside/Ticket";
 import { toCard } from "@/content/cards";
-import { productsInFamily } from "@/content/catalogue";
+import { productCutout, productsInFamily } from "@/content/catalogue";
 import { PRODUCT_TYPES, type FamilySlug } from "@/content/taxonomy";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
 import { familyFacts } from "@/lib/familyFacts";
+import { pickTileProducts } from "@/lib/tileProducts";
+import { RangeTiles } from "@/components/inside/RangeTiles";
 import { FAMILY_STAGES, type ProductStage } from "./stages";
 
 /**
  * The panel after a solution page's intro: a ticket of the family's facts, every figure counted from the catalogue
- * (familyFacts; CLAUDE.md, Truth), the model shown (`stage`), and shortcuts that open the family's list filtered.
+ * (familyFacts; CLAUDE.md, Truth), the model shown (`stage`), and beside it the family's types and methods as product
+ * tiles that open the family's list filtered (owner, 2 Dec 2026: the end side held one floating line; product-led
+ * imagery). Each tile shows AIMS's own cut-out of a model it holds, a different one per tile where the range allows.
  */
 export async function FamilyInside({
   family,
@@ -25,7 +29,9 @@ export async function FamilyInside({
   const locale = await getLocale();
   const s = t.productsStage;
   const c = t.catalogue;
-  const facts = familyFacts(productsInFamily(family).map(toCard), PRODUCT_TYPES);
+  const inFamily = productsInFamily(family);
+  const cards = inFamily.map(toCard);
+  const facts = familyFacts(cards, PRODUCT_TYPES);
   const listing = localePath(locale, `/products/${family}`);
   const name = t.families[family].name;
   const join = (parts: string[]) => parts.join(" · ");
@@ -53,12 +59,43 @@ export async function FamilyInside({
       label: c.types[ty.value],
       count: ty.count,
       query: `type=${ty.value}`,
+      has: (card: (typeof cards)[number]) => card.types.includes(ty.value),
     })),
-    ...facts.verify
-      .slice(0, 4)
-      .map((v) => ({ key: v.value, label: c.verify[v.value], count: v.count, query: `verify=${v.value}` })),
-    ...(facts.outdoor ? [{ key: "outdoor", label: s.rowOutdoor, count: facts.outdoor, query: "outdoor=1" }] : []),
-  ].slice(0, 5);
+    ...facts.verify.slice(0, 4).map((v) => ({
+      key: v.value,
+      label: c.verify[v.value],
+      count: v.count,
+      query: `verify=${v.value}`,
+      has: (card: (typeof cards)[number]) => card.verify.includes(v.value),
+    })),
+    ...(facts.outdoor
+      ? [
+          {
+            key: "outdoor",
+            label: s.rowOutdoor,
+            count: facts.outdoor,
+            query: "outdoor=1",
+            has: (card: (typeof cards)[number]) => card.outdoor,
+          },
+        ]
+      : []),
+  ].slice(0, 4);
+  const pictures = pickTileProducts(
+    jumps,
+    inFamily.map((product, i) => ({ product, card: cards[i] })),
+    (jump, { card }) => !!card && jump.has(card),
+    ({ product }) => !!productCutout(product),
+  );
+  const tiles = jumps.map((j, i) => {
+    const picture = pictures[i];
+    return {
+      key: j.key,
+      label: j.label,
+      count: fmt(s.familyCount, { count: j.count }),
+      href: `${listing}?${j.query}`,
+      image: picture && productCutout(picture.product),
+    };
+  });
 
   return (
     <div className="ps-glass ps-fam in-paper">
@@ -68,23 +105,16 @@ export async function FamilyInside({
       <div className="ps-fam-grid">
         <div className="ps-fam-copy">
           <Ticket title={name} titleAs="h2" rows={rows} className="ps-ticket" />
-          <p className="ps-line">{t.families[family].summary}.</p>
+          {tiles.length > 0 && (
+            <div className="ps-range">
+              <p className="ps-line">{t.families[family].summary}.</p>
+              <RangeTiles tiles={tiles} label={s.jumpTo} />
+            </div>
+          )}
         </div>
       </div>
       <div className="ps-bottom">
         <StagePill href={listing}>{fmt(s.seeAll, { count: facts.total })}</StagePill>
-        {jumps.length > 0 && (
-          <div className="ps-jumps" role="group" aria-label={s.jumpTo}>
-            <span className="in-mono" aria-hidden="true">
-              {s.jumpTo}
-            </span>
-            {jumps.map((j) => (
-              <Link key={j.key} href={`${listing}?${j.query}`} className="in-chip" prefetch={false}>
-                {j.label} <b>{j.count}</b>
-              </Link>
-            ))}
-          </div>
-        )}
       </div>
     </div>
   );

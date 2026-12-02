@@ -11,9 +11,13 @@ type Photo = { src: string; w: number; h: number; alt: string };
 
 type Props = {
   id: string;
-  crumbs: Crumb[];
+  /** Left out only where the page has no place in the site (the 404), so no trail or BreadcrumbList is claimed. */
+  crumbs?: Crumb[];
   title: string;
-  lead: string;
+  /** AIMS's English title on an Arabic page keeps lang="en" (CLAUDE.md §7: a blog article). */
+  titleLang?: "en";
+  /** One line; a node when it is more than text (an article's date, a lead that waits for the selection). */
+  lead?: ReactNode;
   primary?: IntroAction | ReactElement;
   secondary?: IntroAction;
   fact?: ReactNode;
@@ -26,6 +30,8 @@ type Props = {
   /** A form page (contact, quote) keeps its intro short, so the form starts on the first screen
    * (client decision, 28 Nov 2026: nothing stands between a visitor and what they came to do). */
   compact?: boolean;
+  /** Anything the first screen needs under the actions (the 404's model-code search and popular searches). */
+  children?: ReactNode;
 };
 
 /**
@@ -35,7 +41,8 @@ type Props = {
  * once on load, then everything stands (CLAUDE.md §3).
  */
 export async function PageIntro(props: Props) {
-  const { id, crumbs, title, lead, primary, secondary, fact, ticket, photo, visual, compact } = props;
+  const { id, crumbs, title, titleLang, lead, primary, secondary, fact, ticket, photo, visual, compact, children } =
+    props;
   const t = await getDictionary();
   return (
     <section
@@ -47,11 +54,14 @@ export async function PageIntro(props: Props) {
     >
       <div className="pi-grid">
         <div className="pi-copy">
-          <Breadcrumbs items={crumbs} label={t.common.breadcrumb} />
-          <h1 id={id}>{title}</h1>
-          <p className="pi-lead">{lead}</p>
+          {crumbs && <Breadcrumbs items={crumbs} label={t.common.breadcrumb} />}
+          <h1 id={id} lang={titleLang} dir={titleLang ? "ltr" : undefined}>
+            {title}
+          </h1>
+          {typeof lead === "string" ? <p className="pi-lead">{lead}</p> : lead && <div className="pi-lead">{lead}</div>}
           <IntroActions primary={primary} secondary={secondary} />
           {fact && <p className="pi-fact">{fact}</p>}
+          {children}
         </div>
         {ticket && (
           <div className="pi-side">

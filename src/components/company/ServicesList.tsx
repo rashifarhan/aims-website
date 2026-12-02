@@ -40,7 +40,12 @@ export async function ServicesList() {
   return (
     // Premium pass: the same option card as the solution pages (method-card), with the home tiles' spotlight.
     <Section labelledBy="services-methods-title">
-      <SectionHeader id="services-methods-title" title={services.list.heading} lead={services.list.lead} />
+      <SectionHeader
+        id="services-methods-title"
+        kicker={services.kickers.list}
+        title={services.list.heading}
+        lead={services.list.lead}
+      />
       <SpotlightGroup>
         <ul className="method-grid">
           {items.map((item) => (

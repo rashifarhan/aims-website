@@ -5,6 +5,7 @@ import { alternates } from "@/lib/seo";
 import { MomentTrigger } from "@/components/ui/MomentTrigger";
 import { SolutionIntro } from "@/components/solution/SolutionIntro";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
+import { ScrollReveals } from "@/components/inside/ScrollReveals";
 import { SolutionProducts } from "@/components/solution/SolutionProducts";
 import { SolutionProcess } from "@/components/solution/SolutionProcess";
 import { SolutionSoftware } from "@/components/solution/SolutionSoftware";
@@ -59,6 +60,7 @@ export default async function EntranceParkingSolution() {
       />
       <MomentTrigger />
       <SmoothScroll />
+      <ScrollReveals />
     </main>
   );
 }

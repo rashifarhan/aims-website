@@ -52,6 +52,11 @@ dividers, punched notches). Everything else is calm: cream sections with white c
   `--color-ticket`), with white cards, chips, fields, photo panels and tickets on it (`--color-paper`). No white
   full-width bands anywhere; only the site header is white. Night bands and the footer stay. No rules on the cream
   either: no hairline under page intros or between sections; the rhythm separates them.
+- **Inner pages inherit home's depth** (owner, 2 Dec 2026): every main page has its own hero (crumbs, H1, lead, the
+  home button pair under the lead, a real visual on the end side, no hero animation) and reuses home's section
+  components below it: kicker + heading + lead on every section, one dark mid-page band (the job ticket, the reach
+  band), the one count with reviews already in the copy, the visit block, the software screen, range tiles with real
+  counts, the two-column FAQ, the closing band, and home's scroll reveals and hover layer.
 - Before reusing any home component elsewhere, ask whether it helps that page's job; default to the plain intro and
   the light ground. Details in README → Decisions. Where the rules below describe word stages or night stages on inner
   pages, this section supersedes them.

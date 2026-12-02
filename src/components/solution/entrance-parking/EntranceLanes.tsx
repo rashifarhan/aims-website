@@ -9,12 +9,13 @@ import { Section } from "@/components/ui/Section";
  * (Design Doc 14), so the drawing never carries information the page doesn't say in words.
  */
 export async function EntranceLanes({ idPrefix }: { idPrefix: string }) {
-  const { solutionEntranceParking: t } = await getDictionary();
+  const { solutionEntranceParking: t, common } = await getDictionary();
   const c = t.lanes;
   return (
     <Section ground="band" labelledBy={`${idPrefix}-lanes-title`} className="ep-lanes" moment>
       <div className="ep-lanes-heading">
-        <h2 id={`${idPrefix}-lanes-title`} className="section-title">
+        <p className="in-eyebrow section-kicker">{common.kickers.how}</p>
+        <h2 id={`${idPrefix}-lanes-title`} className="section-title" data-heading-reveal>
           {c.heading}
         </h2>
         <p className="section-lead">{c.lead}</p>

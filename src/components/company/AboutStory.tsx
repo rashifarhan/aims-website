@@ -1,53 +1,36 @@
-import { products } from "@/content/catalogue";
-import { FAMILIES } from "@/content/taxonomy";
-import { getDictionary } from "@/i18n/dictionaries";
-import { fmt } from "@/i18n/format";
-import { COMPANY_NAME, CONTACT, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { RangeTiles } from "@/components/inside/RangeTiles";
+import { familyTiles } from "@/components/inside/familyTiles";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Section } from "@/components/ui/Section";
 
+/** The four kinds of product the story names, in its order (attendance, access, entrance, locks). */
+const NAMED = ["time-attendance", "access-control", "entrance-control", "door-locks"];
+
 /**
- * Who AIMS is (Master Plan 12 #7: "About AIMS, not ZKTeco"; Design Doc 10.1: story and fact sheet). The
- * story restates only what AIMS publishes (distributor and installer across the UAE, its sales and
- * after-sales team, its three offices); no founding year until AIMS confirms one (Design Doc 3.1). The
- * fact sheet reads site.ts and the catalogue, and the partner line follows the claims flag.
+ * Who AIMS is (Master Plan 12 #7: "About AIMS, not ZKTeco"; Design Doc 10.1: story). The story restates only what
+ * AIMS publishes (distributor and installer across the UAE, its sales and after-sales team, its three offices); no
+ * founding year until AIMS confirms one (Design Doc 3.1). Round 4 (owner, 2 Dec 2026: product-led imagery): the
+ * products the story names stand beside it as home's family tiles with their real counts; the fact sheet moved to
+ * the hero's ticket.
  */
 export async function AboutStory() {
   const t = await getDictionary();
+  const locale = await getLocale();
   const c = t.about;
-  const facts = [
-    { term: c.facts.company, value: COMPANY_NAME, ltr: true },
-    { term: c.facts.partner, value: ZKTECO_AUTHORIZATION_CONFIRMED ? t.common.partnerConfirmed : t.common.partner },
-    { term: c.facts.offices, value: c.facts.officesValue },
-    {
-      term: c.facts.catalogue,
-      value: fmt(c.facts.catalogueValue, { count: products().length, families: FAMILIES.length }),
-    },
-    { term: c.facts.email, value: CONTACT.email, ltr: true },
-  ];
+  const tiles = familyTiles(t, locale).filter((tile) => NAMED.includes(tile.key));
   return (
     <Section labelledBy="about-story-title" className="co-story">
       <div>
-        <h2 id="about-story-title" className="section-title">
-          {c.storyHeading}
-        </h2>
+        <SectionHeader id="about-story-title" kicker={c.storyKicker} title={c.storyHeading} />
         {c.story.map((paragraph) => (
           <p key={paragraph} className="co-story-text">
             {paragraph}
           </p>
         ))}
       </div>
-      <div className="co-facts ui-panel">
-        <h3 className="co-facts-title">{c.factsHeading}</h3>
-        <dl>
-          {facts.map((f) => (
-            <div key={f.term}>
-              <dt>{f.term}</dt>
-              <dd className="tabular-nums" dir={f.ltr ? "ltr" : undefined}>
-                {f.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+      <div className="co-story-range">
+        <RangeTiles tiles={tiles} label={t.home.inside.familiesLabel} />
       </div>
     </Section>
   );

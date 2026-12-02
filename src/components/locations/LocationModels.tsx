@@ -46,6 +46,7 @@ export async function LocationModels({
     <Section ground={ground} id={id} labelledBy={`${id}-title`}>
       <SectionHeader
         id={`${id}-title`}
+        kicker={t.common.kickers.products}
         title={c.modelsHeading}
         lead={c.modelsLead}
         link={
