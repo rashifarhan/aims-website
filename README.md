@@ -59,6 +59,13 @@ tests/e2e/               Playwright
 Thirteen owner notes were audited against the built pages; eleven were real and are
 fixed, two were not present.
 
+- **Product page: overview and specifications** (owner, 2 Dec 2026). The overview is two columns from 1024px: AIMS's
+  copy laid out by `layoutOverview` (lead, feature grid, checklist, prose; headings in capitals read in sentence case
+  via `headingCase`) beside a sticky card with the model, Add to quote and WhatsApp. The photograph stands directly
+  on the chalk ground with no white frame (`mix-blend-mode: multiply`). The Specifications section no longer repeats
+  the hero photograph: it is one full-width white spec table, two columns from 1024px. Its dealt moment (the
+  close-up developing) went with the photo, so a product without the "How it connects" diagram now has no dealt
+  moment; the owner accepted that.
 - **One chalk ground.** `--color-page` is now chalk (`#f1efe8`), so the body, page heroes and the `section-paper` /
   `section-band` grounds read as one surface; white is kept for cards, the header and inputs. Two grounds in a row
   collapse their shared padding. The hero glow is gone (D3: no glows on grounds; over chalk it also dropped ink-400

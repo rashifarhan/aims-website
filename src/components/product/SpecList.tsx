@@ -9,32 +9,33 @@ type Props = {
 };
 
 /**
- * Specifications exactly as AIMS publishes them (verbatim values), with a plain-language hint in the page's
- * language under labels buyers may not know (review decision 3). Label and value pairs run in two columns
- * from 640px and one on a phone (Design Doc 10, T5). Long unbroken values wrap inside their cell so the list
- * never widens the page at 390px (CLAUDE.md 4: reflow).
+ * Specifications exactly as AIMS publishes them (verbatim values) as one white spec table, with a plain-language
+ * hint in the page's language under labels buyers may not know (review decision 3). Each row puts the label on the
+ * start side and the value on the end side; rows flow in two columns from 1024px so a short list does not run the
+ * full width (owner review, 2 Dec 2026), and stack label over value on a phone. Long unbroken values wrap inside
+ * their cell so the table never widens the page at 390px (CLAUDE.md 4: reflow).
  */
 export function SpecList({ groups, hints, data }: Props) {
   return (
-    <div className="min-w-0 space-y-8">
+    <div className="spec-card">
       {groups.map((g) => (
         <div key={g.title}>
           {groups.length > 1 && (
-            <h3 className="mb-2 text-base font-semibold text-ink">
+            <h3 className="spec-group-title">
               <span {...data}>{g.title}</span>
             </h3>
           )}
-          <dl className="grid grid-cols-[minmax(0,1fr)] gap-x-8 sm:grid-cols-2">
+          <dl className="spec-rows">
             {g.rows.map((r) => {
               const hint = specHint(r.label, hints);
               return (
-                <div key={r.label} className="border-b border-line py-3">
-                  <dt className="text-sm wrap-anywhere text-ink-600">
+                <div key={r.label} className="spec-row">
+                  <dt>
                     <span {...data}>{r.label}</span>
-                    {hint && <span className="mt-1 block text-xs leading-snug text-ink-400">{hint}</span>}
+                    {hint && <span className="spec-hint">{hint}</span>}
                   </dt>
                   {/* An inline isolate keeps "3000 Templates" in order on Arabic pages (G4). */}
-                  <dd className="mt-1 font-medium wrap-anywhere text-ink tabular-nums">
+                  <dd>
                     <span {...data}>{r.value}</span>
                   </dd>
                 </div>

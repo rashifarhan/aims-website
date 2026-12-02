@@ -115,8 +115,10 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
 - **Product page** (owner, 2 Dec 2026): "Add to quote" alone until the product is added, then the stepper; a row of
   text links under it (full specifications, datasheet, compare) and the trust line (the authorised-distributor line
   behind its flag, the ZKTeco warranty on ZKTeco models only, installation with "Need it installed?"). Overview full
-  width with features as a checklist; "Often fitted with" has "Add all to quote"; "Similar models" with "Compare
-  these".
+  width, laid out by the shape of AIMS's copy (`content/overviewLayout.ts`: lead, feature grid, checklist card,
+  prose) beside a sticky purchase card from 1024px; "Often fitted with" has "Add all to quote"; "Similar models" with
+  "Compare these". The photograph stands straight on the chalk (no white frame) and is never repeated further down:
+  specifications are a full-width table on a white card. No rules under page intros or between chalk sections.
 - Hover: cards lift 2px and their product lifts a further 6px; buttons step 1px; underlines draw; 150–250ms.
 
 ### Imagery

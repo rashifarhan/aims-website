@@ -128,12 +128,16 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         }}
         data={data}
         ground={grounds.specs}
-        moment={!hasConnects}
       />
 
       <ProductOverview
         p={p}
-        t={{ overview: t.product.overview, features: t.product.features }}
+        t={{
+          overview: t.product.overview,
+          aside: fmt(t.product.overviewAside, { model: p.model }),
+        }}
+        whatsappMessage={fmt(t.product.whatsappText, { name: `${p.name} (${absoluteUrl(`/product/${p.slug}`)})` })}
+        labels={{ ...addLabels, askWhatsapp: t.product.askWhatsapp }}
         data={data}
         ground={grounds.details}
       />

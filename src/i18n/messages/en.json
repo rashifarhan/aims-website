@@ -256,6 +256,7 @@
     "keySpecs": "Key specifications",
     "specs": "Specifications",
     "overview": "Overview",
+    "overviewAside": "Add {model} to your quote",
     "datasheet": "Datasheet",
     "datasheetNote": "PDF",
     "noSpecs": "Specifications on request. Ask us and we'll send them.",
@@ -296,7 +297,6 @@
       "doorThickness": "The range of door thickness the lock fits.",
       "sensor": "The type of fingerprint scanner."
     },
-    "features": "Key features",
     "fullSpecs": "See the full specifications",
     "linksLabel": "More about this model",
     "trustLabel": "Buying from AIMS",

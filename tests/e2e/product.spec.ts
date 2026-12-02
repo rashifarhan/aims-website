@@ -103,7 +103,7 @@ test.describe("product page (T5)", () => {
       "href",
       "/quote?need=install",
     );
-    // The overview is one full-width section now: no downloads column beside it.
+    // The overview has no downloads column beside it (the card there is the purchase card).
     await expect(page.getByRole("heading", { name: "Downloads" })).toHaveCount(0);
 
     // ZKTeco's warranty is only claimed on ZKTeco products.
