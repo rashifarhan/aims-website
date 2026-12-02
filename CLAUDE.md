@@ -9,7 +9,7 @@ here (client decision, 27 Nov 2026). Only the project's source of truth and tech
 ## What this project is
 
 A redesign of **aimsuae.me** for **AIMS Security Systems Trading LLC**, a ZKTeco distributor and installer in Dubai
-and Abu Dhabi (access control, time attendance, entrance control, locks, POS). It is a hiring assignment: build AIMS a
+and Abu Dhabi (access control, time attendance, entrance control, locks, accessories). It is a hiring assignment: build AIMS a
 site that is clearly better than its competitor NUZON (nuzon.me). AIMS is the client. NUZON is only a benchmark;
 never copy its brand, copy or assets.
 
@@ -30,9 +30,20 @@ approval before building on them. From then on, follow the rules you wrote.
 Direction 3, **Product family slider** (branch `claude/direction-3-families`), built from the MotionSites "Smoothie
 Slider" design. Status: **approved by the owner with the home mockups, 27 Nov 2026**.
 
-**The idea in one line:** every product family owns a colour, a word and a real product. Pages are built from
-full-bleed colour floods with one giant white word, AIMS's own cut-out product in front of it, and real accessories
-floating around it. Scrolling moves you from one flood to the next.
+**The idea in one line:** every product family owns a colour, a word and a real product. The home page is built
+from full-bleed colour floods with one giant white word, AIMS's own cut-out product in front of it, and real
+accessories floating around it. Scrolling moves you from one flood to the next. Inner pages stay calm and light (below).
+
+### Home and inner pages (owner, 1 Dec 2026)
+
+- **The home hero's signature stays on the home page.** The giant word, the family grounds, the floating pieces and
+  the slider belong to `/` and `/ar` only. Never reuse them on an inner page.
+- **Inner pages do a job** (compare, read specs, request a quote) and look like a professional product site: a plain
+  light header on chalk (breadcrumb, h1, lead, at most two actions), AIMS's photograph large and whole on a plain paper
+  panel, and the facts and actions on the first screen. No giant word, no dark stage or frame around a product, no
+  flood at the foot. The closing band may stay on dark green, without a giant word.
+- Before reusing any home component elsewhere, ask whether it helps that page's job; default to the plain header and
+  the light ground. Details in README → Decisions.
 
 ### Palette and tokens
 
@@ -46,14 +57,15 @@ floating around it. Scrolling moves you from one flood to the next.
 - **Lime** `--color-signal #a6d65a`: the one accent. Small doses only, and only on dark grounds (access, pos, night,
   parts): the wordmark dot, step numbers, the active counter, the dot inside the primary button. Never on chalk, and
   on the time green only at display size (the 64px step numbers: 3.6:1, which passes for large text).
-- Pages alternate floods and chalk; never two identical grounds touching.
-- No gradients on grounds, no glows, no glass except the frosted tab bar and the "Shown" chip that sit over moving
+- On the home page floods and chalk alternate; never two identical grounds touching. Inner pages stay on chalk and
+  paper.
+- No gradients on grounds, no glows, no glass except the frosted tab bar and the "Featured" chip that sit over moving
   product.
 
 ### Type
 
-- **The giant word:** Archivo 900, `font-stretch: 125%`, uppercase, tracking −0.035em, line-height 1, pure white. One
-  per flood section at most, sized to fit (never clipped, never wider than the frame). The width of each word is
+- **The giant word:** Archivo 900, `font-stretch: 125%`, uppercase, tracking −0.035em, line-height 1, pure white. Home page
+  only, one per flood section at most, sized to fit (never clipped, never wider than the frame). The width of each word is
   measured once and stored with the word, so CSS can size it without a script. Arabic pages keep the Latin word
   (it is the product family's name as a mark) and set the real heading in Arabic beside it.
 - **Headings:** Archivo 800 at 112% width, tracking −0.035em, sentence case. h1 on stage 27–30px (the stage is the
@@ -68,7 +80,7 @@ floating around it. Scrolling moves you from one flood to the next.
   filling the rest. On phones the frame is scaled to the width (`100vw/600`) so the product and the middle of the word
   fill the screen. Everything in the frame is positioned in `--u` units.
 - **Stage UI** sits on the viewport edges in rem, never in `--u`: header row on top (transparent over the stage),
-  frosted tab bar under it, headline and "01 / 06" counter top-left, "Shown" chip bottom-left, "See the range"
+  frosted tab bar under it, headline and "01 / 05" counter top-left, "Featured" chip bottom-left, "See the range"
   bottom-centre, circle arrows bottom corners naming the previous and next word. Nothing overlaps the giant word's
   band except the product and the floating pieces.
 - **Reading sections:** chalk or a family ground, 128px vertical padding (88px on phones), content in the one `wrap`
@@ -89,10 +101,9 @@ floating around it. Scrolling moves you from one flood to the next.
   ellipse shadow, name + mono model count at the bottom, circle arrow. Every tile links to its family page.
 - **Product card (catalogue lists):** the same tile at a smaller size, model code in mono, a brand line, the facts the
   catalogue states and nothing else.
-- **Floating contact:** WhatsApp (lime icon) and call (white icon) as two 52px night circles with a light ring at the
-  bottom inline-end corner, on every page once the first screen has scrolled away; they step aside at the footer and
-  stand above the quote tray on phones. Both reach the "Mobile & WhatsApp" line through the preview notice (owner,
-  28 Nov 2026, after aimsuae.me).
+- **Contact rail:** WhatsApp (with a pre-filled message), the showroom line and email, fixed at the inline-end edge
+  and centred vertically, on every page from the first screen (client, 1 Dec 2026, as on aimsuae.me). Plain links: one
+  tap opens the app. Text never runs under it (`--rail-space`), and the quote tray stays clear of it.
 - **Glass panel** on a flood: `rgb(255 255 255 / .07)` fill, 1px `rgb(255 255 255 / .14)` hairline, 24px radius.
 - **White card** on chalk: 22px radius, no shadow.
 - Hover: cards lift 2px and their product lifts a further 6px; buttons step 1px; underlines draw; 150–250ms.
@@ -103,7 +114,7 @@ floating around it. Scrolling moves you from one flood to the next.
   with `docs/handoff/cutout.py`, then cleaned (stray fragments, mirror floors) and checked on a dark ground. No stock
   photographs of places or people on this branch: a place is shown by the product that goes there.
 - Each flood shows one hero product (big, whole) and four to six real accessories at different depths; two corner
-  pieces are large and blurred. Every product shown is one in `content/products.json`, and the "Shown" chip links to it.
+  pieces are large and blurred. Every product shown is one in `content/products.json`, and the "Featured" chip links to it.
 - Soft ellipse shadow under every hero product. The product never bobs; only the pieces float.
 - Software appears as AIMS's own software images on white cards (they are light marketing images).
 
@@ -115,19 +126,19 @@ floating around it. Scrolling moves you from one flood to the next.
   re-measures triggers mid-scroll.
 - **Touch screens (`hover: none` and `pointer: coarse`): nothing pins and the page's scroll is never taken over**
   (owner, 28 Nov 2026: the pinned scroll did not perform on phones; GSAP's and Lenis's own advice for touch). The hero
-  is one screen; the six floods sit side by side in a native CSS scroll-snap carousel (`scroll-snap-stop: always`, one
+  is one screen; the five floods sit side by side in a native CSS scroll-snap carousel (`scroll-snap-stop: always`, one
   family per swipe). `swipeStage.ts` reads the carousel once a frame and drifts each flood's layers by depth (word
   0.22, shadow 0.16, product 0.07, pieces 0.30, corner 0.42 of the screen width; transform only). No GSAP or Lenis
   loads for it. On phones the product is drawn in the band between the measured headline block and the bottom
   controls (chip, then range link between the arrows), so nothing overlaps; the range line and corner pieces go.
 - **The family slider (home hero; the same engine for any other pinned family sequence):** the section pins; each of
-  the six families owns one stretch of scroll (about 70vh), split into a short rest (about 6%) and a change (the
+  the five families owns one stretch of scroll (about 70vh), split into a short rest (about 6%) and a change (the
   rest). During a change, scrubbed by the scroll: the old family is covered from its right edge to the left
   (`clip-path: inset()` on a nearly even curve with a little ease at both ends, so every bit of scroll shows about the
   same amount of change) while its layers drift left by 14% of the frame; the new family's layers arrive from the
   right with parallax (word 0.40, shadow 0.30, product 0.15, pieces 0.55, corner pieces 0.75 of the frame width),
   starting just after the wipe and easing out, deeper pieces travelling further. Order: access control, time
-  attendance, entrance & parking, locks, door hardware, POS; after POS the page carries on. (Retuned for response by
+  attendance, entrance & parking, locks, accessories; after accessories the page carries on. (Retuned for response by
   the owner's review, 28 Nov 2026: the reference's timed curve and long rest felt dead under the hand.)
 - **One family per gesture:** a wheel or trackpad gesture (input with no pause over 200ms, a trackpad's glide
   included) moves the slider one family at most, whatever its size; the rest of the gesture is dropped. Resting on a
@@ -152,7 +163,7 @@ floating around it. Scrolling moves you from one flood to the next.
   scrubbed parallax. No other scroll effects; one pinned sequence per page.
 - **Properties:** transform, opacity and `clip-path` only. No blur or filter animation on moving pieces (blur is
   static on the corner pieces).
-- **Reduced motion:** no pin, no Lenis, no float: the six families stack as six static full-screen floods, every
+- **Reduced motion:** no pin, no Lenis, no float: the five families stack as five static full-screen floods, every
   family visible. Everything rests at its final state.
 - **Access:** the family switcher is a labelled `nav` of native buttons (`aria-current`, `aria-controls`), not an ARIA
   tab list: the buttons move the scroll rather than swap panels. Every family stays in the DOM as its own region with
@@ -211,11 +222,16 @@ These are about truth, access and the site working, not about how it looks.
 - **Never invent** specifications, prices, stock levels, statistics, testimonials, clients, partnerships, certifications
   or opening hours. Product data comes only from `content/*.json`; company facts only from `src/lib/site.ts`.
 - Follow the **claims policy** (Design Doc 3.1). "Authorized ZKTeco Distributor" stays behind
-  `ZKTECO_AUTHORIZATION_CONFIRMED`. Company figures (years, installations, clients) must be flagged as company-stated.
-  Don't show a founding year until AIMS confirms it.
+  `ZKTECO_AUTHORIZATION_CONFIRMED`. Company figures are only the four in `src/lib/site.ts` (years, installations,
+  clients, countries), shown as AIMS's own statement with no "stated by AIMS" note (owner, 2 Dec 2026). Don't show a
+  founding year until AIMS confirms it.
 - Missing data is shown honestly (for example "Specs on request" or a datasheet link), never filled with placeholders
   that look real.
-- Anything that only simulates (quote submission, downloads) must be labelled as a demo in the preview (Plan ch. 16).
+- **The site reads as AIMS's own website** (owner, 2 Dec 2026). No preview, demo or reviewer-style wording: no "as
+  published", "AIMS lists", "this page doesn't…", "hasn't published … yet", "Shown:" labels. Use AIMS's own wording
+  from aimsuae.me, never new claims. Contact links go straight to AIMS's published lines; quote sending hands the
+  request to the visitor's email app (`src/lib/quote/email.ts`, to info@aimsuae.me) or WhatsApp. Nothing may look as if
+  it sends when it doesn't.
 
 ### 2. Accessibility: WCAG 2.2 AA, built in
 

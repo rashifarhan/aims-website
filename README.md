@@ -112,8 +112,8 @@ and pass axe with zero violations.
   a pre-filled message), the showroom line and email, fixed at the inline-end edge and centred vertically. This
   overrides Design Doc 6 ("no floating button in the first screen") by client decision, and replaces the earlier
   floating WhatsApp/call buttons that waited for the first scroll. The client asked for no friction, so the rail's
-  links open WhatsApp, the dialler or the mail app in one tap even on previews; they skip the preview notice (Plan
-  risk R5) that still guards the other contact links until `NEXT_PUBLIC_LIVE_CONTACT=true`.
+  links open WhatsApp, the dialler or the mail app in one tap. Since 2 Dec 2026 every other contact link on the site is
+  direct too (see Decisions).
 
 ### Direction 3: inner pages drop the home hero's giant word and dark stage (owner feedback, 1 Dec 2026)
 
@@ -393,7 +393,7 @@ For local preview, bind Next to `localhost` (for example `pnpm dev --hostname lo
 3. **Opening hours aren't published**, so the page says so and asks visitors to call first, instead of showing hours.
 4. **The short message becomes an advice line** in the quote request (Master Plan T9), so there is one place to send
    everything and contact details are entered once, on the quote page. "Delivery abroad" also presets the quote's
-   need. All WhatsApp, phone and email links stay behind the preview notice (risk R5).
+   need. WhatsApp, phone and email links open the app directly (owner, 2 Dec 2026; see Decisions).
 
 ### Checker fixes (Phase 4 polish, 23 Nov 2026)
 
