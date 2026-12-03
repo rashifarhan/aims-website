@@ -11,10 +11,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-block-start: 1px solid var(--color-chalk-line);
+  border-block-start: 1px solid var(--color-page-line);
 }
 .hsw-rows li {
-  border-block-end: 1px solid var(--color-chalk-line);
+  border-block-end: 1px solid var(--color-page-line);
 }
 .hsw-row {
   display: grid;

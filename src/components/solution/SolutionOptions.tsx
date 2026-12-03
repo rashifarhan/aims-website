@@ -21,7 +21,7 @@ export async function SolutionOptions({
 }) {
   const { common } = await getDictionary();
   return (
-    <Section labelledBy={`${idPrefix}-methods-title`}>
+    <Section labelledBy={`${idPrefix}-methods-title`} comb="bottom-start">
       <SectionHeader
         id={`${idPrefix}-methods-title`}
         kicker={common.kickers.choose}

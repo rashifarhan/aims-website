@@ -56,7 +56,7 @@ export function ClosePanel({
   );
   return (
     // No giant QUOTE here: that is the home page's closing band alone (owner feedback, 1 Dec 2026).
-    <Section ground="night" labelledBy={id} className="ui-close">
+    <Section ground="night" labelledBy={id} className="ui-close" comb="close">
       {panel}
     </Section>
   );

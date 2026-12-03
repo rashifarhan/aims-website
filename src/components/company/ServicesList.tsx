@@ -39,7 +39,7 @@ export async function ServicesList() {
   }));
   return (
     // Premium pass: the same option card as the solution pages (method-card), with the home tiles' spotlight.
-    <Section labelledBy="services-methods-title">
+    <Section labelledBy="services-methods-title" comb="bottom-start">
       <SectionHeader
         id="services-methods-title"
         kicker={nav.services}

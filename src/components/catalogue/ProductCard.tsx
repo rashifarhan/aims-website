@@ -50,9 +50,9 @@ export function ProductCard({ card, href, subtitle, labels, compare, preset, eag
   const model = splitModel(card.model);
   const description = model.description || describe(card);
   return (
-    // Direction 3's product card (CLAUDE.md → Design rules → Components): a white card on chalk; AIMS's own studio
-    // photograph multiplied onto a light panel tinted by the family's ground (the main site's method, owner 27 Nov
-    // 2026: clean edges, no cut-out halo), then the model in mono, the brand and only the catalogue's facts.
+    // Direction 3's product card (CLAUDE.md → Design rules → Components): a white card on the studio ground; AIMS's own
+    // studio photograph multiplied onto a light panel tinted by the family's ground (the main site's method, owner 27
+    // Nov 2026: clean edges, no cut-out halo), then the model in mono, the brand and only the catalogue's facts.
     <article className="product-card pc" style={{ "--g": FAMILY_GROUND[card.family] } as CSSProperties}>
       <Link href={href} tabIndex={-1} aria-hidden="true" className="pc-panel">
         {familyLabel && <span className="pc-family">{familyLabel}</span>}

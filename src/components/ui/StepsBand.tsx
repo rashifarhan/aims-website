@@ -30,7 +30,7 @@ export function StepsBand({
   lead?: string;
   link?: { href: string; label: string };
   steps: readonly BandStep[];
-  tone?: Exclude<FloodTone, "chalk">;
+  tone?: Exclude<FloodTone, "studio">;
   reveal?: boolean;
   ownerLabel?: string;
 }) {

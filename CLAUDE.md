@@ -44,9 +44,9 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
 - **The home hero's signature stays on the home page.** The giant word, the family grounds, the floating pieces and
   the slider belong to `/` and `/ar` only. Never reuse them on an inner page.
 - **Inner pages do a job** (compare, read specs, request a quote) and look like a professional product site: a plain
-  light header on chalk (breadcrumb, h1, lead, at most two actions), AIMS's photograph large and whole on a plain paper
-  panel, and the facts and actions on the first screen. No giant word, no dark stage or frame around a product, no
-  flood at the foot. The closing band may stay on dark green, without a giant word.
+  light header on the studio ground (breadcrumb, h1, lead, at most two actions), AIMS's photograph large and whole on
+  a plain paper panel, and the facts and actions on the first screen. No giant word, no dark stage or frame around a
+  product, no flood at the foot. The closing band may stay on dark green, without a giant word.
 - **Inner pages inherit home's depth** (owner, 2 Dec 2026): every main page has its own hero and reuses home's section
   components below it: kicker + heading + lead on every section, one dark mid-page band, the one count, reviews
   already in the copy, the visit block, software rows, the two-column FAQ, the closing band, and home's scroll reveals
@@ -72,17 +72,38 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
   page, product page, tiles, solution page): `--color-ground-access #0f1f17` · `--color-ground-time #26703a` ·
   `--color-ground-entry #2c5a4d` · `--color-ground-locks #4b5a34` · `--color-ground-parts #32453c` ·
   `--color-ground-pos #1d3b31`. White text passes AA on all six (lowest: time, 6.1:1).
-- **Chalk** `--color-chalk #f1efe8` is the light reading ground (warm, not white), with `--color-chalk-line #d8d4c8`
-  hairlines and white `#fff` cards on it. **Ink** `#0e1512` text, `--color-ink-600` secondary.
+- **The lit studio ground** (owner approved, 3 Dec 2026; replaces the warm chalk): `--color-page #f5f7f4`, a cool
+  near-white, with `--color-page-line #d9dfda` hairlines and white `#fff` cards on it. On it: ink 17.2:1, ink-600 7.2:1,
+  ink-400 4.8:1, green-700 5.6:1. **Ink** `#0e1512` text, `--color-ink-600` secondary. The chalk tokens are retired.
 - **Night** `#08130d` for the footer only.
 - **Lime** `--color-signal #a6d65a`: the one accent. Small doses only, and only on dark grounds (access, pos, night,
-  parts): the wordmark dot, step numbers, the active counter, the dot inside the primary button. Never on chalk, and
+  parts): the wordmark dot, step numbers, the active counter, the dot inside the primary button. Never on the light
+  ground (except as the studio glow's faint warmth and two or three honeycomb tints, below), and
   on the time green only at display size (the 64px step numbers: 3.6:1, which passes for large text).
-- On the home page floods and chalk alternate; never two identical grounds touching. **Inner pages sit on one chalk
-  ground** (owner, 2 Dec 2026: the page token is chalk): white cards, header, chips and fields on it, and no white
+- On the home page floods and the studio ground alternate; never two identical grounds touching. **Every page sits on
+  one continuous studio ground** (owner, 2 and 3 Dec 2026): white cards, header, chips and fields on it, and no white
   full-width bands anywhere. Dark closing bands and the footer stay.
-- No gradients on grounds, no glows, no glass except the frosted tab bar and the "Featured" chip that sit over moving
-  product.
+- **No seams** (owner, 3 Dec 2026: a colour step between two sections read as a divider line): a light section paints
+  no background of its own (no band tints, no `section-band` shade, no hairline between sections). It is positioned
+  for its light layers but makes no stacking context. The only hard edges are the dark bands (closing band, footer,
+  the home stage and floods).
+- **Lit studio lights** (`ui/StudioGlow`, `ui/studio.css`): soft still radial glows on the ground, white from above in
+  the hero, a faint lime warmth in one far corner, a faint green on the other side. They are free layers behind the
+  content (negative z-index; `main` clips them) that may cross section edges, never a section background. Presets:
+  `hero` on every page intro (PageHero, the listing head, the product hero, the 404), and `auto` on every light
+  section, which picks start / wide / end / low by the section's place so neighbours differ. Pages never place
+  glows by hand. Colours are capped where ink-400 keeps 4.5:1 at a glow's centre (lime 15%, green 4.5%).
+- **Honeycomb, faint and scattered** (`ui/StudioComb`, `src/lib/honeycomb.ts`; owner: "should not be prominent...
+  randomly distributed... only premiumness"): cells of one hex lattice (about 38px) scattered by a seeded generator,
+  thinning out with distance from one anchor, each at its own stroke strength (0.045-0.135 alpha on light, 0.04-0.11
+  on dark), at most three barely tinted. A fixed inline SVG patch in one corner, faded out inside its section by a
+  radial mask, never behind headings, text, buttons or product photographs; static, aria-hidden. Where: the top-end
+  corner of every intro hero (only above the title on phones, tablets and beside a title over 30 characters), the
+  closing band's top-end corner in lime (only its top padding on phones and tablets), and at most one other section a
+  page (`comb` on Section or FloodSection: the card grids of the solution pages' methods and of services, where it
+  shows only in the gutter beside the white cards, and home's figures; never behind running text). Never on the
+  product hero or a listing. No other gradients on grounds, and no glass except the frosted tab bar and
+  the "Featured" chip that sit over moving product.
 
 ### Type
 
@@ -105,7 +126,10 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
   frosted tab bar under it, headline and "01 / 05" counter top-left, "Featured" chip bottom-left, "See the range"
   bottom-centre, circle arrows bottom corners naming the previous and next word. Nothing overlaps the giant word's
   band except the product and the floating pieces.
-- **Reading sections:** chalk or a family ground, 128px vertical padding (88px on phones), content in the one `wrap`
+- **Reading sections:** the studio ground or a family ground. A family ground takes 128px vertical padding (88px on
+  phones); light sections share one `--section-space` (96px desktop, 80px tablet, 64px phones): two light sections in
+  a row are parted by one gap, never a bottom plus a top padding, and the copy-only hero ends 8px under its buttons
+  (owner, 3 Dec 2026: no blank bands). Content in the one `wrap`
   (1344px max, 48px gutters, 20px on phones). Heading block = kicker, h2, optional lead on the left; one text link on
   the right.
 - Equal left and right edges. Mobile first: on a phone remove, don't shrink (the tab bar, the family line and the
@@ -113,9 +137,9 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
 
 ### Components
 
-- **Primary button:** a white pill (48px) with ink text and an ink circle holding a lime arrow; on chalk the same pill
-  inverted (ink pill, lime circle). **Secondary:** an uppercase tracked text link with a 1.5px underline. That is the
-  whole button set.
+- **Primary button:** a white pill (48px) with ink text and an ink circle holding a lime arrow; on the light ground
+  the same pill inverted (ink pill, lime circle). **Secondary:** an uppercase tracked text link with a 1.5px
+  underline. That is the whole button set.
 - **Tab bar:** frosted pill (`rgb(0 0 0 / .2)` + blur), active tab white with ink text. Tabs are buttons that jump
   the scroll to their family.
 - **Circle arrow:** 52px (48px on phones), 1.5px white ring, fills white on hover; its label names the next family.
@@ -127,7 +151,8 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
   and centred vertically, on every page from the first screen (client, 1 Dec 2026, as on aimsuae.me). Plain links: one
   tap opens the app. Text never runs under it (`--rail-space`), and the quote tray stays clear of it.
 - **Glass panel** on a flood: `rgb(255 255 255 / .07)` fill, 1px `rgb(255 255 255 / .14)` hairline, 24px radius.
-- **White card** on chalk: 22px radius, no shadow.
+- **White card** on the studio ground: 22px radius on its plinth shadow. Product photo plinths take the studio sweep
+  (a white centre fading toward the ground, with a breath of the family's ground on product cards).
 - **Family cards** (`catalogue/FamilyCards.tsx`, owner 2 Dec 2026): a "Product families" heading over one row of
   cards above every product list, "All products" (white) first and selected by default, then each family on its own
   ground with its cut-out and a mono count. On `/products` they filter in place (`?family=`); on a family page they
@@ -138,8 +163,8 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
   behind its flag, the ZKTeco warranty on ZKTeco models only, installation with "Need it installed?"). Overview full
   width, laid out by the shape of AIMS's copy (`content/overviewLayout.ts`: lead, feature grid, checklist card,
   prose) beside a sticky purchase card from 1024px; "Often fitted with" has "Add all to quote"; "Similar models" with
-  "Compare these". The photograph stands straight on the chalk (no white frame) and is never repeated further down:
-  specifications are a full-width table on a white card. No rules under page intros or between chalk sections.
+  "Compare these". The photograph stands straight on the ground (no white frame) and is never repeated further down:
+  specifications are a full-width table on a white card. No rules under page intros or between light sections.
 - Hover: cards lift 2px and their product lifts a further 6px; buttons step 1px; underlines draw; 150–250ms.
 
 ### Imagery

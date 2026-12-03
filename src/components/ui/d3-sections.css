@@ -1,19 +1,26 @@
 /*
- * Direction 3 on the shared sections (CLAUDE.md → Design rules): every light section sits on the page's chalk, like
- * the home page, with white cards, chips, fields and photo panels on it (owner review, 2 Dec 2026: no full-width white
- * bands on inner pages). Night bands still part the page. Headings, inner page titles included, take the display cut
- * at 112% width. Inner pages stay light and calm: the giant word is the home page's alone (owner feedback, 1 Dec 2026).
+ * Direction 3 on the shared sections (CLAUDE.md → Design rules): every light section sits on the page's one studio
+ * ground, like the home page, with white cards, chips, fields and photo panels on it (owner review, 2 Dec 2026: no
+ * full-width white bands on inner pages). Night bands still part the page. Headings, inner page titles included,
+ * take the display cut at 112% width. Inner pages stay light and calm: the giant word is the home page's alone (owner
+ * feedback, 1 Dec 2026).
  */
+/* No background, no hairline: the ground is the page's, continuous from the header to the dark bands, under still
+   lights that may cross section edges (owner, 3 Dec 2026: no seams; ui/studio.css). Positioned for those layers,
+   with no stacking context of its own, so they stay behind every section's content. */
 .section.section-paper,
 .section.section-band {
-  border-block-color: transparent;
-  background: var(--color-page);
+  position: relative;
+  border-block: 0;
+  background: none;
 }
 /* Two light sections in a row read as one ground, so the second one drops its top rhythm: the gap between them is
    one --section-space instead of two (owner review, 2 Dec 2026). The inner hero ends close under its buttons
    (.page-hero) and the section after it keeps its own top padding, so that gap is one too (owner, 3 Dec 2026: no
-   blank bands). */
-.section:is(.section-paper, .section-band) + .section:is(.section-paper, .section-band) {
+   blank bands). The product hero and the article layout end on a full --section-space too, so they count as light
+   sections here (lit studio, 3 Dec 2026). */
+:is(.section.section-paper, .section.section-band, .flood-studio, .product-hero, .ed-layout)
+  + .section:is(.section-paper, .section-band) {
   padding-block-start: 0;
 }
 .section .section-title,

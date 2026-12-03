@@ -10,9 +10,9 @@ import { ExternalLink } from "./ExternalLink";
 import "./visit.css";
 
 /**
- * Visit or call, on chalk (Locations menu): the Deira showroom address with its directions, and AIMS's published
- * lines (CLAUDE.md, Truth: brief-given). Opening hours are not published, so the lead asks visitors to call ahead.
- * Numbers stay left-to-right. Shared with /locations, /contact and /about (owner, 2 Dec 2026): `link` drops the
+ * Visit or call, on the studio ground (Locations menu): the Deira showroom address with its directions, and AIMS's
+ * published lines (CLAUDE.md, Truth: brief-given). Opening hours are not published, so the lead asks visitors to call
+ * ahead. Numbers stay left-to-right. Shared with /locations, /contact and /about (owner, 2 Dec 2026): `link` drops the
  * "All locations" link where it would point at the page itself; `reveal` rises the block as inner sections do.
  */
 export async function HomeVisit({
@@ -43,7 +43,7 @@ export async function HomeVisit({
     { name: l.abuDhabi, note: l.abuDhabiArea, place: address("abuDhabi"), line: CONTACT.lines.abuDhabi },
   ];
   return (
-    <FloodSection id={id} tone="chalk" labelledBy={titleId} className="visit-block">
+    <FloodSection id={id} tone="studio" labelledBy={titleId} className="visit-block">
       <FloodHead
         id={titleId}
         kicker={kicker ?? t.nav.locations}

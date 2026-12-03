@@ -25,9 +25,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * T1, direction 3 (CLAUDE.md → Design rules; home mockups approved 27 Nov 2026): the pinned family slider, then
- * reading sections that alternate chalk and family grounds, never two alike side by side: figures and reviews
- * (chalk) · model codes (time) · the five families (chalk) · places (entry) · software (chalk) · the five-step journey
- * (time) · visit or call (chalk) · the closing QUOTE flood (access). Factual Organization data: Plan AT-12.
+ * reading sections that alternate the studio ground and family grounds, never two alike side by side: figures and
+ * reviews (studio) · model codes (time) · the five families (studio) · places (entry) · software (studio) · the
+ * five-step journey (time) · visit or call (studio) · the closing QUOTE flood (access). Factual Organization data: Plan
+ * AT-12.
  */
 export default async function Home() {
   return (

@@ -6,14 +6,14 @@ import { ReviewList } from "./ReviewList";
 import "./figures.css";
 
 /**
- * AIMS in figures, on chalk: the ZKTeco line, the four company figures (site.ts, CLAUDE.md Truth), and the three
- * reviews AIMS publishes, quoted verbatim with their five-star rating (ReviewList).
+ * AIMS in figures, on the studio ground: the ZKTeco line, the four company figures (site.ts, CLAUDE.md Truth), and the
+ * three reviews AIMS publishes, quoted verbatim with their five-star rating (ReviewList).
  */
 export async function HomeFigures() {
   const t = await getDictionary();
   const p = t.home.proof;
   return (
-    <FloodSection id="figures" tone="chalk" labelledBy="figures-title">
+    <FloodSection id="figures" tone="studio" labelledBy="figures-title" comb="top-end">
       <FloodHead
         id="figures-title"
         kicker={p.label}

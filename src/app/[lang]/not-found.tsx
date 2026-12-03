@@ -6,6 +6,8 @@ import { headerSearchEntries } from "@/content/headerSearchEntries";
 import { POPULAR_SEARCHES, searchPath } from "@/lib/nav";
 import { ArrowIcon } from "@/components/icons";
 import { HeaderSearch } from "@/components/shell/HeaderSearch";
+import { StudioComb } from "@/components/ui/StudioComb";
+import { StudioGlow } from "@/components/ui/StudioGlow";
 import "@/components/motion/entrance.css";
 
 // A unique title instead of the homepage default (audit T10; CLAUDE.md §6).
@@ -30,6 +32,8 @@ export default async function NotFound() {
       {/* The shared page intro (round 4, 2 Dec 2026: one hero pattern on every page), without crumbs: a missing
           page has no place in the trail and no BreadcrumbList. */}
       <section className="page-hero aims-hero" aria-labelledby="hero-title" data-enter>
+        <StudioGlow preset="hero" />
+        <StudioComb place="hero" seed="not-found" />
         <div className="wrap">
           <div className="page-hero-copy">
             <h1 id="hero-title" className="aims-headline-mask">

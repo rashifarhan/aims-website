@@ -28,7 +28,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-block-start: 1px solid var(--color-chalk-line);
+  border-block-start: 1px solid var(--color-page-line);
 }
 .hv-lines li {
   display: flex;
@@ -36,7 +36,7 @@
   justify-content: space-between;
   gap: 1.25rem;
   padding-block: 1.125rem;
-  border-block-end: 1px solid var(--color-chalk-line);
+  border-block-end: 1px solid var(--color-page-line);
 }
 .hv-lines p {
   margin: 0;

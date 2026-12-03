@@ -54,6 +54,31 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### The lit studio ground (owner approved, 3 Dec 2026; Direction 3)
+
+- **One continuous ground.** `--color-page` is now the studio ground `#f5f7f4` (cool near-white), replacing chalk
+  `#f1efe8`; `--color-chalk` and `--color-chalk-line` are retired for `--color-page-line #d9dfda`. Measured on it: ink
+  17.2, ink-700 12.7, ink-600 7.2, ink-400 4.8, green-700 5.6, line-strong 3.5:1. Light sections, the inner hero, the
+  listing head and the product hero paint no background, no band tint and no hairline, so no seam shows where one ends
+  (the owner read a colour step as a divider). Only the dark bands have edges.
+- **Still lights** (`ui/StudioGlow.tsx`, `ui/studio.css`): the mockup's glows as free layers behind the content that
+  cross section edges (negative z-index, sections make no stacking context, `main` clips them). A `hero` preset on every
+  page intro, `auto` on every light section (picked by its place, so neighbours differ). Deviation from the mockup: its
+  lime 26% and green 8% peaks are capped at 15% and 4.5%, where ink-400 text still measures 4.5:1 at a glow's centre
+  (accessibility wins over the look).
+- **Faint scattered honeycomb** (`src/lib/honeycomb.ts` with unit tests, `ui/StudioComb.tsx`): the mockup's generator as
+  a pure seeded function (mulberry32) rendered server-side as a fixed inline SVG patch in one corner, faded out inside
+  its section by a radial mask. In the intro hero's top-end corner (kept above the title on phones, tablets and beside a
+  title over 30 characters, so it never sits behind the heading), in the closing band's corner in lime, and in one other
+  section on the solution pages (methods) and services (it shows only in the gutter beside their cards) and on home
+  (figures). The about story was tried and dropped: its paragraphs start at the gutter, so cells sat behind text. Not on the product hero or listings.
+- **Spacing as in the mockup.** `--section-space` is 96px on desktops, 80px on tablets and 64px on phones (was 70 / 56 /
+  32px); two light sections still share one gap and the inner hero still ends 8px under its buttons, so every gap
+  between light sections measures 96px at 1440 and 64px at 390 (104 / 72px after a hero). The closing band keeps its
+  earlier padding (`--close-space` no longer derives from the section rhythm).
+- **Photo plinths** take the studio sweep: a white centre fading toward the ground (`--gradient-tile-plinth`, and the
+  product card's panel with a breath of its family's ground).
+
 ### Headings use the width they have (owner, 3 Dec 2026; Direction 3)
 
 - **No character caps on titles.** The inner-page H1 runs the full content width and wraps only when the line is full

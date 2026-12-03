@@ -21,7 +21,7 @@ test.describe("listing polish", () => {
     await expect(model).toHaveCSS("font-family", /plex|mono/i);
 
     const add = card.getByRole("button", { name: "Add to quote" });
-    // Direction 3's primary on chalk: the ink pill (CLAUDE.md → Design rules → Components).
+    // Direction 3's primary on the studio ground: the ink pill (CLAUDE.md → Design rules → Components).
     // Retrying for the same reason as the font: a one-shot read on a phone can land before the listing settles.
     await expect(add).toHaveCSS("background-color", "rgb(15, 31, 23)");
 

@@ -11,6 +11,7 @@ import { KeySpecs } from "./KeySpecs";
 import { ProductAssurance } from "./ProductAssurance";
 import { ModelChip } from "./ModelChip";
 import { ProductPurchase } from "./ProductPurchase";
+import { StudioGlow } from "@/components/ui/StudioGlow";
 import "@/components/motion/entrance.css";
 
 type Props = {
@@ -35,6 +36,9 @@ export function ProductSummary({ p, name, familyName, crumbs, href, addLabels, t
   const image = p.images[0];
   return (
     <section className="product-hero aims-hero" aria-labelledby="product-title" data-enter>
+      {/* The hero's still lights on the studio ground; no honeycomb beside the product photograph (owner, 3 Dec
+        2026). */}
+      <StudioGlow preset="hero" />
       {/* One in-flow .wrap, the content line every section shares (layout-v4.md 2, SR-6). */}
       <div className="wrap">
         <Breadcrumbs label={t.common.breadcrumb} items={crumbs} />

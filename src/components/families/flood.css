@@ -1,20 +1,24 @@
 /*
- * Direction 3 reading sections and tiles (CLAUDE.md → Design rules → Layout, Components): chalk or a family ground,
- * one heading block (kicker, h2, lead, one link), the family tile and the circle "go" mark.
+ * Direction 3 reading sections and tiles (CLAUDE.md → Design rules → Layout, Components): the studio ground or a family
+ * ground, one heading block (kicker, h2, lead, one link), the family tile and the circle "go" mark.
  */
 .flood-section {
   padding-block: 8rem;
 }
-.flood-chalk {
-  background: var(--color-chalk);
+/* A light section paints no background: it sits on the page's one studio ground under its still lights, so no
+   colour step shows where it meets another light section (owner, 3 Dec 2026: a step read as a divider line). It is
+   positioned for its glow and honeycomb layers (ui/studio.css) but makes no stacking context, so those layers stay
+   behind every section's content. */
+.flood-studio {
+  position: relative;
   color: var(--color-ink);
 }
-/* A chalk section keeps the one shared --section-space (not the 8rem a family ground takes), and two light sections
+/* A light section keeps the one shared --section-space (not the 8rem a family ground takes), and two light sections
    in a row share one gap, never two stacked (owner, 3 Dec 2026: no blank bands). */
-.flood-section.flood-chalk {
+.flood-section.flood-studio {
   padding-block: var(--section-space);
 }
-:is(.flood-chalk, .section-paper, .section-band) + .flood-section.flood-chalk {
+:is(.flood-studio, .section-paper, .section-band) + .flood-section.flood-studio {
   padding-block-start: 0;
 }
 .flood-ground {

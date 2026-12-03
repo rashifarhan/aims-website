@@ -1,0 +1,192 @@
+/*
+ * The lit studio ground (owner approved, 3 Dec 2026; CLAUDE.md → Design rules → Palette): one continuous
+ * --color-page from the header to the dark bands, lit by still glows and a faint scattered honeycomb.
+ *
+ * Both layers sit in the page's own stacking order below everything (negative z-index, and light sections make no
+ * stacking context of their own), so a glow can cross a section edge behind the next section's cards and text and
+ * never paints over them. `main` clips them (ui/sections.css), so nothing widens the page. Nothing here moves.
+ */
+
+/* ---------- Glows (ui/StudioGlow.tsx) ---------- */
+.studio-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.studio-glow {
+  position: absolute;
+  z-index: -2;
+  /* Off unless the section's preset turns it on. */
+  display: var(--glow-on, none);
+  inset-inline-start: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  /* Centred on its point with margins, not translate, so the same values mirror in RTL. */
+  margin-inline-start: calc(var(--w) / -2);
+  margin-block-start: calc(var(--h) / -2);
+  background: radial-gradient(closest-side, var(--c), transparent);
+}
+
+/* Presets, from the approved mockup (scratchpad/palette/lit.html .glow spans). `auto` takes the section's place among
+   main's sections, so two neighbours never share a light. A preset sets --glow-on on the glows it uses. */
+.studio-light[data-glow="hero"] > :nth-child(1) {
+  --glow-on: block;
+  --x: 46%;
+  --y: 0%;
+  --w: 1300px;
+  --h: 820px;
+  --c: var(--color-studio-light);
+}
+.studio-light[data-glow="hero"] > :nth-child(2) {
+  --glow-on: block;
+  --x: 100%;
+  --y: 96%;
+  --w: 1000px;
+  --h: 760px;
+  --c: var(--color-studio-warm);
+}
+.studio-light[data-glow="hero"] > :nth-child(3) {
+  --glow-on: block;
+  --x: 0%;
+  --y: 92%;
+  --w: 760px;
+  --h: 620px;
+  --c: var(--color-studio-green);
+}
+
+:is(.studio-light[data-glow="start"], main > section:nth-of-type(4n + 2) > .studio-light[data-glow="auto"])
+  > :nth-child(1) {
+  --glow-on: block;
+  --x: 0%;
+  --y: 45%;
+  --w: 860px;
+  --h: 720px;
+  --c: var(--color-studio-green-soft);
+}
+
+:is(.studio-light[data-glow="wide"], main > section:nth-of-type(4n + 3) > .studio-light[data-glow="auto"])
+  > :nth-child(1) {
+  --glow-on: block;
+  --x: 50%;
+  --y: 58%;
+  --w: 1400px;
+  --h: 900px;
+  --c: var(--color-studio-light);
+}
+:is(.studio-light[data-glow="wide"], main > section:nth-of-type(4n + 3) > .studio-light[data-glow="auto"])
+  > :nth-child(2) {
+  --glow-on: block;
+  --x: 100%;
+  --y: 100%;
+  --w: 820px;
+  --h: 700px;
+  --c: var(--color-studio-warm-soft);
+}
+
+:is(.studio-light[data-glow="end"], main > section:nth-of-type(4n + 4) > .studio-light[data-glow="auto"])
+  > :nth-child(1) {
+  --glow-on: block;
+  --x: 100%;
+  --y: 50%;
+  --w: 980px;
+  --h: 980px;
+  --c: var(--color-studio-warm-soft);
+}
+:is(.studio-light[data-glow="end"], main > section:nth-of-type(4n + 4) > .studio-light[data-glow="auto"])
+  > :nth-child(2) {
+  --glow-on: block;
+  --x: 0%;
+  --y: 0%;
+  --w: 900px;
+  --h: 700px;
+  --c: var(--color-studio-light);
+}
+
+:is(.studio-light[data-glow="low"], main > section:nth-of-type(4n + 5) > .studio-light[data-glow="auto"])
+  > :nth-child(1) {
+  --glow-on: block;
+  --x: 0%;
+  --y: 100%;
+  --w: 900px;
+  --h: 760px;
+  --c: var(--color-studio-green-soft);
+}
+
+/* ---------- Honeycomb (ui/StudioComb.tsx) ---------- */
+/* The layer covers its section and fades out inside it (the mask reaches nothing at the section's edges), so a cell
+   is never cut off at an edge. The patch is drawn for LTR; RTL mirrors the whole layer, mask and all. Mask colours
+   are alpha only. */
+.studio-comb {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  color: var(--color-green-700);
+  pointer-events: none;
+  -webkit-mask-image: var(--comb-mask);
+  mask-image: var(--comb-mask);
+}
+:dir(rtl) .studio-comb {
+  scale: -1 1;
+}
+.studio-comb svg {
+  position: absolute;
+  max-width: none;
+}
+.studio-comb path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.studio-comb path.comb-lime {
+  fill: var(--color-comb-lime);
+}
+.studio-comb path.comb-white {
+  fill: var(--color-comb-white);
+}
+/* A hero's comb stays in the strip above its title (the crumbs row's empty end) on phones, tablets and beside a long
+   title; only a short title on a desktop leaves it the whole corner, as in the mockup. Never behind the heading. */
+.studio-comb[data-place="hero"] {
+  --comb-mask: radial-gradient(ellipse 36% 5.5rem at 100% 0%, black 0%, rgb(0 0 0 / 0.6) 50%, transparent 100%);
+}
+@media (min-width: 1024px) {
+  .studio-comb[data-place="hero"]:not([data-tight]) {
+    --comb-mask: radial-gradient(ellipse 36% 80% at 100% 6%, black 0%, rgb(0 0 0 / 0.6) 50%, transparent 100%);
+  }
+}
+/* Mid-page combs. On phones and tablets the text runs edge to edge, so a top-end comb keeps to the section's top
+   padding and a bottom-start one is removed (CLAUDE.md: on a phone remove, don't shrink). */
+.studio-comb[data-place="top-end"] {
+  --comb-mask: radial-gradient(ellipse 34% 3.5rem at 100% 0%, black, transparent 100%);
+}
+.studio-comb[data-place="bottom-start"] {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .studio-comb[data-place="top-end"] {
+    --comb-mask: radial-gradient(ellipse 26% 60% at 100% 6%, black, transparent 100%);
+  }
+  .studio-comb[data-place="bottom-start"] {
+    display: block;
+    --comb-mask: radial-gradient(ellipse 22% 28% at 0% 62%, black, transparent 100%);
+  }
+}
+.studio-comb[data-place="close"] {
+  color: var(--color-signal);
+  /* Phones and tablets: only the band's top padding above the centred title. */
+  --comb-mask: radial-gradient(ellipse 40% 4rem at 100% 0%, black, transparent 100%);
+}
+@media (min-width: 1024px) {
+  .studio-comb[data-place="close"] {
+    --comb-mask: radial-gradient(ellipse 40% 90% at 100% 0%, black, transparent 75%);
+  }
+}
+.studio-comb:is([data-place="hero"], [data-place="top-end"], [data-place="close"]) svg {
+  top: 0;
+  right: 0;
+}
+.studio-comb[data-place="bottom-start"] svg {
+  bottom: 0;
+  left: 0;
+}

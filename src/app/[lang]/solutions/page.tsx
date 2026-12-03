@@ -26,10 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Design Doc 10.1 T2; Master Plan 12: four needs, places and FAQs on the chalk, then the closing band. The hero is
- * copy only (owner, 3 Dec 2026). The one dealt moment is the site plan, "One site, four systems" (SolutionSite; Design Doc 8
- * SIGNAL), after the cards: they answer "what", the plan "where on my site". The home page's journey is the one dark
- * band mid-page and its reviews follow (owner, 2 Dec 2026: ground rhythm, reviews).
+ * Design Doc 10.1 T2; Master Plan 12: four needs, places and FAQs on the studio ground, then the closing band. The hero
+ * is copy only (owner, 3 Dec 2026). The one dealt moment is the site plan, "One site, four systems" (SolutionSite;
+ * Design Doc 8 SIGNAL), after the cards: they answer "what", the plan "where on my site". The home page's journey is
+ * the one dark band mid-page and its reviews follow (owner, 2 Dec 2026: ground rhythm, reviews).
  */
 export default async function SolutionsHub() {
   const t = await getDictionary();

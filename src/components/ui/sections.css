@@ -12,6 +12,12 @@
   padding-block: var(--section-space);
   scroll-margin-block-start: var(--home-header-block);
 }
+/* The studio's glows cross section edges (ui/studio.css); main clips them so they never widen the page. Clip makes no
+   scroll container, so sticky and pinned children behave as before, and the bands above and below main (the white
+   header, the dark footer) are opaque, so the clip line never shows. */
+main#main {
+  overflow: clip;
+}
 /*
  * Sections are as tall as their content plus the one --section-space rhythm. The client overrode the skill's
  * "one or two screens per section" rule on 23 Nov 2026 (README Decisions): forcing short sections to a full screen
@@ -157,13 +163,12 @@ main > .section-band:last-child {
    width at a reading measure instead of a narrow column beside a picture. The product page (product.css) and the home
    hero keep their own. */
 .page-hero {
-  /* The hero is its own stacking context on the opaque page ground (direction 3: plain chalk, no glow). */
+  /* On the page's one studio ground with no background of its own, lit from above (ui/StudioGlow "hero") with the
+     honeycomb in its top-end corner (owner, 3 Dec 2026). Positioned for those layers but no stacking context and no
+     clip, so the lights cross into the next section behind its content and never show an edge. */
   position: relative;
-  isolation: isolate;
-  overflow: clip;
   /* Ends close under the buttons: the next section's own top padding is the gap (owner, 3 Dec 2026). */
   padding-block: 1.5rem 0.5rem;
-  background: var(--color-page);
 }
 .page-hero-copy {
   padding-block-start: 2rem;
@@ -305,13 +310,13 @@ main > .section-band:last-child {
 /* Stacked like common FAQ pages (owner, 3 Dec 2026): heading on top, then large rows divided by hairlines on the page
    ground (a FAQ is not a white card): the question at 17-18px, a +/- sign in a ring, the answer at a reading measure. */
 .ui-faq {
-  border-block: 1px solid var(--color-chalk-line);
+  border-block: 1px solid var(--color-page-line);
 }
 .ui-faq-intro + .ui-faq {
   margin-block-start: 2.5rem;
 }
 .ui-faq details + details {
-  border-block-start: 1px solid var(--color-chalk-line);
+  border-block-start: 1px solid var(--color-page-line);
 }
 .ui-faq summary {
   display: flex;
@@ -344,7 +349,7 @@ main > .section-band:last-child {
   flex: none;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1.5px solid var(--color-chalk-line);
+  border: 1.5px solid var(--color-page-line);
   border-radius: var(--radius-pill);
   transition:
     background-color var(--duration-hover) ease,

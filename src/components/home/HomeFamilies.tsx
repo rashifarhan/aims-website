@@ -8,12 +8,15 @@ import { FloodHead } from "@/components/families/FloodHead";
 import { FloodSection } from "@/components/families/FloodSection";
 import { familySlides } from "@/components/families/familySlides";
 
-/** The five families as tiles on chalk, each on its own ground and linking to its family page (Products menu). */
+/**
+ * The five families as tiles on the studio ground, each on its own ground and linking to its family page (Products
+ * menu).
+ */
 export async function HomeFamilies() {
   const t = await getDictionary();
   const locale = await getLocale();
   return (
-    <FloodSection id="families" tone="chalk" labelledBy="families-title">
+    <FloodSection id="families" tone="studio" labelledBy="families-title">
       <FloodHead
         id="families-title"
         kicker={t.nav.products}

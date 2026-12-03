@@ -1,10 +1,11 @@
-/* AIMS in figures and the published reviews on chalk (HomeFigures, ui/CompanyFigures, ui/ReviewsSection). */
+/* AIMS in figures and the published reviews on the studio ground (HomeFigures, ui/CompanyFigures, ui/ReviewsSection).
+   */
 /* ---------- AIMS in figures ---------- */
 .hf-figures {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin: 4rem 0 0;
-  border-block-start: 1px solid var(--color-chalk-line);
+  border-block-start: 1px solid var(--color-page-line);
 }
 .hf-figures > div {
   container-type: inline-size;
@@ -15,7 +16,7 @@
 }
 .hf-figures > div + div {
   padding-inline-start: 1.75rem;
-  border-inline-start: 1px solid var(--color-chalk-line);
+  border-inline-start: 1px solid var(--color-page-line);
 }
 .hf-figures dd {
   margin: 0;
@@ -100,13 +101,13 @@
   }
   .hf-figures > div:nth-child(even) {
     padding-inline-start: 1rem;
-    border-inline-start: 1px solid var(--color-chalk-line);
+    border-inline-start: 1px solid var(--color-page-line);
   }
   .hf-figures > div:nth-child(odd) {
     border-inline-start: 0;
   }
   .hf-figures > div:nth-child(n + 3) {
-    border-block-start: 1px solid var(--color-chalk-line);
+    border-block-start: 1px solid var(--color-page-line);
   }
   .hf-reviews {
     grid-template-columns: 1fr;
@@ -122,6 +123,6 @@
     border-inline-start: 0;
   }
   .hf-figures > div + div {
-    border-block-start: 1px solid var(--color-chalk-line);
+    border-block-start: 1px solid var(--color-page-line);
   }
 }

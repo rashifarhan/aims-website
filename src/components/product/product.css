@@ -3,16 +3,12 @@
  */
 
 /* ---------- Hero: the photograph big and whole on a lit ground (no border box) ---------- */
-/* Premium pass (client decisions 5 and 7, 24 Nov 2026): the hero is its own stacking context on the opaque chalk
-   page ground, like every inner hero (ui/sections.css .page-hero). The ridge motif and
-   the still studio light sit on that ground behind the stage, and the photograph multiplies onto all of it, so the
-   rings pass behind the product with no white box around it. */
+/* The hero sits on the page's one studio ground under the hero's still lights (ui/StudioGlow; no honeycomb here,
+   owner 3 Dec 2026), like every inner hero (ui/sections.css .page-hero): no background, no stacking context, no clip,
+   so the lights run on into the next section with no edge, and the photograph multiplies onto the ground. */
 .product-hero {
   position: relative;
-  isolation: isolate;
-  overflow: clip;
   padding-block: 1.5rem var(--section-space);
-  background: var(--color-chalk);
 }
 .product-hero-grid {
   display: grid;
@@ -21,8 +17,8 @@
   gap: 1.5rem 4rem;
   margin-block-start: 0.5rem;
 }
-/* The photograph stands directly on the page's chalk, with no white frame (owner review, 2 Dec 2026). The box is
-   its own blend group and keeps its size, so the studio white multiplies into the chalk behind it and nothing
+/* The photograph stands directly on the page's ground, with no white frame (owner review, 2 Dec 2026). The box is
+   its own blend group and keeps its size, so the studio white multiplies into the ground behind it and nothing
    shifts. Inner pages stay calm: the home hero's dark stage is the home page's alone (owner feedback, 1 Dec 2026). */
 .product-stage {
   position: relative;
@@ -97,7 +93,7 @@
   gap: 0 1.5rem;
   margin: 0.5rem 0 0;
   padding: 0.25rem 0 0;
-  border-block-start: 1px solid var(--color-chalk-line);
+  border-block-start: 1px solid var(--color-page-line);
   list-style: none;
   font-size: var(--text-small);
   color: var(--color-ink-600);
@@ -110,7 +106,7 @@
 }
 .product-trust-mark {
   flex: none;
-  color: var(--color-green-700); /* decorative beside the words; green-700 is 5.3:1 on chalk */
+  color: var(--color-green-700); /* decorative beside the words; green-700 is 5.6:1 on the studio ground */
 }
 
 /* ---------- Overview: copy and checklist beside a sticky purchase card (owner review, 2 Dec 2026) ---------- */
@@ -219,7 +215,7 @@
   position: relative;
   padding-block: 1.5rem;
   padding-inline-start: 2rem;
-  border-block-start: 1px solid var(--color-chalk-line);
+  border-block-start: 1px solid var(--color-page-line);
 }
 .product-feature-title {
   margin: 0 0 0.375rem;
@@ -417,7 +413,7 @@
   display: grid;
   gap: 0.25rem 1.5rem;
   padding-block: 0.875rem;
-  border-block-start: 1px solid var(--color-chalk-line);
+  border-block-start: 1px solid var(--color-page-line);
   overflow-wrap: anywhere;
 }
 @media (min-width: 640px) {

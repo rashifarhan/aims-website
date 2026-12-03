@@ -6,7 +6,8 @@ import catalogue from "../../content/products.json";
 
 /*
  * T1 in direction 3 (CLAUDE.md → Design rules; home mockups approved 27 Nov 2026): the pinned family slider, then
- * reading sections alternating chalk and family grounds, each previewing a header menu item and ending on its page.
+ * reading sections alternating the studio ground and family grounds, each previewing a header menu item and ending on
+ * its page.
  */
 
 // Five families since the client removed POS (1 Dec 2026).
@@ -81,7 +82,8 @@ for (const locale of ["en", "ar"] as const) {
       "visit",
       "hc",
     ]);
-    // Pages alternate floods and chalk: no two touching blocks share a ground (Design rules → Palette).
+    // Pages alternate floods and the studio ground: no two touching blocks share a ground (Design rules → Palette). A
+    // light section paints no background of its own (the page's one ground shows through), so it reads transparent.
     const grounds = await page.evaluate(() => {
       const blocks = [...document.querySelectorAll<HTMLElement>(".fam-slide, main > section")];
       return blocks.map((el) => getComputedStyle(el).backgroundColor);

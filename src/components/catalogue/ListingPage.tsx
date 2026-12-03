@@ -7,18 +7,19 @@ import { FAMILIES, type FamilySlug } from "@/content/taxonomy";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
+import { StudioGlow } from "@/components/ui/StudioGlow";
 import { Listing, ListingView, type ListingProps } from "./Listing";
 // The selection head's family-page link is the direction's flood link.
 import "@/components/families/flood.css";
 import "./catalogue.css";
 
 /**
- * The products hub and the family pages (direction 3). Both open calm on chalk (owner feedback, 1 Dec 2026: the home
- * hero's flood, giant word and dark stage are the home page's alone): breadcrumb, h1 and count beside the search and
- * its "Popular" picks, then the "Product families" row (owner review, 2 Dec 2026: "All products" first, then the five
- * families; on the hub they filter in place, on each family page they link to the families), then the filters and the grid,
- * and a closing band for anything not listed. The interactive list reads the URL, so it sits in <Suspense>; the
- * fallback is the same list unfiltered, which is what crawlers and no-JS visitors get.
+ * The products hub and the family pages (direction 3). Both open calm on the studio ground (owner feedback, 1 Dec 2026:
+ * the home hero's flood, giant word and dark stage are the home page's alone): breadcrumb, h1 and count beside the
+ * search and its "Popular" picks, then the "Product families" row (owner review, 2 Dec 2026: "All products" first, then
+ * the five families; on the hub they filter in place, on each family page they link to the families), then the filters
+ * and the grid, and a closing band for anything not listed. The interactive list reads the URL, so it sits in
+ * <Suspense>; the fallback is the same list unfiltered, which is what crawlers and no-JS visitors get.
  */
 export async function ListingPage({ family }: { family?: FamilySlug }) {
   const t = await getDictionary();
@@ -82,6 +83,9 @@ export async function ListingPage({ family }: { family?: FamilySlug }) {
   return (
     <main id="main" className="flex-1">
       <div id="results" className="lst">
+        {/* The hero's still lights on the studio ground; no honeycomb on a listing, which carries a product grid
+            (owner, 3 Dec 2026). */}
+        <StudioGlow preset="hero" />
         <Suspense fallback={<ListingView {...props} />}>
           <Listing {...props} />
         </Suspense>

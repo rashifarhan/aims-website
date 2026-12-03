@@ -436,7 +436,7 @@
 
 /* Direction 3's secondary action (owner, 28 Nov 2026: "just a line" looked unfinished beside the pill): an outlined
    pill the height of the primary, the circle arrow's 1.5px ring drawn as a pill. It fills on hover: white with the
-   ground's colour as text on a flood, ink on chalk, lime on night. */
+   ground's colour as text on a flood, ink on the studio ground, lime on night. */
 html .home-secondary {
   justify-content: center;
   min-height: 3rem;

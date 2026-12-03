@@ -1,6 +1,6 @@
 /* The contact rail (shell/ContactRail.tsx): three night circles stacked at the reading side's end edge, centred on
-   the viewport, from the first screen (client feedback, 1 Dec 2026, after aimsuae.me). Night-900 holds on chalk and
-   paper; the light ring keeps each circle's edge on every family ground, the access ground included (it equals
+   the viewport, from the first screen (client feedback, 1 Dec 2026, after aimsuae.me). Night-900 holds on the studio
+   ground and paper; the light ring keeps each circle's edge on every family ground, the access ground included (it equals
    night-900). WhatsApp keeps its own green on night (8.6:1); call and email are night-text (15:1). Under the header
    (z 30), so its menus and search cover the rail; above the page's bottom bars (z 20), which never reach mid-screen. */
 .contact-rail {

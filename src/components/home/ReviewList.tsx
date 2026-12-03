@@ -3,8 +3,8 @@ import { CUSTOMER_REVIEWS } from "@/lib/site";
 import "./figures.css";
 
 /**
- * The reviews AIMS publishes, quoted verbatim with their five-star rating, as white cards on chalk (home figures,
- * ui/ReviewsSection). English and as published inside Arabic pages. With no reviews on file nothing renders.
+ * The reviews AIMS publishes, quoted verbatim with their five-star rating, as white cards on the studio ground (home
+ * figures, ui/ReviewsSection). English and as published inside Arabic pages. With no reviews on file nothing renders.
  */
 export async function ReviewList() {
   if (CUSTOMER_REVIEWS.length === 0) return null;

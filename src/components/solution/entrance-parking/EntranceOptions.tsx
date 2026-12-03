@@ -23,7 +23,7 @@ export async function EntranceOptions({ idPrefix }: { idPrefix: string }) {
   const locale = await getLocale();
   const family = productsInFamily(EP_PAGE.family);
   return (
-    <Section labelledBy={`${idPrefix}-methods-title`}>
+    <Section labelledBy={`${idPrefix}-methods-title`} comb="bottom-start">
       <SectionHeader
         id={`${idPrefix}-methods-title`}
         kicker={t.common.kickers.choose}
