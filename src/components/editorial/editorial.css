@@ -14,7 +14,8 @@
 .ed-layout {
   display: grid;
   gap: 2rem;
-  padding-block-end: var(--section-space);
+  /* The hero above ends close under its buttons, so the layout's own top padding is the gap (owner, 3 Dec 2026). */
+  padding-block: var(--section-space);
 }
 .ed-column {
   min-width: 0;

@@ -65,14 +65,14 @@ main > .section-band:last-child {
 .section-title {
   font-size: var(--text-home-heading);
   line-height: 1.08;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 :lang(ar) .section-title {
   letter-spacing: 0;
   line-height: 1.2;
 }
 .section-lead {
-  max-width: 38rem;
+  max-width: 46rem;
   margin-block-start: 0.875rem;
   color: var(--color-ink-600);
   font-size: var(--text-base);
@@ -161,7 +161,8 @@ main > .section-band:last-child {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: 1.5rem var(--section-space);
+  /* Ends close under the buttons: the next section's own top padding is the gap (owner, 3 Dec 2026). */
+  padding-block: 1.5rem 0.5rem;
   background: var(--color-page);
 }
 .page-hero-copy {
@@ -173,11 +174,11 @@ main > .section-band:last-child {
   color: var(--color-green-700);
 }
 .page-hero h1 {
-  /* About 18-20 characters a line, two lines at most on a desktop; ch is the h1's own font. */
-  max-width: 20ch;
+  /* Headings use the width they have (owner, 3 Dec 2026): no character cap, so a title wraps only when the line is
+     full; pretty, not balance, so a title that fits is not split into two short lines. */
   font-size: var(--text-page-title);
   line-height: 1.04;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .page-hero-eyebrow + h1 {
   margin-block-start: 0.75rem;
@@ -192,7 +193,7 @@ main > .section-band:last-child {
   line-height: 1.2;
 }
 .page-hero-lead {
-  max-width: 60ch;
+  max-width: 70ch;
   margin-block-start: 1.25rem;
   font-size: var(--text-home-lead);
   line-height: 1.55;
@@ -473,13 +474,13 @@ main > .section-band:last-child {
   text-align: center;
 }
 .ui-close .ui-close-title {
-  max-width: 13em;
+  max-width: 22em;
   margin-inline: auto;
   font-size: var(--text-close-title);
   color: var(--color-night-text);
 }
 .ui-close .ui-close-body {
-  max-width: 30rem;
+  max-width: 40rem;
   margin-inline: auto;
   margin-block-start: 1.5rem;
   font-size: var(--text-home-lead);
@@ -496,10 +497,10 @@ main > .section-band:last-child {
 .ui-close-title {
   font-size: var(--text-home-heading);
   line-height: 1.08;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .ui-close-body {
-  max-width: 38rem;
+  max-width: 46rem;
   margin-block-start: 0.875rem;
   color: var(--color-ink-600);
   line-height: 1.6;
@@ -694,7 +695,7 @@ main > .section-band:last-child {
   flex-direction: column;
   align-items: center;
   gap: 2rem;
-  max-width: 46rem;
+  max-width: 64rem;
   margin-inline: auto;
   text-align: center;
 }

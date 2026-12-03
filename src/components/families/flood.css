@@ -9,6 +9,14 @@
   background: var(--color-chalk);
   color: var(--color-ink);
 }
+/* A chalk section keeps the one shared --section-space (not the 8rem a family ground takes), and two light sections
+   in a row share one gap, never two stacked (owner, 3 Dec 2026: no blank bands). */
+.flood-section.flood-chalk {
+  padding-block: var(--section-space);
+}
+:is(.flood-chalk, .section-paper, .section-band) + .flood-section.flood-chalk {
+  padding-block-start: 0;
+}
 .flood-ground {
   background: var(--ground);
   color: var(--color-paper);
@@ -37,7 +45,7 @@
   background: currentColor;
 }
 .flood-title {
-  max-width: 15em;
+  max-width: 28em;
   margin: 1.375rem 0 0;
   font-family: var(--font-display);
   font-weight: 800;
@@ -45,10 +53,10 @@
   font-size: var(--text-flood-h2);
   line-height: 1.04;
   letter-spacing: var(--tracking-display);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .flood-lead {
-  max-width: 35rem;
+  max-width: 46rem;
   margin: 1.25rem 0 0;
   font-size: 1.125rem;
   line-height: 1.55;

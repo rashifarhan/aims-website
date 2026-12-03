@@ -54,6 +54,16 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### Headings use the width they have (owner, 3 Dec 2026; Direction 3)
+
+- **No character caps on titles.** The inner-page H1 runs the full content width and wraps only when the line is full
+  (`text-wrap: pretty`, not balanced); its lead reads at about 70ch. Section heads, the listing and closing heads and
+  the home section headings were widened the same way. Headings that sit beside other content (the product page's
+  title next to its photograph, the home hero) keep their column.
+- **No blank bands.** The inner hero ends 8px under its buttons and the next section's own top padding is the gap;
+  two light sections share one `--section-space` gap (chalk sections now use it too, not 8rem). The listing's search
+  form is named, so `/products` no longer has two unnamed search landmarks.
+
 ### Round 6: honest wording and quote request items (owner, 3 Dec 2026; Direction 3)
 
 - **Request items feel like something added.** A quote line with no photograph (the software guidance request, a

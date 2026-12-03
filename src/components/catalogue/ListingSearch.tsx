@@ -7,7 +7,7 @@ type Props = { value: string; onChange: (q: string) => void; label: string; plac
 /** The listing's own search field (Design Doc 10, T4): filters as you type; the value lives in the URL. */
 export function ListingSearch({ value, onChange, label, placeholder }: Props) {
   return (
-    <form role="search" onSubmit={(e) => e.preventDefault()} className="lst-search">
+    <form role="search" aria-label={label} onSubmit={(e) => e.preventDefault()} className="lst-search">
       <label htmlFor="listing-search" className="sr-only">
         {label}
       </label>

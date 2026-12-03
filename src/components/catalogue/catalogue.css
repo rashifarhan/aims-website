@@ -30,7 +30,7 @@
   letter-spacing: var(--tracking-display);
 }
 .lst-lead {
-  max-width: 35rem;
+  max-width: 46rem;
   margin: 0.5rem 0 0;
   font-size: 1.125rem;
   line-height: 1.55;

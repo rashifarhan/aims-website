@@ -9,11 +9,11 @@
   border-block-color: transparent;
   background: var(--color-page);
 }
-/* Two light sections in a row (or a full inner hero and a light section) now read as one ground, so the second one
-   drops its top rhythm: the gap between them stays one --section-space instead of two (owner review, 2 Dec 2026:
-   less empty space on inner pages). */
-.section:is(.section-paper, .section-band) + .section:is(.section-paper, .section-band),
-.page-hero + .section:is(.section-paper, .section-band) {
+/* Two light sections in a row read as one ground, so the second one drops its top rhythm: the gap between them is
+   one --section-space instead of two (owner review, 2 Dec 2026). The inner hero ends close under its buttons
+   (.page-hero) and the section after it keeps its own top padding, so that gap is one too (owner, 3 Dec 2026: no
+   blank bands). */
+.section:is(.section-paper, .section-band) + .section:is(.section-paper, .section-band) {
   padding-block-start: 0;
 }
 .section .section-title,
@@ -41,7 +41,7 @@
   margin-block-end: 3.5rem;
 }
 .section .section-title {
-  max-width: 16em;
+  max-width: 28em;
   font-size: var(--text-flood-h2);
   line-height: 1.04;
 }
@@ -49,7 +49,7 @@
   margin-block-start: 1.375rem;
 }
 .section .section-heading .section-lead {
-  max-width: 36rem;
+  max-width: 46rem;
   margin-block-start: 1.25rem;
   font-size: 1.125rem;
   line-height: 1.55;

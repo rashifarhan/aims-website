@@ -133,7 +133,7 @@
   text-align: center;
 }
 .hc-title {
-  max-width: 45rem;
+  max-width: 64rem;
   margin: 0 auto;
   font-family: var(--font-display);
   font-weight: 800;
@@ -141,7 +141,7 @@
   font-size: clamp(2rem, 1.2rem + 2.4vw, 3rem);
   line-height: 1.04;
   letter-spacing: var(--tracking-display);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 :lang(ar) .hc-title {
   letter-spacing: 0;

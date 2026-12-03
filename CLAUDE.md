@@ -34,6 +34,11 @@ Slider" design. Status: **approved by the owner with the home mockups, 27 Nov 20
 from full-bleed colour floods with one giant white word, AIMS's own cut-out product in front of it, and real
 accessories floating around it. Scrolling moves you from one flood to the next. Inner pages stay calm and light (below).
 
+### Headings
+
+- **Headings use the width they have:** no character caps on page titles; a title wraps only when the line is full
+  (owner, 3 Dec 2026).
+
 ### Home and inner pages (owner, 1 Dec 2026)
 
 - **The home hero's signature stays on the home page.** The giant word, the family grounds, the floating pieces and
