@@ -63,7 +63,6 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
         title={page.title}
         lead={page.lead}
         primary={{ href: "#terminals", label: page.jump }}
-        secondary={{ href: href("/quote"), label: t.productsStage.quote }}
       />
       <SoftwareInside software={software} t={t} addToQuote={addToQuote} />
       <SoftwareFeatures slug={slug} />

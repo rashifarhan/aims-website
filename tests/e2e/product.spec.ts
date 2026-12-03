@@ -150,7 +150,7 @@ test.describe("product page (T5)", () => {
     await hero.getByRole("button", { name: "Add to quote" }).click();
     const live = hero.getByRole("status");
     await expect(live).toContainText("ZKTeco F18 added to quote. Quantity: 1");
-    await expect(hero.getByText("On your list")).toBeVisible();
+    await expect(hero.getByText("In your quote list")).toBeVisible();
     // Focus moves to the control that replaced the button: "+", not the "−" that would remove the line.
     const increase = hero.getByRole("button", { name: "Increase quantity" });
     await expect(increase).toBeFocused();
@@ -160,16 +160,16 @@ test.describe("product page (T5)", () => {
     await expect(hero.getByRole("textbox", { name: "Quantity, ZKTeco F18" })).toHaveValue("2");
   });
 
-  test("datasheet, compare and the trust line sit under the buttons (owner review, 2 Dec 2026)", async ({ page }) => {
+  test("datasheet and the trust line sit under the buttons (owner review, 2 Dec 2026)", async ({ page }) => {
     await page.goto("/product/biopro-mh20");
     const hero = page.locator("main .pd");
     const datasheet = hero.getByRole("link", { name: "Datasheet (PDF)" });
     await expect(datasheet).toHaveAttribute("target", "_blank");
     await expect(datasheet).toHaveAttribute("rel", /noopener/);
-    await expect(hero.getByRole("link", { name: "Compare with similar models" })).toBeVisible();
+    await expect(hero.getByRole("link", { name: "Compare with similar models" })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Downloads" })).toHaveCount(0);
     await expect(hero.getByText("Authorized ZKTeco Distributor · UAE")).toBeVisible();
-    await expect(hero.getByRole("link", { name: "One-year ZKTeco limited warranty" })).toHaveAttribute(
+    await expect(hero.getByRole("link", { name: "ZKTeco one-year limited warranty policy" })).toHaveAttribute(
       "href",
       "/support#warranty",
     );
@@ -221,7 +221,7 @@ test.describe("product page (T5)", () => {
     for (const button of await fitted.getByRole("button", { name: "Add to quote" }).all())
       await expect(button).toHaveClass(/home-button-outline/);
 
-    const compare = page.getByRole("link", { name: "Compare with similar models" });
+    const compare = page.getByRole("link", { name: "Compare with the closest two" });
     const box = await compare.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
   });

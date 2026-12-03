@@ -95,7 +95,7 @@ test("three branches with real numbers and map links; no embedded map", async ({
   );
   await page.goto("/contact");
   // Round 4: the branches are home's visit block, the showroom first.
-  const branches = page.getByRole("region", { name: "Let’s talk in person." });
+  const branches = page.getByRole("region", { name: "Visit the Deira showroom or call an office" });
   await expect(branches.getByRole("heading", { level: 3 })).toHaveText([
     "Deira showroom",
     "Dubai head office",

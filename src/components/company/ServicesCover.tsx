@@ -31,7 +31,6 @@ export async function ServicesCover() {
       titleId="services-cover-title"
       kicker={t.services.kickers.cover}
       heading={c.heading}
-      lead={c.lead}
       ground="band"
       still
       map={<ReachMap labels={t.home.reach} />}

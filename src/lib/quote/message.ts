@@ -9,6 +9,7 @@ import { isSoftwareLine, type QuoteLine } from "./store";
 export type MessageLabels = {
   greeting: string; // "Hi AIMS, quote request (ref {ref}):"
   custom: string; // "Not listed: {text}"
+  note: string; // "Note: {text}"
   need: string;
   timing: string;
   buyer: string;
@@ -47,7 +48,10 @@ export function buildQuoteMessage(input: {
       const p = products[line.slug];
       out.push(`• ${p ? `${p.name} (${p.model})` : line.slug} × ${line.qty}`);
     } else {
-      out.push(`• ${isSoftwareLine(line) ? line.text : fill(L.custom, { text: line.text })} × ${line.qty}`);
+      // A request has no quantity, so no "× n" (owner, 3 Dec 2026); the buyer's note sits under it.
+      out.push(`• ${isSoftwareLine(line) ? line.text : fill(L.custom, { text: line.text })}`);
+      const note = line.note?.trim();
+      if (note) out.push(`  ${fill(L.note, { text: note.replace(/\s*\n\s*/g, " ") })}`);
     }
   }
 

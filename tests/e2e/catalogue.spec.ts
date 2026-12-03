@@ -413,7 +413,10 @@ test.describe("can't find your model", () => {
       /wa\.me\/\d+\?text=.*XYZ-999/,
     );
     await expect(panel(page).getByRole("link", { name: "Call the showroom" })).toHaveAttribute("href", /^tel:\+971/);
-    await expect(panel(page).getByRole("link", { name: /Compare solutions/ })).toHaveAttribute("href", "/solutions");
+    await expect(panel(page).getByRole("link", { name: /See the four solutions/ })).toHaveAttribute(
+      "href",
+      "/solutions",
+    );
     await expect(panel(page).getByRole("link", { name: /Deira showroom/ })).toHaveAttribute("href", "/about#showrooms");
   });
 

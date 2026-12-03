@@ -47,7 +47,7 @@ export default async function TimeAttendanceSolution() {
       {/* The journey ticket is this page's dealt moment (owner, 2 Dec 2026), so it pins here. */}
       <SolutionProcess idPrefix="ta" copy={c.process} pinned />
       <SolutionSoftware idPrefix="ta" copy={c.software} items={software} />
-      <SolutionQuestions idPrefix="ta" copy={c.faq} />
+      <SolutionQuestions idPrefix="ta" solution="time-attendance" copy={c.faq} />
       <ClosePanel
         id="ta-cta-title"
         heading={c.cta.heading}

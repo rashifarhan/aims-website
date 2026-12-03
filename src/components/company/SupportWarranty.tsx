@@ -17,12 +17,7 @@ export async function SupportWarranty() {
     <Section id="warranty" labelledBy="warranty-title">
       <div className="co-warranty">
         <div className="co-warranty-intro">
-          <SectionHeader
-            id="warranty-title"
-            kicker={c.kickers.warranty}
-            title={c.warrantyHeading}
-            lead={c.warrantyNote}
-          />
+          <SectionHeader id="warranty-title" kicker={c.kickers.warranty} title={c.warrantyHeading} />
           {/* The two channels that stood in the hero's ticket (owner review, 3 Dec 2026: heroes are copy only). The
               warranty term and repair time it also held are in the policy and the steps on this page. */}
           <Ticket

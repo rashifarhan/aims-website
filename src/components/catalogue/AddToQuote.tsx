@@ -53,7 +53,9 @@ export function AddToQuote({
   preset,
 }: Props) {
   const quote = useQuote();
-  const line = quote.lines.find((l) => l.kind === "product" && l.slug === slug);
+  const line = quote.lines.find(
+    (l): l is Extract<typeof l, { kind: "product" }> => l.kind === "product" && l.slug === slug,
+  );
   const [status, setStatus] = useState("");
   const root = useRef<HTMLDivElement>(null);
   const justAdded = useRef(false);

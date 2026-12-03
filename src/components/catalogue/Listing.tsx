@@ -190,7 +190,7 @@ export function ListingView({
                   closest={closest}
                   relax={relax}
                   onAsk={() => {
-                    dispatchQuote({ type: "addCustom", id: `ask-${Date.now()}`, text: state.q, qty: 1, preset });
+                    dispatchQuote({ type: "addCustom", id: `ask-${Date.now()}`, text: state.q, preset });
                     setAsked(state.q);
                   }}
                 />

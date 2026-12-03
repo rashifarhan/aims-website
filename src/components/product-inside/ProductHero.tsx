@@ -25,7 +25,6 @@ type Props = {
   familyName: string;
   familyHref: string;
   crumbs: Crumb[];
-  compareHref: string;
   installHref: string;
   warrantyHref: string;
   addLabels: AddToQuoteLabels;
@@ -40,7 +39,7 @@ type Props = {
  * screen at 1440×900, with the datasheet, compare and trust line beneath the buttons (PurchaseExtras). Phones stack the photograph above the facts. The copy rises once on load, then stands.
  */
 export function ProductHero(props: Props) {
-  const { p, name, photo, familyName, familyHref, crumbs, compareHref, installHref, warrantyHref } = props;
+  const { p, name, photo, familyName, familyHref, crumbs, installHref, warrantyHref } = props;
   const { addLabels, t, data } = props;
   const hasSpecs = p.specs.some((g) => g.rows.length > 0);
   return (
@@ -86,7 +85,6 @@ export function ProductHero(props: Props) {
           <PurchaseExtras
             specsHref={hasSpecs ? "#specs" : undefined}
             datasheetUrl={p.datasheetUrl}
-            compareHref={compareHref}
             installHref={installHref}
             warrantyHref={warrantyHref}
             authorized={ZKTECO_AUTHORIZATION_CONFIRMED}
@@ -94,7 +92,6 @@ export function ProductHero(props: Props) {
             labels={{
               fullSpecs: t.productsStage.fullSpecs,
               datasheet: t.product.datasheetLink,
-              compare: t.product.compareSimilar,
               authorized: t.common.partnerConfirmed,
               warranty: t.product.trustWarranty,
               installed: t.product.trustInstalled,

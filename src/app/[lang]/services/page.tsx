@@ -44,7 +44,6 @@ export default async function Services() {
         title={c.title}
         lead={c.lead}
         primary={{ href: href("/quote?need=install"), label: c.primary }}
-        secondary={{ href: `${href("/support")}#warranty`, label: c.secondary }}
       />
       <ServicesList />
       <JourneyBand
@@ -54,7 +53,7 @@ export default async function Services() {
         lead={c.process.lead}
         ownerLabel={c.process.owner}
         ticket={{ title: i.ticket, place: i.ticketPlace, done: i.done, now: i.now }}
-        steps={journeySteps(t, locale)}
+        steps={journeySteps(t, locale, false)}
       />
       <InsideFigures id="services-figures" eyebrow={c.kickers.figures} fit />
       <ServicesCover />

@@ -95,7 +95,6 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         familyName={familyName}
         familyHref={href(`/products/${family}`)}
         crumbs={crumbs}
-        compareHref={href(`/products/${p.family}?cmp=${p.slug}`)}
         installHref={href("/quote?need=install")}
         warrantyHref={href("/support#warranty")}
         addLabels={addLabels}

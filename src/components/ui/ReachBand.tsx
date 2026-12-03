@@ -30,7 +30,7 @@ export function ReachBand({
   /** Home's mono kicker over the heading (one section-heading system, owner 2 Dec 2026). */
   kicker?: string;
   heading: string;
-  lead: string;
+  lead?: string;
   link?: ReactNode;
   /** The ReachMap, with the page's labels and destination. */
   map: ReactNode;

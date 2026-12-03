@@ -45,7 +45,7 @@ export function CantFindPanel({ initial, preset, hrefs, t }: Props) {
           onSubmit={(e) => {
             e.preventDefault();
             if (!wanted) return;
-            dispatchQuote({ type: "addCustom", id: `ask-${Date.now()}`, text: wanted, qty: 1, preset });
+            dispatchQuote({ type: "addCustom", id: `ask-${Date.now()}`, text: wanted, preset });
             setTyped("");
             setAdded(true);
           }}

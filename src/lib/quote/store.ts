@@ -10,6 +10,7 @@ export const QUOTE_KEY = "aims.quote.v1";
 export const QUOTE_EVENT = "aims:quote-change";
 export const QUOTE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 export const MAX_QTY = 9999;
+export const NOTE_MAX = 400;
 
 const ProductLine = z.object({
   kind: z.literal("product"),
@@ -20,7 +21,8 @@ const CustomLine = z.object({
   kind: z.literal("custom"),
   id: z.string(),
   text: z.string().max(200),
-  qty: z.number().int(),
+  /** Optional detail the buyer adds to a request (software, a described item, an installation). */
+  note: z.string().max(NOTE_MAX).optional(),
 });
 const QuoteSchema = z.object({
   v: z.literal(1),
@@ -35,8 +37,9 @@ export type QuoteState = z.infer<typeof QuoteSchema>;
 export type QuoteAction =
   | { type: "add"; slug: string; qty: number; preset?: Partial<QuoteContext> }
   | { type: "requestSoftware"; slug: string; text: string }
-  | { type: "addCustom"; id: string; text: string; qty: number; preset?: Partial<QuoteContext> }
+  | { type: "addCustom"; id: string; text: string; preset?: Partial<QuoteContext> }
   | { type: "setQty"; key: string; qty: number }
+  | { type: "setNote"; key: string; note: string }
   | { type: "remove"; key: string }
   /** Undo a removal (Design Doc 9: removed line, undo 5 s). */
   | { type: "restore"; line: QuoteLine; index: number }
@@ -47,6 +50,19 @@ export const EMPTY_QUOTE: QuoteState = { v: 1, updatedAt: 0, lines: [] };
 
 // Named platform requests already use these IDs in saved v1 baskets.
 export const isSoftwareLine = (line: QuoteLine) => line.kind === "custom" && line.id.startsWith("software-");
+
+/** Request items carry no quantity: the kind picks the icon and the placeholder (Design Doc 9, quote rows). */
+export type RequestKind = "software" | "install" | "described";
+export const requestKind = (line: Extract<QuoteLine, { kind: "custom" }>): RequestKind =>
+  line.id.startsWith("software-") ? "software" : line.id.startsWith("install-") ? "install" : "described";
+
+/** Units of products only; requests have none. */
+export const productUnits = (lines: readonly QuoteLine[]) =>
+  lines.reduce((n, l) => (l.kind === "product" ? n + l.qty : n), 0);
+
+/** What the header badge watches: product units plus one per request, so adding either confirms. */
+export const quoteWeight = (lines: readonly QuoteLine[]) =>
+  lines.reduce((n, l) => n + (l.kind === "product" ? l.qty : 1), 0);
 
 export const lineKey = (l: QuoteLine) => (l.kind === "product" ? l.slug : l.id);
 const clampQty = (n: number) => Math.min(MAX_QTY, Math.max(1, Math.round(Number.isFinite(n) ? n : 1)));
@@ -59,10 +75,14 @@ export function quoteReducer(state: QuoteState, action: QuoteAction, now = Date.
   };
   switch (action.type) {
     case "add": {
-      const existing = state.lines.find((l) => l.kind === "product" && l.slug === action.slug);
+      const existing = state.lines.find(
+        (l): l is z.infer<typeof ProductLine> => l.kind === "product" && l.slug === action.slug,
+      );
       if (existing) {
         // Adding again increases the quantity rather than duplicating the line.
-        return next(state.lines.map((l) => (l === existing ? { ...l, qty: clampQty(l.qty + action.qty) } : l)));
+        return next(
+          state.lines.map((l) => (l === existing ? { ...existing, qty: clampQty(existing.qty + action.qty) } : l)),
+        );
       }
       return next([...state.lines, { kind: "product", slug: action.slug, qty: clampQty(action.qty) }]);
     }
@@ -72,16 +92,28 @@ export function quoteReducer(state: QuoteState, action: QuoteAction, now = Date.
       if (!text) return state;
       const lines = state.lines.some((line) => lineKey(line) === id)
         ? state.lines
-        : [...state.lines, { kind: "custom" as const, id, text, qty: 1 }];
+        : [...state.lines, { kind: "custom" as const, id, text }];
       return { ...next(lines), context: { ...state.context, need: state.context?.need ?? "software" } };
     }
     case "addCustom": {
       const text = action.text.trim().slice(0, 200);
       if (!text) return state;
-      return next([...state.lines, { kind: "custom", id: action.id, text, qty: clampQty(action.qty) }]);
+      return next([...state.lines, { kind: "custom", id: action.id, text }]);
     }
     case "setQty":
-      return next(state.lines.map((l) => (lineKey(l) === action.key ? { ...l, qty: clampQty(action.qty) } : l)));
+      return next(
+        state.lines.map((l) =>
+          l.kind === "product" && l.slug === action.key ? { ...l, qty: clampQty(action.qty) } : l,
+        ),
+      );
+    case "setNote": {
+      const note = action.note.slice(0, NOTE_MAX);
+      return next(
+        state.lines.map((l) =>
+          l.kind === "custom" && lineKey(l) === action.key ? { ...l, note: note.trim() ? note : undefined } : l,
+        ),
+      );
+    }
     case "remove":
       return next(state.lines.filter((l) => lineKey(l) !== action.key));
     case "restore": {

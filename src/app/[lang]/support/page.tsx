@@ -13,6 +13,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { publishableQuestions } from "@/lib/editorial";
 import { alternates } from "@/lib/seo";
+import { pageMessage } from "@/lib/whatsappMessage";
 import { CONTACT, whatsappUrl } from "@/lib/site";
 import "@/components/inside/skin.css";
 import "@/components/editorial/editorial.css";
@@ -51,7 +52,7 @@ export default async function Support() {
         // The home pair, two actions at most (owner review, 2 Dec 2026): WhatsApp and email, AIMS's published support
         // channels. The contact page stays one step away in the closing band's secondary action.
         primary={
-          <ContactLink kind="whatsapp" href={whatsappUrl()} className="in-pill">
+          <ContactLink kind="whatsapp" href={whatsappUrl(pageMessage(c.whatsappText))} className="in-pill">
             {c.whatsapp}
             <PillArrow />
           </ContactLink>
@@ -72,10 +73,10 @@ export default async function Support() {
         id="faq-title"
         anchor="faq"
         title={c.faqHeading}
-        lead={c.faqNote}
         items={questions.map((q) => ({ q: q.question, a: <EditorialBlocks blocks={q.answer} level={3} /> }))}
         lang="en"
         dir="ltr"
+        whatsappMessage={pageMessage(c.whatsappText)}
       />
       <ClosePanel
         id="support-close-title"

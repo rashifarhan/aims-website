@@ -29,7 +29,7 @@ export function DescribeItem({ t, productsHref, preset }: Props) {
 
   const add = () => {
     if (!text.trim()) return;
-    dispatchQuote({ type: "addCustom", id: `c-${Date.now()}`, text, qty: 1 });
+    dispatchQuote({ type: "addCustom", id: `${preset === "install" ? "install" : "c"}-${Date.now()}`, text });
     setText("");
     setDescribing(false);
   };

@@ -41,7 +41,7 @@ const PLACES: readonly {
     src: "restaurant-seating",
     alt: "restaurant",
     solutions: ["time-attendance", "access-control"],
-    family: "door-hardware",
+    family: "time-attendance",
   },
 ];
 

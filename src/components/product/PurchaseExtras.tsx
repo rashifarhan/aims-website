@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { DocumentIcon, ShieldIcon, ToolIcon } from "@/components/icons";
-import { MarketLink } from "./MarketLink";
 
 type Props = {
   /** Where the jump to the spec table goes; absent when AIMS publishes no spec table. */
   specsHref?: string;
   datasheetUrl?: string | null;
-  compareHref: string;
   installHref: string;
   warrantyHref: string;
   /** Design Doc 3.1: only once AIMS's authorization is confirmed (site.ts). */
@@ -16,7 +14,6 @@ type Props = {
   labels: {
     fullSpecs: string;
     datasheet: string;
-    compare: string;
     authorized: string;
     warranty: string;
     installed: string;
@@ -26,14 +23,13 @@ type Props = {
 
 /**
  * Under the hero's two buttons (owner review, 2 Dec 2026): one quiet row of tertiary links (specifications,
- * datasheet, compare), then what AIMS already says about itself, in small text: the authorization, the one-year
+ * datasheet; compare lives with the similar models, one place per page), then what AIMS already says about itself, in small text: the authorization, the one-year
  * ZKTeco warranty and installation across the UAE. No new claims, no banner (CLAUDE.md §1). The links look like the
  * "See the full specifications" link that was here before; the first screen keeps its two actions.
  */
 export function PurchaseExtras({
   specsHref,
   datasheetUrl,
-  compareHref,
   installHref,
   warrantyHref,
   authorized,
@@ -55,9 +51,6 @@ export function PurchaseExtras({
             </a>
           </li>
         )}
-        <li>
-          <MarketLink href={compareHref}>{labels.compare}</MarketLink>
-        </li>
       </ul>
       <ul className="pd-trust">
         {authorized && (

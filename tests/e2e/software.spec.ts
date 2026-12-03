@@ -124,7 +124,7 @@ test("Add to quote puts a software line in the quote list", async ({ page }) => 
   const inside = page.locator(".ps-glass");
   await inside.getByRole("button", { name: "Add to quote" }).focus();
   await page.keyboard.press("Enter");
-  await expect(inside.getByText("On your list")).toBeVisible();
+  await expect(inside.getByText("In your quote list")).toBeVisible();
   // Focus moves to the link that replaced the button (WCAG 2.4.3).
   await expect(inside.getByRole("link", { name: "View quote list" })).toBeFocused();
   await page.goto("/quote");

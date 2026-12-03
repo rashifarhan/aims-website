@@ -33,7 +33,7 @@ export function ContactAdviceForm({ t, need, quoteHref }: Props) {
     const text =
       fmt(t.advicePrefix, { need: t.needs[need].label, message: message.trim() }) +
       (need === "visit" && day.trim() ? fmt(t.visitSuffix, { day: day.trim() }) : "");
-    dispatchQuote({ type: "addCustom", id: `advice-${Date.now()}`, text, qty: 1 });
+    dispatchQuote({ type: "addCustom", id: `advice-${Date.now()}`, text });
     if (need === "export") dispatchQuote({ type: "setContext", patch: { need: "export" } });
     setMessage("");
     setDay("");

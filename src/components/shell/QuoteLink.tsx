@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { NavigationLink as Link } from "./NavigationLink";
 import { ListIcon } from "@/components/icons";
-import { getQuote } from "@/lib/quote/store";
+import { getQuote, quoteWeight } from "@/lib/quote/store";
 import { useQuote } from "@/lib/quote/useQuote";
 
 type Props = { externalLabel: string; href: string; label: string; itemsLabel: string; className?: string };
@@ -20,7 +20,7 @@ export function QuoteLink({ href, label, itemsLabel, externalLabel, className = 
   const { lines } = useQuote();
   const count = lines.length;
   // Units, not lines, decide a rise: raising a quantity confirms too, not only a new model.
-  const units = lines.reduce((sum, line) => sum + line.qty, 0);
+  const units = quoteWeight(lines);
   const seen = useRef<number | null>(null);
   const badgeRef = useRef<HTMLSpanElement>(null);
   const ringRef = useRef<HTMLSpanElement>(null);
@@ -32,7 +32,7 @@ export function QuoteLink({ href, label, itemsLabel, externalLabel, className = 
   // never "verifies". Transform and opacity only; reduced motion skips it (CLAUDE.md §3).
   useEffect(() => {
     if (seen.current === null) {
-      seen.current = getQuote().lines.reduce((sum, line) => sum + line.qty, 0);
+      seen.current = quoteWeight(getQuote().lines);
       return;
     }
     const rose = units > seen.current;

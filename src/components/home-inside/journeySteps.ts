@@ -3,6 +3,7 @@ import { localePath, type Locale } from "@/i18n/config";
 import type { getDictionary } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
 import { productCount } from "@/content/catalogue";
+import { FAMILIES } from "@/content/taxonomy";
 
 type Dictionary = Awaited<ReturnType<typeof getDictionary>>;
 
@@ -19,7 +20,7 @@ export type JourneyStep = {
  * quotation and supply lines, install and support points); the model count is the catalogue's. No durations and no
  * training: AIMS publishes none (CLAUDE.md, Truth).
  */
-export function journeySteps(t: Dictionary, locale: Locale): JourneyStep[] {
+export function journeySteps(t: Dictionary, locale: Locale, withWarrantyLink = true): JourneyStep[] {
   const j = t.home.journey;
   const owners = t.services.process.steps;
   return [
@@ -35,7 +36,7 @@ export function journeySteps(t: Dictionary, locale: Locale): JourneyStep[] {
       title: j.supply.title,
       body: j.supply.body,
       who: owners[1].owner,
-      points: [fmt(t.home.families.heading, { count: productCount() }), j.supply.export],
+      points: [fmt(t.home.families.heading, { count: productCount(), families: FAMILIES.length }), j.supply.export],
     },
     {
       title: j.install.title,
@@ -48,7 +49,10 @@ export function journeySteps(t: Dictionary, locale: Locale): JourneyStep[] {
       body: j.support.body,
       who: owners[3].owner,
       points: [j.support.warranty, j.support.changes],
-      link: { href: localePath(locale, "/support"), label: t.services.cover.warrantyAction },
+      // The services page shows this link once, in its coverage band; the home page shows it here.
+      link: withWarrantyLink
+        ? { href: `${localePath(locale, "/support")}#warranty`, label: t.services.cover.warrantyAction }
+        : undefined,
     },
   ];
 }

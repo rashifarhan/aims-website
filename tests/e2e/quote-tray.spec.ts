@@ -16,7 +16,7 @@ test("the tray appears after an add, counts items and units, and links to the qu
   // A click before hydration does nothing, so the add retries until the card confirms it.
   await expect(async () => {
     await card.getByRole("button", { name: "Add to quote" }).click({ timeout: 1000 });
-    await expect(card.getByText("On your list")).toBeVisible({ timeout: 1000 });
+    await expect(card.getByText("In your quote list")).toBeVisible({ timeout: 1000 });
   }).toPass();
   await expect(tray).toBeVisible();
   await expect(tray).toContainText("1 item · 1 unit");
@@ -30,7 +30,7 @@ test("the tray appears after an add, counts items and units, and links to the qu
     .analyze();
   expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 
-  await tray.getByRole("link", { name: "Review and send" }).click();
+  await tray.getByRole("link", { name: "Review quote request" }).click();
   await expect(page).toHaveURL(/\/quote$/);
   await expect(page.getByRole("complementary", { name: "Your quote list" })).toBeHidden();
 });

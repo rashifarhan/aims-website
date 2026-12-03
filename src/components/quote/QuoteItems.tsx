@@ -7,9 +7,11 @@ import { CloseIcon } from "@/components/icons";
 import { QtyStepper } from "@/components/ui/QtyStepper";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
-import { isSoftwareLine, lineKey, type QuoteLine } from "@/lib/quote/store";
+import { isSoftwareLine, lineKey, requestKind, type QuoteLine } from "@/lib/quote/store";
 import { dispatchQuote } from "@/lib/quote/useQuote";
 import { DescribeItem } from "./DescribeItem";
+import { NoteField } from "./NoteField";
+import { RequestIcon } from "./RequestIcon";
 
 export type CatalogEntry = { name: string; model: string; image: string | null };
 
@@ -24,7 +26,7 @@ type Props = {
   preset?: "install" | "export";
 };
 
-/** Panel 1: quote lines with steppers, remove + undo (5 s), and free-text items. */
+/** Panel 1: quote lines (products with steppers, requests with a note), remove + undo (5 s), and free-text items. */
 export function QuoteItems({ lines, catalog, t, stepper, productHref, productsHref, error, preset }: Props) {
   const [removed, setRemoved] = useState<{ line: QuoteLine; index: number; name: string } | null>(null);
   const undoTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -50,18 +52,24 @@ export function QuoteItems({ lines, catalog, t, stepper, productHref, productsHr
                 key={lineKey(l)}
                 className="grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-3"
               >
-                <div className="relative size-14 overflow-hidden rounded-sm border border-line bg-white">
-                  {p?.image && <Image src={p.image} alt="" fill sizes="56px" className="object-contain p-1" />}
-                </div>
+                {p?.image ? (
+                  <div className="relative size-14 overflow-hidden rounded-sm border border-line bg-white">
+                    <Image src={p.image} alt="" fill sizes="56px" className="object-contain p-1" />
+                  </div>
+                ) : l.kind === "custom" ? (
+                  <RequestIcon kind={requestKind(l)} />
+                ) : (
+                  <div className="size-14 rounded-sm border border-line bg-white" />
+                )}
                 <div className="min-w-0">
                   {l.kind === "product" ? (
                     <Link href={productHref(l.slug)} className="block truncate font-semibold text-ink hover:underline">
                       {name}
                     </Link>
                   ) : (
-                    <p className="truncate font-semibold text-ink">
-                      <span className="me-2 rounded-pill bg-paper-3 px-2 py-0.5 text-xs font-semibold text-ink-700">
-                        {isSoftwareLine(l) ? t.needs.software : t.customLine}
+                    <p className="font-semibold [overflow-wrap:anywhere] text-ink">
+                      <span className="mb-1 block w-fit rounded-pill bg-paper-3 px-2 py-0.5 text-xs font-semibold text-ink-700">
+                        {t.requestKinds[requestKind(l)]}
                       </span>
                       {name}
                     </p>
@@ -76,16 +84,20 @@ export function QuoteItems({ lines, catalog, t, stepper, productHref, productsHr
                 >
                   <CloseIcon width={18} height={18} />
                 </button>
-                <div className="col-start-2 col-end-4">
-                  <QtyStepper
-                    size="sm"
-                    value={l.qty}
-                    label={`${stepper.qty}, ${name}`}
-                    decreaseLabel={stepper.decrease}
-                    increaseLabel={stepper.increase}
-                    onChange={(qty) => dispatchQuote({ type: "setQty", key: lineKey(l), qty })}
-                  />
-                </div>
+                {l.kind === "product" ? (
+                  <div className="col-start-2 col-end-4">
+                    <QtyStepper
+                      size="sm"
+                      value={l.qty}
+                      label={`${stepper.qty}, ${name}`}
+                      decreaseLabel={stepper.decrease}
+                      increaseLabel={stepper.increase}
+                      onChange={(qty) => dispatchQuote({ type: "setQty", key: lineKey(l), qty })}
+                    />
+                  </div>
+                ) : (
+                  <NoteField line={l} t={t} />
+                )}
               </li>
             );
           })}

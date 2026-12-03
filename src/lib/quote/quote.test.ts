@@ -9,7 +9,7 @@ import { EMPTY_QUOTE, quoteReducer, type QuoteLine } from "./store";
 const lines: QuoteLine[] = [
   { kind: "product", slug: "f18", qty: 12 },
   { kind: "product", slug: "al-m280", qty: 12 },
-  { kind: "custom", id: "c1", text: "XYZ-999", qty: 2 },
+  { kind: "custom", id: "c1", text: "XYZ-999", note: "Gate, outdoor" },
 ];
 const products = { f18: { name: "ZKTeco F18", model: "F18" }, "al-m280": { name: "Alpha AL M280", model: "AL M280" } };
 const labels = messageLabels(en.quote);
@@ -80,7 +80,8 @@ describe("message (AT-02)", () => {
         "Hi AIMS, quote request (ref Q-2611-0042):",
         "• ZKTeco F18 (F18) × 12",
         "• Alpha AL M280 (AL M280) × 12",
-        "• Not listed: XYZ-999 × 2",
+        "• Not listed: XYZ-999",
+        "  Note: Gate, outdoor",
         "Need: Delivery abroad · Kenya · Mombasa",
         "Timing: Within 2 weeks",
         "Buyer: Distributor abroad · Nairobi Secure Ltd",
@@ -88,6 +89,23 @@ describe("message (AT-02)", () => {
         "Reply by: WhatsApp",
       ].join("\n"),
     );
+  });
+
+  it("a request has no quantity, and a note appears only when the buyer wrote one", () => {
+    const requests: QuoteLine[] = [
+      { kind: "custom", id: "software-guidance", text: "Help me choose software", note: "F18, 3 sites" },
+      { kind: "custom", id: "c2", text: "Intercom" },
+    ];
+    const msg = buildQuoteMessage({ reference: "Q-1", lines: requests, products, context: {}, labels });
+    expect(msg).toBe(
+      [
+        "Hi AIMS, quote request (ref Q-1):",
+        "• Help me choose software",
+        "  Note: F18, 3 sites",
+        "• Not listed: Intercom",
+      ].join("\n"),
+    );
+    expect(msg).not.toContain("×");
   });
 
   it("installation lists the site facts that were given, and nothing else", () => {

@@ -25,16 +25,30 @@ describe("quote reducer", () => {
 
   it("clamps quantities to 1…9999", () => {
     const s = run({ type: "add", slug: "f18", qty: 0 }, { type: "add", slug: "x", qty: 1e9 });
-    expect(s.lines.map((l) => l.qty)).toEqual([1, MAX_QTY]);
-    expect(quoteReducer(s, { type: "setQty", key: "f18", qty: -4 }).lines[0].qty).toBe(1);
+    expect(s.lines.map((l) => (l.kind === "product" ? l.qty : 0))).toEqual([1, MAX_QTY]);
+    expect(quoteReducer(s, { type: "setQty", key: "f18", qty: -4 }).lines[0]).toMatchObject({ qty: 1 });
   });
 
   it("AT-04: 'Ask us about this model' adds a text line; blank text is ignored", () => {
+    const s = run({ type: "addCustom", id: "c1", text: "  XYZ-999  " }, { type: "addCustom", id: "c2", text: " " });
+    expect(s.lines).toEqual([{ kind: "custom", id: "c1", text: "XYZ-999" }]);
+  });
+
+  it("a request keeps an optional note, and the quantity step never touches it", () => {
     const s = run(
-      { type: "addCustom", id: "c1", text: "  XYZ-999  ", qty: 1 },
-      { type: "addCustom", id: "c2", text: " ", qty: 1 },
+      { type: "addCustom", id: "c1", text: "Door intercom" },
+      { type: "setNote", key: "c1", note: "Villa gate, two floors" },
+      { type: "setQty", key: "c1", qty: 5 },
     );
-    expect(s.lines).toEqual([{ kind: "custom", id: "c1", text: "XYZ-999", qty: 1 }]);
+    expect(s.lines).toEqual([{ kind: "custom", id: "c1", text: "Door intercom", note: "Villa gate, two floors" }]);
+    expect(quoteReducer(s, { type: "setNote", key: "c1", note: "  " }).lines).toEqual([
+      { kind: "custom", id: "c1", text: "Door intercom" },
+    ]);
+  });
+
+  it("requests saved before notes existed still load, and an old quantity is dropped", () => {
+    const old = JSON.stringify({ v: 1, updatedAt: 0, lines: [{ kind: "custom", id: "c1", text: "XYZ", qty: 2 }] });
+    expect(parseStored(old, 1000).lines).toEqual([{ kind: "custom", id: "c1", text: "XYZ" }]);
   });
 
   it("removes by key and clears", () => {

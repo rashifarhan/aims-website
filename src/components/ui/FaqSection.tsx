@@ -26,6 +26,7 @@ export async function FaqSection({
   ground = "paper",
   lang,
   dir,
+  whatsappMessage,
 }: {
   id: string;
   /** The section's own id, where an old URL's 301 points to it (/faq → /support#faq). */
@@ -37,6 +38,8 @@ export async function FaqSection({
   ground?: "paper" | "band";
   lang?: string;
   dir?: "ltr" | "rtl";
+  /** The chat's opening line, naming the page (lib/whatsappMessage); none opens the plain chat. */
+  whatsappMessage?: string;
 }) {
   const t = await getDictionary();
   const line = NEED_CHANNELS.sales;
@@ -47,13 +50,13 @@ export async function FaqSection({
         <h2 id={id} className="section-title" data-heading-reveal>
           {title}
         </h2>
-        <p className="section-lead">{lead ?? t.common.faqLead}</p>
+        {lead && <p className="section-lead">{lead}</p>}
         <Faq items={items} lang={lang} dir={dir} />
         <div className="faq-still in-light">
           <p className="faq-still-title">{t.common.faqStillTitle}</p>
           <p className="faq-still-line">{t.common.faqStillLine}</p>
           <div className="faq-still-actions">
-            <ContactLink kind="whatsapp" href={whatsappUrl()} className="in-pill">
+            <ContactLink kind="whatsapp" href={whatsappUrl(whatsappMessage)} className="in-pill">
               {t.common.whatsapp}
               <span className="sr-only">, {t.home.locations.newTab}</span>
               <PillArrow />

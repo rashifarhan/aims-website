@@ -84,4 +84,12 @@
   .quote-tray-units {
     display: none;
   }
+  /* "Review quote request" is longer than the old label: on a phone the button gives up its arrow so the item count
+     keeps its room (round 6). */
+  .quote-tray .quote-tray-action .home-action-arrow {
+    display: none;
+  }
+  .quote-tray .quote-tray-action:has(> .home-action-arrow) {
+    padding-inline-end: 1.25rem;
+  }
 }

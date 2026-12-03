@@ -48,7 +48,7 @@ export async function SolutionProducts({
         id={`${idPrefix}-products-title`}
         kicker={t.common.kickers.products}
         title={c.heading}
-        lead={c.lead}
+        lead={fmt(c.lead, { count: products.length })}
         link={
           <Link href={localePath(locale, `/products/${page.family}`)} className="home-text-link">
             {fmt(c.all, { count: productsInFamily(page.family).length })}

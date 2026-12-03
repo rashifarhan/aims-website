@@ -140,3 +140,17 @@ export const CheckIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </Icon>
 );
+/** A window with a chevron and a cursor line: software and licences (quote request rows). */
+export const SoftwareIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <rect x="3" y="4.5" width="18" height="15" rx="2" />
+    <path d="M3 9h18M7.5 13l2.5 2-2.5 2M12.5 17H16" />
+  </Icon>
+);
+/** A note with a pencil: an item the buyer describes in their own words. */
+export const PencilNoteIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <path d="M11 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
+    <path d="M9 9h3M9 13h2M19.4 4.6a1.7 1.7 0 0 1 0 2.4L14 12.4 11 13l.6-3 5.4-5.4a1.7 1.7 0 0 1 2.4 0Z" />
+  </Icon>
+);
