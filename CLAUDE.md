@@ -31,6 +31,9 @@ Direction 2, **Step inside the terminal** (branch `claude/direction-2-step-insid
 "Laptop Portfolio" design and the `/preview/step-inside` exploration. Written 27 Nov 2026; **draft until the owner
 approves them with the first mockups** (`docs/mockups/direction-2/`). Once approved, follow them on every page.
 
+- **Headings use the width they have:** no character caps on page titles; a title wraps only when the line is full (owner, 3 Dec 2026).
+- **No blank bands:** the intro ends under its buttons, and two cream sections share one gap (`--section-gap`), never two paddings stacked (owner, 3 Dec 2026).
+
 ### Idea
 
 The home page is a **stage**: one real AIMS product, cut out, stands in front of one giant word, and scrolling flies

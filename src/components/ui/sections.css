@@ -22,10 +22,24 @@
 .section-band {
   background: var(--color-page);
 }
-/* Two cream sections in a row share the gap between them (owner, 2 Dec 2026: too much blank space): the second
-   starts at half the rhythm, since no rule or ground change has to be cleared. */
-.section:not(.section-night) + .section:not(.section-night) {
-  padding-block-start: calc(var(--section-space) * 0.5);
+/* The gap between two cream sections is ONE padding, the lower section's top (owner, 3 Dec 2026: blank bands between
+   sections): --section-gap, 96px at 1440 and 64px on a phone. A cream section keeps its bottom padding only where a
+   night section or the footer follows, since those need clearing. Home's .in-section follows the same rule
+   (inside.css), so every page has one spacing system. */
+.section:not(.section-night),
+.in-section:not(.in-night) {
+  padding-block: var(--section-gap) 0;
+}
+:is(.section:not(.section-night), .in-section:not(.in-night)):has(+ :is(.section-night, .in-night)) {
+  /* Half each side of a ground change: the night band's own padding is the other part. */
+  padding-block-end: calc(var(--section-gap) * 0.5);
+}
+.section:not(.section-night):last-child,
+.in-section:not(.in-night):last-child {
+  padding-block-end: var(--section-gap);
+}
+:is(.section-night, .in-night) + :is(.section:not(.section-night), .in-section:not(.in-night)) {
+  padding-block-start: calc(var(--section-gap) * 0.5);
 }
 /* Night green: text and lime keep their measured contrast here (globals.css: 15.0:1, 8.6:1, 7.5:1). */
 .section-night {
@@ -65,14 +79,14 @@
 .section-title {
   font-size: var(--text-home-heading);
   line-height: 1.08;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 :lang(ar) .section-title {
   letter-spacing: 0;
   line-height: 1.2;
 }
 .section-lead {
-  max-width: 38rem;
+  max-width: 44rem;
   margin-block-start: 0.875rem;
   color: var(--color-ink-600);
   font-size: var(--text-base);
@@ -393,7 +407,7 @@
   text-align: center;
 }
 .ui-close .ui-close-title {
-  max-width: 13em;
+  max-width: 22em;
   margin-inline: auto;
   font-size: var(--text-close-title);
   color: var(--color-night-text);
@@ -416,10 +430,10 @@
 .ui-close-title {
   font-size: var(--text-home-heading);
   line-height: 1.08;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .ui-close-body {
-  max-width: 38rem;
+  max-width: 44rem;
   margin-block-start: 0.875rem;
   color: var(--color-ink-600);
   line-height: 1.6;

@@ -7,7 +7,7 @@
   align-items: start;
 }
 .co-story-text {
-  max-width: 38rem;
+  max-width: 44rem;
   margin-block-start: 1rem;
   font-size: var(--text-home-lead);
   line-height: 1.6;

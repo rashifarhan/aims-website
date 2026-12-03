@@ -815,7 +815,6 @@
 /* As tall as its content: an inner page keeps its own rhythm rather than home's one screen per section. */
 .in-section.in-fit {
   min-height: auto;
-  padding-block: var(--section-space);
 }
 /* The figures and reviews on the night band (the solutions hub): mono labels and lines in night's own tones. */
 .in-night.hf .hf-label,

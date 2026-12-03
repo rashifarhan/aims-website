@@ -273,10 +273,13 @@
 }
 
 @layer base {
-  /* Taste and Impeccable: headings break into balanced lines, paragraphs avoid a lone last word.
-     In the base layer, so any component can still override it. */
+  /* Taste and Impeccable: card-size headings break into balanced lines, paragraphs avoid a lone last word. Page
+     titles and section headings use the width they have (owner, 3 Dec 2026), so they wrap only when the line is
+     full. In the base layer, so any component can still override it. */
   h1,
-  h2,
+  h2 {
+    text-wrap: pretty;
+  }
   h3 {
     text-wrap: balance;
   }
@@ -407,6 +410,8 @@
   /* The one vertical rhythm of every section (ui/Section.tsx, Phase 1a polish): phones 2rem, tablets
      3.5rem, desktops the same times one multiplier (1.25), so no family keeps its own spacing. */
   --section-space: 3.5rem;
+  /* The gap between two cream sections, one section's top padding (owner, 3 Dec 2026): 64px here, 96px from 1024. */
+  --section-gap: 4rem;
   /* The one card and panel padding (actions.css .ui-card, .ui-panel; Phase 1b polish): 20px on phones, 24px on
      tablets, 32px on desktops, so no family keeps its own inset. Dense product tiles use the tight step. */
   --card-pad: 1.5rem;
@@ -441,7 +446,7 @@
     transparent 76%
   );
   /* The closing band is the page's last ask, so it stands taller than the section rhythm. */
-  --close-space: calc(var(--section-space) * 2);
+  --close-space: calc(var(--section-space) * 1.5);
   /* Homepage night surfaces (README → Decisions): night green. */
   --gradient-night:
     radial-gradient(120% 80% at 85% 0%, var(--color-night-700), transparent 60%),
@@ -474,6 +479,7 @@
   :root {
     --home-header-block: 4.5625rem;
     --section-space: calc(3.5rem * 1.25);
+    --section-gap: 6rem;
   }
 }
 @media (min-width: 1280px) {

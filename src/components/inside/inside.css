@@ -22,9 +22,9 @@
   color: var(--color-ticket-ink);
   background: var(--color-ticket);
 }
-/* A section is one screen tall at 1440×900 (one idea per screen), its content on the stage edges. */
+/* A section is as tall as its content plus its padding (owner, 3 Dec 2026: no blank bands between sections; it was one
+   full screen with the content centred), its content on the stage edges. */
 .in-section {
-  min-height: calc(100svh - 4.5rem);
   padding-block: clamp(3rem, 7vh, 5rem);
   padding-inline: var(--spacing-stage-edge) var(--spacing-stage-edge-end);
   display: grid;
@@ -32,7 +32,6 @@
 }
 @media (max-width: 1023px) {
   .in-section {
-    min-height: auto;
     padding-block: 3.5rem;
   }
 }
@@ -80,11 +79,11 @@
   font-size: var(--text-stage-h2);
   line-height: 1.04;
   letter-spacing: -0.025em;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .in-lead {
   margin: 1.25rem 0 0;
-  max-width: 32rem;
+  max-width: 44rem;
   font-size: 1.125rem;
   line-height: 1.55;
   color: var(--color-night-muted);
@@ -385,9 +384,50 @@ html.lenis body {
   overflow: clip;
 }
 
-/* The listings' head words beside their search (PageHeadCopy). */
+/* The listings' head (PageHeadCopy, then the search under it): the same intro look as PageIntro, on the page's cream,
+   with the H1 over the full content width (owner, 3 Dec 2026). */
+.page-head {
+  background: var(--color-page);
+}
+.page-head-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+}
 .page-head-copy {
-  max-inline-size: 40rem;
+  align-self: stretch;
+}
+.page-head h1 {
+  margin: 0.75rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: var(--text-page-title-mobile);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+:lang(ar) .page-head h1 {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.page-head p {
+  margin: 0;
+  max-inline-size: 70ch;
+  color: var(--color-ink-600);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+@media (min-width: 1024px) {
+  .page-head-inner {
+    padding-block: 1.75rem 2rem;
+  }
+  .page-head h1 {
+    font-size: var(--text-page-title);
+    line-height: 1.04;
+  }
 }
 
 /* Product tiles (inside/RangeTiles): a white card with AIMS's cut-out standing in it, name and count under a dashed

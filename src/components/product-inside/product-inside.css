@@ -60,7 +60,7 @@
   font-size: var(--text-page-title-mobile);
   line-height: 1.08;
   letter-spacing: -0.025em;
-  text-wrap: balance;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 :lang(ar) .pd h1 {
