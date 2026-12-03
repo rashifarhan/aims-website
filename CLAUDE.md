@@ -43,8 +43,8 @@ dividers, punched notches). Everything else is calm: cream sections with white c
 - **The home hero's signature stays on the home page.** The giant word, the dark night-green stage and the dive
   belong to `/` and `/ar` only. Never reuse them on an inner page.
 - **Inner pages do a job** (compare, read specs, request a quote) and look like a professional product site. They open
-  on one calm, light intro (`page-intro/PageIntro.tsx`): crumbs, the H1, the lead and at most two actions, and at the end either the facts on a ticket or AIMS's photograph large and whole in a white
-  card. The product page (`product-inside/ProductHero.tsx`) shows the photograph straight on the cream (no white
+  on one calm, light intro (`page-intro/PageIntro.tsx`): crumbs, the H1, the lead and at most two actions, **copy only** (owner, 3 Dec 2026): no visual, ticket or line-up on
+  the end side, so the title gets the full content width. The product page (`product-inside/ProductHero.tsx`) shows the photograph straight on the cream (no white
   frame), the facts, Add to quote and WhatsApp on the first screen, and never repeats the photograph further down:
   specifications are a full-width table, the overview is laid out by shape beside a sticky purchase card (owner,
   2 Dec 2026). No giant word, no night ground or frame around a product, no glow.
@@ -52,11 +52,21 @@ dividers, punched notches). Everything else is calm: cream sections with white c
   `--color-ticket`), with white cards, chips, fields, photo panels and tickets on it (`--color-paper`). No white
   full-width bands anywhere; only the site header is white. Night bands and the footer stay. No rules on the cream
   either: no hairline under page intros or between sections; the rhythm separates them.
-- **Inner pages inherit home's depth** (owner, 2 Dec 2026): every main page has its own hero (crumbs, H1, lead, the
-  home button pair under the lead, a real visual on the end side, no hero animation) and reuses home's section
+- **Inner pages inherit home's depth** (owner, 2 Dec 2026): every main page has its own copy-only hero (crumbs, H1, lead, the
+  home button pair under the lead; no visual on the end side except the product page's photograph, no hero animation beyond the copy's entrance) and reuses home's section
   components below it: kicker + heading + lead on every section, one dark mid-page band (the job ticket, the reach
   band), the one count with reviews already in the copy, the visit block, the software screen, range tiles with real
   counts, the two-column FAQ, the closing band, and home's scroll reveals and hover layer.
+- **Every section must help the buyer:** before adding or keeping a section, name the buying question it answers; no filler, no repetition (owner, 3 Dec 2026). Repetition is judged within one page; the same section may appear on different pages.
+- **White cards: one clear use** (owner, 3 Dec 2026). A white card means "this is one object" the buyer picks, opens,
+  compares or fills in: linked cards (product, family and range tiles, solution, software and place cards), the product
+  page's purchase card and the quote-list rows, form panels (fields need a surface) and data tables (the specs table,
+  tickets of label/value rows). Never wrap in one: a heading with text, a contact prompt or pair of buttons, a note, an
+  intro, a single call to action, an FAQ block, or a list of facts that is not a table. Those sit on the page ground,
+  and buttons use the site's pair (primary pill with arrow circle, outline pill).
+- **One FAQ layout** (owner, 3 Dec 2026): stacked (`ui/FaqSection`): kicker, one-line heading and lead on top, the
+  accordion below on the same start edge, then "Still have a question?" as plain text with WhatsApp (primary) and Call
+  (outline), no card.
 - Before reusing any home component elsewhere, ask whether it helps that page's job; default to the plain intro and
   the light ground. Details in README → Decisions. Where the rules below describe word stages or night stages on inner
   pages, this section supersedes them.

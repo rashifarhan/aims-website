@@ -15,7 +15,7 @@ import { TA_METHODS, TA_PRODUCTS, TA_SOFTWARE } from "./timeAttendance";
  * between the shared ones: that is the slot. Put them, and any CSS they need, in
  * src/components/solution/<slug>/ and import that CSS from the page only (moment code loads lazily).
  *
- *   SolutionIntro    {page, copy: IntroCopy}                         light intro: h1, two actions, product line-up
+ *   SolutionIntro    {page, copy: IntroCopy}                         light intro: h1, two actions
  *   SolutionMethods  {idPrefix, page, copy: MethodsCopy}             verify-method guide → /products/<family>?verify=
  *   SolutionOptions  {idPrefix, copy: SectionCopy, items: Option[]}  any other option guide (types, sizes…)
  *   SolutionProducts {idPrefix, page, copy: ProductsCopy}            example products with Add to quote
@@ -43,11 +43,6 @@ export type SolutionPageData = {
   family: FamilySlug;
   /** Hero photograph: a product slug from content/products.json (the hub card's, so both pages match). */
   hero: string;
-  /**
-   * The models that flank the hero in the first screen's line-up (lib/lineup.ts), in order: others of the family, none
-   * repeating the products below, so the page reads as a range (owner review, 2 Dec 2026). An editorial pick.
-   */
-  lineup: readonly string[];
   /** Example products for SolutionProducts, in order: an editorial choice, not stock or sales data. */
   products: readonly string[];
   /** Verify-method guide for SolutionMethods; omit when the page has no method choice. */
@@ -68,8 +63,6 @@ export const SOLUTION_PAGES = {
     slug: "time-attendance",
     family: "time-attendance",
     hero: heroOf("time-attendance") || "f18",
-    // Two more terminals, tall like the F18: the BioPro MV30 and the outdoor OmniAC30.
-    lineup: ["biopro-mv30", "omniac30-all-weather-outdoor-multi-tech-smart-standalone-terminal"],
     products: TA_PRODUCTS,
     methods: TA_METHODS,
     software: TA_SOFTWARE,
@@ -79,8 +72,6 @@ export const SOLUTION_PAGES = {
     slug: "access-control",
     family: "access-control",
     hero: heroOf("access-control") || "zkteco-speedface-v5l-qr",
-    // A face terminal and a fingerprint and card terminal, so the range shows more than one method.
-    lineup: ["g4", "bio-pro-sa20"],
     // Panels for one, two and four doors (spec "Doors controlled"), then a terminal for each method.
     products: ["inbio-pro-160", "c3-200", "inbio-pro-460", "speedface-v5l-p", "proface-x-p", "tf1700"],
     methods: [

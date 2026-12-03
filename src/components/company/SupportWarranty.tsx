@@ -1,6 +1,8 @@
 import { EditorialBlocks } from "@/components/editorial/EditorialBlocks";
 import { warrantyPage } from "@/content/pages";
 import { getDictionary } from "@/i18n/dictionaries";
+import { Ticket } from "@/components/inside/Ticket";
+import { CONTACT } from "@/lib/site";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -20,6 +22,15 @@ export async function SupportWarranty() {
             kicker={c.kickers.warranty}
             title={c.warrantyHeading}
             lead={c.warrantyNote}
+          />
+          {/* The two channels that stood in the hero's ticket (owner review, 3 Dec 2026: heroes are copy only). The
+              warranty term and repair time it also held are in the policy and the steps on this page. */}
+          <Ticket
+            title={c.ticket.title}
+            rows={[
+              { label: c.ticket.whatsapp, value: <span dir="ltr">{CONTACT.lines.mobile.display}</span> },
+              { label: c.ticket.email, value: <span dir="ltr">{CONTACT.email}</span> },
+            ]}
           />
         </div>
         <EditorialBlocks blocks={warrantyPage().blocks} level={3} />

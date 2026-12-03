@@ -231,11 +231,6 @@
 }
 
 /* ---------- FAQ (ui/Faq.tsx): one look for every family (design-taste-frontend one system) ---------- */
-.ui-faq-split {
-  display: grid;
-  gap: 4rem;
-  align-items: start;
-}
 .ui-faq details {
   border-block-end: 1px solid var(--color-line);
 }
@@ -333,12 +328,6 @@
 .ui-faq details[open] .ui-faq-answer {
   animation: aims-disclose var(--duration-dropdown) var(--ease-aims) both;
 }
-@media (min-width: 1024px) {
-  .ui-faq-intro {
-    position: sticky;
-    inset-block-start: 6.5rem;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .ui-faq-sign::before,
   .ui-faq-sign::after {
@@ -350,20 +339,14 @@
   }
 }
 
-/* ---------- FAQ section (ui/FaqSection.tsx): heading, one line and the contact card at the start, the accordion at
-   the end (owner, 2 Dec 2026). Five and seven of twelve columns on a laptop; the start column stays in view. ---------- */
-.faq-pro {
-  display: grid;
-  gap: 2rem;
-  align-items: start;
+/* ---------- FAQ section (ui/FaqSection.tsx): stacked, heading and lead on top, the accordion below on the same start
+   edge, then the contact prompt as plain text with the site's button pair on the ground (owner, 3 Dec 2026). ---------- */
+.faq-pro .ui-faq {
+  max-inline-size: 56rem;
+  margin-block-start: 2rem;
 }
 .faq-still {
-  margin-block-start: 2rem;
-  padding: 1.5rem;
-  border: 1px solid var(--color-ticket-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-paper);
-  max-inline-size: 26rem;
+  margin-block-start: 2.5rem;
 }
 .faq-still-title {
   font-family: var(--font-display);
@@ -380,53 +363,19 @@
   color: var(--color-ink-600);
   line-height: 1.5;
 }
+/* The pair stacks on a phone and sits side by side from 640 up, as under every hero lead. */
 .faq-still-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
   margin-block-start: 1.25rem;
 }
-.faq-still-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-block-size: 3rem;
-  padding-inline: 1.1rem 1.35rem;
-  border: 1.5px solid var(--color-green-700);
-  border-radius: var(--radius-pill);
-  color: var(--color-green-700);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  transition:
-    background-color var(--duration-base) ease,
-    transform var(--duration-base) var(--ease-out);
-}
-.faq-still-link:hover {
-  background: var(--color-green-50);
-  transform: translateY(-1px);
-}
-.faq-still-link:active {
-  transform: translateY(1px);
-}
-/* WhatsApp keeps its own colour (CLAUDE.md, Imagery: real third-party icons keep theirs). */
-.faq-still-whatsapp svg {
-  color: var(--color-whatsapp);
-}
-@media (min-width: 1024px) {
-  .faq-pro {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 4.5rem;
-  }
-  .faq-pro-intro {
-    position: sticky;
-    inset-block-start: 6.5rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .faq-still-link,
-  .faq-still-link:hover {
-    transition: none;
-    transform: none;
+@media (min-width: 640px) {
+  .faq-still-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
   }
 }
 
@@ -479,12 +428,6 @@
 :lang(ar) .ui-close-title {
   letter-spacing: 0;
   line-height: 1.25;
-}
-@media (max-width: 1023px) {
-  .ui-faq-split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
 }
 @media (max-width: 639px) {
   .method-card {
@@ -551,18 +494,17 @@
 
 /*
  * The one split line (layout-v4.md 2, SR-8): every shared split on a desktop puts its right column on the same line,
- * seven of twelve columns from the content's left edge, and ends the left column one gutter before it, so the hero,
- * the FAQ and the reach band line up with each other on every page.
+ * seven of twelve columns from the content's left edge, and ends the left column one gutter before it.
  */
 @media (min-width: 1024px) {
-  :is(.ui-faq-split, .ui-reach-grid) {
+  .ui-reach-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1.5rem;
   }
-  :is(.ui-faq-split, .ui-reach-grid) > :first-child {
+  .ui-reach-grid > :first-child {
     grid-column: span 7;
   }
-  :is(.ui-faq-split, .ui-reach-grid) > :last-child:not(:first-child) {
+  .ui-reach-grid > :last-child:not(:first-child) {
     grid-column: span 5;
   }
 }

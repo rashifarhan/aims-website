@@ -70,8 +70,8 @@ test("old warranty and FAQ URLs land on their sections, with AIMS's text", async
 
 test("about: company facts from site.ts, no founding year, the showrooms anchor", async ({ page }) => {
   await page.goto("/about");
-  // Round 4: the fact sheet is the intro's ticket.
-  await expect(page.locator(".pi-ticket")).toContainText("AIMS Security Systems Trading LLC");
+  // The fact sheet stands under the story (owner review, 3 Dec 2026).
+  await expect(page.locator(".co-story .in-ticket")).toContainText("AIMS Security Systems Trading LLC");
   await expect(page.locator("main")).not.toContainText(/established in|founded in|since 20\d\d/i);
   // The figures stand as AIMS's own statement, with no "stated by" note (owner, 2 Dec 2026).
   await expect(page.locator("#about-figures")).toContainText("2,200+");

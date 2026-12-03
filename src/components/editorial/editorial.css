@@ -48,12 +48,7 @@
   font-size: var(--text-small);
   font-weight: 600;
 }
-/* White boxes on the cream page (owner, 2 Dec 2026: white cards on the cream). */
-.ed-index {
-  border: 1px solid var(--color-ticket-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-paper);
-}
+/* The index sits on the page ground, no box (owner, 3 Dec 2026: a white card only for one object the buyer picks). */
 .ed-index summary {
   display: flex;
   align-items: center;
@@ -258,11 +253,6 @@
 /* The way forward after an article: the related solution as a linked card, and one quote action. */
 .ed-next {
   margin-block-start: 3.5rem;
-  padding: 2rem;
-  border: 1px solid var(--color-ticket-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-paper);
-  box-shadow: var(--shadow-plinth);
 }
 .ed-next-title {
   font-family: var(--font-display);

@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Services (Master Plan 12 #5, T3: supply, design, install, support; process with owners; coverage;
  * warranty; primary action an installation quote). Copy is limited to what AIMS publishes: no lead
- * times, SLAs or hours. Round 4 (owner, 2 Dec 2026), from home: the facts ticket in the hero, home's job ticket as
+ * times, SLAs or hours. Round 4 (owner, 2 Dec 2026), from home: home's job ticket as
  * the dark mid-page band and the one dealt moment (pinned, JourneyBand), the four company figures counted once with
  * the published reviews (InsideFigures), and the coverage beside the reach map.
  */
@@ -32,7 +32,6 @@ export default async function Services() {
   const locale = await getLocale();
   const c = t.services;
   const href = (p: string) => localePath(locale, p);
-  const k = c.ticket;
   const i = t.home.inside;
   return (
     <main id="main" className="d2 w-full flex-1">
@@ -46,17 +45,6 @@ export default async function Services() {
         lead={c.lead}
         primary={{ href: href("/quote?need=install"), label: c.primary }}
         secondary={{ href: `${href("/support")}#warranty`, label: c.secondary }}
-        ticket={{
-          // Only what the page's own copy states (services.items, services.cover).
-          title: k.title,
-          rows: [
-            { label: k.services, value: k.servicesValue },
-            { label: k.installs, value: k.installsValue },
-            { label: k.offices, value: k.officesValue },
-            { label: k.export, value: k.exportValue },
-            { label: k.warranty, value: k.warrantyValue },
-          ],
-        }}
       />
       <ServicesList />
       <JourneyBand

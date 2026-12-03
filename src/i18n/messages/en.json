@@ -70,9 +70,7 @@
     "body": "The page may have moved. Try searching for a model code, or browse all products.",
     "cta": "Browse products",
     "searchLabel": "Search by model code",
-    "popular": "Popular searches",
-    "denied": "Access denied",
-    "doorAlt": "A card is held to the door reader. Its light blinks red twice and the door stays shut: access denied."
+    "popular": "Popular searches"
   },
   "families": {
     "time-attendance": {
@@ -1114,8 +1112,7 @@
     "kickers": {
       "setup": "How software is supplied"
     },
-    "setupLead": "From your quote to a working installation, with the version that fits your terminals.",
-    "faqHeading": "Software questions."
+    "setupLead": "From your quote to a working installation, with the version that fits your terminals."
   },
   "softwarePage": {
     "software": "Software",
@@ -1183,17 +1180,6 @@
         {
           "title": "AIMS installs and configures it",
           "body": "AIMS sends the installer file on request, for the right version."
-        }
-      ],
-      "questions": "Questions",
-      "faq": [
-        {
-          "q": "Can I download the installer here?",
-          "a": "AIMS sends the installer on request, in the version that matches your terminals."
-        },
-        {
-          "q": "Will it work with my terminals?",
-          "a": "Send the model codes with your quote. AIMS checks them against the software version before you order."
         }
       ]
     },
@@ -1642,27 +1628,6 @@
       },
       "marketPage": "supply page",
       "marketQuote": "start an export quote",
-      "faq": {
-        "heading": "Visits and delivery",
-        "items": [
-          {
-            "q": "Can I visit the showroom?",
-            "a": "Yes. It is Showroom #14 in Naif Bazar Building, Deira. Call the showroom line before you go."
-          },
-          {
-            "q": "Does AIMS have offices outside the UAE?",
-            "a": "AIMS's showroom and offices are in Dubai and Abu Dhabi. Orders for the GCC and Africa ship from Dubai."
-          },
-          {
-            "q": "Who installs in the UAE?",
-            "a": "AIMS supplies and installs across the UAE from Dubai and Abu Dhabi. Ask for an installation quote with your emirate and site details."
-          },
-          {
-            "q": "What should an export request include?",
-            "a": "The models and quantities, the destination city or port, and any documents you need. The country you choose here is carried into the quote form."
-          }
-        ]
-      },
       "cta": {
         "heading": "Name your delivery destination",
         "body": "Add the models and quantities, choose “Delivery abroad” and name the city or port. AIMS replies with a quotation.",
@@ -1860,12 +1825,8 @@
     "factsHeading": "Fact sheet",
     "facts": {
       "company": "Company",
-      "partner": "Partner status",
-      "offices": "Offices",
-      "officesValue": "Head office and showroom in Deira, Dubai · office in Abu Dhabi",
       "catalogue": "Catalogue",
-      "catalogueValue": "{count} products in {families} families",
-      "email": "Email"
+      "catalogueValue": "{count} products in {families} families"
     },
     "closeHeading": "See the systems in Deira, or send your list",
     "closeBody": "Visit the showroom to see the terminals and locks, or send AIMS the models you need for a quotation.",
@@ -1954,19 +1915,6 @@
       "list": "What AIMS does",
       "figures": "AIMS in figures",
       "cover": "Coverage"
-    },
-    "ticket": {
-      "title": "AIMS services",
-      "services": "Services",
-      "servicesValue": "Supply · design · installation · support",
-      "installs": "Installs",
-      "installsValue": "Across the UAE",
-      "offices": "Offices",
-      "officesValue": "Dubai and Abu Dhabi",
-      "export": "Projects and export",
-      "exportValue": "GCC countries and East Africa",
-      "warranty": "Warranty",
-      "warrantyValue": "One year, limited (ZKTeco)"
     }
   },
   "support": {
@@ -2012,15 +1960,11 @@
     "ticket": {
       "title": "Support at a glance",
       "job": "Support ticket",
-      "warranty": "Warranty",
-      "repair": "Warranty repair",
-      "repairValue": "Within 15 working days",
       "whatsapp": "WhatsApp",
       "email": "Email"
     }
   },
   "productsStage": {
-    "shown": "View the {model}",
     "hubLead": "{count} products. Search by model code, or pick a family below.",
     "quote": "Request a quote",
     "familyCount": "{count} products",
@@ -2030,31 +1974,19 @@
     "rowOutdoor": "Outdoor rated",
     "rowBrand": "Brand",
     "jumpTo": "Jump to",
-    "seeAll": "See all {count} products",
     "familiesTitle": "Product families",
     "fullSpecs": "See the full specifications"
   },
   "softwareStage": {
     "rowType": "Type"
   },
-  "wordStage": {
-    "locationsTicket": "Where AIMS is",
-    "contactTicket": "Call AIMS"
-  },
   "locationsStage": {
-    "rowHours": "Opening hours",
-    "hoursValue": "Call before you visit",
-    "rowInstall": "Installation",
-    "installValue": "Supply and installation across the UAE",
     "rowFrom": "Supplied from",
     "rowTo": "Delivered to",
     "countries": {
       "oman": "Oman",
       "kenya": "Kenya"
-    },
-    "jumpModels": "Products",
-    "jumpDelivery": "Delivery",
-    "jumpFaq": "Questions"
+    }
   },
   "contactRail": {
     "label": "Contact AIMS",

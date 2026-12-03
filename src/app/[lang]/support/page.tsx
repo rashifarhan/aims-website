@@ -27,8 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Support & warranty (Master Plan 12 #10, T10; Design Doc 10.1): /zkteco-warranty-policy and /faq 301 here
  * (#warranty, #faq). The actions are WhatsApp and email, AIMS's published channels; AIMS names no support phone line,
- * so none is chosen for it (CLAUDE.md open questions). Round 4 (owner, 2 Dec 2026): the shared page intro with the
- * support facts on its ticket, the warranty beside its heading, home's job ticket for the three support steps (the
+ * so none is chosen for it (CLAUDE.md open questions). Round 4 (owner, 2 Dec 2026): the shared page intro, the
+ * warranty beside its heading with the support facts' ticket under it (moved from the hero, owner review 3 Dec 2026), home's job ticket for the three support steps (the
  * dark band and the dealt moment) and the two-column FAQ. The answers are AIMS's published text, English on /ar too.
  */
 export default async function Support() {
@@ -57,16 +57,6 @@ export default async function Support() {
           </ContactLink>
         }
         secondary={{ href: `mailto:${CONTACT.email}`, label: c.email }}
-        ticket={{
-          // The warranty terms as the policy and the steps below state them; the two published channels.
-          title: c.ticket.title,
-          rows: [
-            { label: c.ticket.warranty, value: t.services.ticket.warrantyValue },
-            { label: c.ticket.repair, value: c.ticket.repairValue },
-            { label: c.ticket.whatsapp, value: <span dir="ltr">{CONTACT.lines.mobile.display}</span> },
-            { label: c.ticket.email, value: <span dir="ltr">{CONTACT.email}</span> },
-          ],
-        }}
       />
       <SupportWarranty />
       <JourneyBand

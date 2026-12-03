@@ -34,8 +34,6 @@ for (const locale of ["en", "ar"] as const) {
 
   test(`${locale} entrance and parking page: sections link to built pages`, async ({ page, request }) => {
     await page.goto(path);
-    // Hero line-up: the hub card's entrance and parking product in front (owner review, 2 Dec 2026).
-    await expect(page.locator(".sl-item[data-lead] img")).toHaveAttribute("src", /bgm-1045/);
     // Lanes moment: a labelled drawing and its four steps as the text equivalent.
     await expect(page.locator(".ep-lanes svg[role=img]")).toHaveAttribute("aria-label", /.+/);
     await expect(page.locator(".ep-steps li")).toHaveCount(4);

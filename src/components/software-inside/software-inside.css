@@ -11,11 +11,6 @@
 .ps-buy {
   display: inline-block;
   margin-block-start: 1.5rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--color-ticket-line);
-  border-radius: 1rem;
-  background: var(--color-paper);
-  color: var(--color-ticket-ink);
 }
 @media (min-width: 1024px) {
   .ps-prod-grid {

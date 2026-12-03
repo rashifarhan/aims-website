@@ -105,20 +105,11 @@ test("phones scroll the terminals sideways without widening the page", async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-// Direction 2: the light intro shows the family's line-up with the hub card's F18 in front, loaded first as the LCP
-// image, with no giant word and no panel (owner review, 2 Dec 2026), and the family's facts follow it.
-test("the intro shows the line-up led by the F18 with no giant word, and the family's facts follow", async ({
-  page,
-}) => {
+// Direction 2: the light intro is copy only, with no giant word and no picture (owner review, 3 Dec 2026), and the
+// family's facts follow it.
+test("the intro is copy only with no giant word, and the family's facts follow", async ({ page }) => {
   await page.goto(PATH);
-  const photo = page.locator(".sl-item[data-lead] img");
-  await expect(photo).toBeVisible();
-  await expect(photo).toHaveAttribute("src", /f18/);
-  await expect(page.locator(".sl-item img")).toHaveCount(3);
-  await expect(page.locator(".pi-photo")).toHaveCount(0);
-  await expect(page.locator(".pi-fact a")).toHaveAttribute("href", "/product/f18");
-  // Next 16's `preload` loads the LCP photo early through a preload link (CLAUDE.md §3).
-  await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="f18"]')).toHaveCount(1);
+  await expect(page.locator(".sl-item, .pi-photo, .pi-fact")).toHaveCount(0);
   await expect(page.locator("main .in-word")).toHaveCount(0);
   await expect(
     page.locator(".pi + .ps-glass").getByRole("heading", { level: 2, name: "Time attendance" }),

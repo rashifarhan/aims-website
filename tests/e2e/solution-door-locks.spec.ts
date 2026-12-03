@@ -34,8 +34,6 @@ for (const locale of ["en", "ar"] as const) {
 
   test(`${locale} door locks page: sections link to built pages`, async ({ page, request }) => {
     await page.goto(path);
-    // Direction 2: the intro's line-up leads with the hub card's TL800 (owner review, 2 Dec 2026).
-    await expect(page.locator(".sl-item[data-lead] img")).toHaveAttribute("src", /tl800/);
     // The unlock moment's text equivalent: four steps.
     await expect(page.locator(".lk-steps li")).toHaveCount(4);
     // Door guide: smart and hotel filters, the glass door lock, door hardware; every link answers 200.

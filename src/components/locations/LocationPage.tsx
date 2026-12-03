@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
-import Link from "next/link";
 import { PageIntro } from "@/components/page-intro/PageIntro";
-import { LOCATION_STAGES } from "@/components/products-inside/stages";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { ReachBand } from "@/components/ui/ReachBand";
 import { ReachMap } from "@/components/home/ReachMap";
@@ -10,7 +8,6 @@ import { SolutionQuestions } from "@/components/solution/SolutionQuestions";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { LOCATION_PAGES, type LocationMarket } from "@/lib/locationPages";
-import { fmt } from "@/i18n/format";
 import { alternates } from "@/lib/seo";
 import { LocationInside } from "./LocationInside";
 import { LocationModels } from "./LocationModels";
@@ -33,11 +30,11 @@ export async function locationMetadata(market: LocationMarket): Promise<Metadata
 }
 
 /**
- * T7 location page (Master Plan 12 #32–35, 14) in direction 2 (CLAUDE.md → Design rules): the calm light intro with
- * its hero model (owner feedback, 1 Dec 2026), the place's facts right after it; then where to visit (Dubai), the
- * models with Add to quote, delivery beside the SIGNAL map, FAQ (support and warranty) and the destination-preset quote.
- * Round 4 (owner, 2 Dec 2026): the place's ticket stands beside the range as product tiles, Dubai's places are home's
- * visit block, and the hero's model stands on the cream with no frame.
+ * T7 location page (Master Plan 12 #32–35, 14) in direction 2 (CLAUDE.md → Design rules): the calm light, copy-only
+ * intro (owner review, 3 Dec 2026: no picture beside the title), the place's facts right after it; then where to
+ * visit (Dubai), the models with Add to quote, delivery beside the SIGNAL map, FAQ (support and warranty) and the
+ * destination-preset quote. Round 4 (owner, 2 Dec 2026): the place's ticket stands beside the range as product tiles
+ * and Dubai's places are home's visit block.
  */
 export async function LocationPage({ market }: { market: LocationMarket }) {
   const t = await getDictionary();
@@ -47,7 +44,6 @@ export async function LocationPage({ market }: { market: LocationMarket }) {
   const c = t.locations[market];
   const common = t.locations.common;
   const id = { dubai: "ld", oman: "lo", kenya: "lk" }[market];
-  const stage = LOCATION_STAGES[market];
   return (
     <main id="main" className="d2 flex-1">
       <PageIntro
@@ -61,12 +57,8 @@ export async function LocationPage({ market }: { market: LocationMarket }) {
         lead={c.lead}
         primary={{ href: href(page.quote), label: c.primary }}
         secondary={{ href: market === "dubai" ? "#visit" : "#models", label: c.secondary }}
-        photo={{ ...stage.image, alt: stage.model }}
-        fact={
-          <Link href={href(`/product/${stage.productSlug}`)}>{fmt(t.productsStage.shown, { model: stage.model })}</Link>
-        }
       />
-      <LocationInside market={market} faqId={`${id}-faq-title`} />
+      <LocationInside market={market} />
       {market === "dubai" && <InsideVisit id="visit" eyebrow={common.kickers.visit} fit />}
       {/* Dubai's offices take the band above; Oman and Kenya open on the models, so those take it. */}
       <LocationModels id="models" preset={page.preset} ground={market === "dubai" ? "paper" : "band"} />

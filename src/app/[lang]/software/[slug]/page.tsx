@@ -12,11 +12,9 @@ import { AddSoftwareToQuote } from "@/components/software/AddSoftwareToQuote";
 import { loadSoftwarePage } from "@/components/software/softwareCopy";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
-import Link from "next/link";
-import { PageIntro } from "@/components/page-intro/PageIntro";
-import { SOFTWARE_STAGE, type ProductStage } from "@/components/products-inside/stages";
-import { SoftwareInside } from "@/components/software-inside/SoftwareInside";
 import { fmt } from "@/i18n/format";
+import { PageIntro } from "@/components/page-intro/PageIntro";
+import { SoftwareInside } from "@/components/software-inside/SoftwareInside";
 import "@/components/software/software.css";
 import "@/components/inside/inside.css";
 import "@/components/inside/skin.css";
@@ -48,21 +46,13 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
   const { slug } = await params;
   if (!isBuiltSoftware(slug)) notFound();
   const { software, t, c, page, addLabels, href } = await loadSoftwarePage(slug);
-  // The platform's own picture; without one, a terminal it runs on, labelled "Shown".
-  const stage: ProductStage = software.image
-    ? {
-        model: software.name,
-        productSlug: slug,
-        image: { src: software.image.src, w: software.image.width, h: software.image.height },
-      }
-    : SOFTWARE_STAGE;
   const addToQuote = (
     <AddSoftwareToQuote slug={slug} name={software.name} quoteHref={href("/quote")} labels={addLabels} />
   );
   return (
     <main id="main" className="d2">
       {/* The h1 names the platform and its category (impeccable craft floor); the lead says what it does and where
-          AIMS sets it up. Its picture stands whole on the intro's light surface (owner feedback, 1 Dec 2026). */}
+          AIMS sets it up. Copy only (owner review, 3 Dec 2026). */}
       <PageIntro
         id="software-intro-title"
         crumbs={[
@@ -74,16 +64,8 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
         lead={page.lead}
         primary={{ href: "#terminals", label: page.jump }}
         secondary={{ href: href("/quote"), label: t.productsStage.quote }}
-        photo={{ ...stage.image, alt: software.image?.alt ?? stage.model }}
-        fact={
-          software.image ? undefined : (
-            <Link href={href(`/product/${stage.productSlug}`)}>
-              {fmt(t.productsStage.shown, { model: stage.model })}
-            </Link>
-          )
-        }
       />
-      <SoftwareInside software={software} t={t} jump={page.jump} addToQuote={addToQuote} />
+      <SoftwareInside software={software} t={t} addToQuote={addToQuote} />
       <SoftwareFeatures slug={slug} />
       <SoftwareTerminals slug={slug} />
       <SoftwareSetup slug={slug} />

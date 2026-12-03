@@ -262,14 +262,6 @@
 }
 
 /* ---------- Setup ---------- */
-/* The steps (ui/JourneySteps) and the two questions under them. */
-.sw-setup .journey {
-  margin-block-end: 3.5rem;
-}
-.sw-questions-title {
-  font-size: var(--text-home-subtitle);
-  font-weight: var(--font-weight-card);
-}
 
 /* ---------- Download Centre ---------- */
 .sw-filter {

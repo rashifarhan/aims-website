@@ -12,9 +12,7 @@ import { ClosePanel } from "@/components/ui/ClosePanel";
 import { SmoothScroll } from "@/components/inside/SmoothScroll";
 import { ScrollReveals } from "@/components/inside/ScrollReveals";
 import { PageIntro } from "@/components/page-intro/PageIntro";
-import { SoftwareScreen } from "@/components/home-inside/SoftwareScreen";
 import { JourneyBand } from "@/components/home-inside/JourneyBand";
-import { FaqSection } from "@/components/ui/FaqSection";
 import "@/components/home-inside/home-inside.css";
 import { Section } from "@/components/ui/Section";
 import { SoftwareFilter, SoftwareFilterView, type SoftwareFilterItem } from "@/components/software/SoftwareFilter";
@@ -82,13 +80,6 @@ export default async function SoftwareCentre() {
     basePath: href("/software"),
     labels: { label: c.filterLabel, all: c.all, types: c.types, count: c.count, countOne: c.countOne },
   };
-  const h = t.home.software;
-  const spotlight = [
-    { slug: "biotime-9-5", purpose: h.purposeAttendance, runs: h.runsAttendance },
-    { slug: "biotimecloud", purpose: h.purposeCloud, runs: h.runsCloud },
-    { slug: "zkbio-cvsecurity", purpose: h.purposeCvsecurity, runs: h.runsBrowser },
-    { slug: "zkbio-cvaccess", purpose: h.purposeCvaccess, runs: h.runsBrowser },
-  ];
   const owners = t.services.process.steps;
   const setup = t.softwarePage.setup;
   const i = t.home.inside;
@@ -106,7 +97,6 @@ export default async function SoftwareCentre() {
         // The hub's own ask (Help me choose software), the same quote link as SoftwareEnquiryButton.
         primary={{ href: `${href("/quote")}?software=guidance`, label: c.primary }}
         secondary={{ href: href("/contact"), label: c.secondary }}
-        visual={<SoftwareScreen rows={spotlight} reveal={false} nameAs="span" />}
       />
       <Section ground="band" labelledBy="sw-centre-list" className="sw-centre">
         {/* Names the region and keeps headings in order (h1, h2, card h3s), without a second visible title. */}
@@ -132,7 +122,6 @@ export default async function SoftwareCentre() {
           points: [],
         }))}
       />
-      <FaqSection id="sw-centre-faq" title={c.faqHeading} items={setup.faq} />
       <ClosePanel
         id="sw-centre-close"
         heading={c.close.heading}

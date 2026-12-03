@@ -53,39 +53,6 @@
   color: var(--color-ink-600);
   line-height: 1.55;
 }
-.ps-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-.ps-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-.ps-jumps > span {
-  margin-inline-end: 0.25rem;
-  color: var(--color-ink-600);
-}
-.ps-jumps .in-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--color-ticket-line);
-  background: var(--color-paper);
-  color: var(--color-ticket-ink);
-}
-.ps-jumps .in-chip:hover {
-  border-color: var(--color-ticket-ink);
-  color: var(--color-ticket-ink);
-}
-.ps-jumps .in-chip b {
-  color: var(--color-green-700);
-}
-
 @media (min-width: 1024px) {
   /* The ticket and its line side by side. */
   .ps-fam-copy {
@@ -94,8 +61,9 @@
     gap: 3.5rem;
     align-items: center;
   }
-  .ps-jumps {
-    justify-content: end;
+  /* Without a ticket (Dubai's, whose facts are in the visit block) the range takes the full width. */
+  .ps-fam-copy:not(:has(.ps-ticket)) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

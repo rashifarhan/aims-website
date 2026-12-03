@@ -56,8 +56,10 @@ tests/e2e/               Playwright
 
 ### Inner pages get the home page's depth (round 4, owner, 2 Dec 2026)
 
+- **White cards and the FAQ** (owner, 3 Dec 2026): a white card is one object the buyer picks, opens, compares or fills in (linked cards, the purchase card, quote rows, form panels, data tables and tickets). The FAQ is stacked (heading and lead, accordion, then "Still have a question?" as plain text with the site's button pair, no card). Removed cards: the FAQ prompt, the article's next-step box, the article index box, the empty quote, empty results and empty compare panels, the software capacity box and the software Add to quote box.
+- **Inner heroes are copy only** (owner review, 3 Dec 2026): the product line-ups on /solutions and the four solution pages, the software screen on /software, the facts tickets on /services, /about, /contact, /locations and /support, and the photographs on the location and software pages were removed because they squeezed the title into a narrow column. The H1 (about 20ch a line) and the lead (about 60ch) take the full width with the action pair under the lead. Exceptions: the product page, the /products heads and the home page. Facts that stood only in a ticket moved into the page body (the /about fact sheet under the story, the /support facts under the warranty heading); the rest already appear lower on their pages. In the same pass, sections that repeated another section on the same page were removed (software FAQ restating the setup steps, the /locations FAQ, the software and solution panels' duplicate action pills, the Dubai place ticket, /contact's repeated phone lines in the visit block).
 - **Home's components on the main pages, no new hero motion.** Every main page keeps its own `PageIntro` (crumbs, H1,
-  lead, the `StagePill` + `.in-link` pair under the lead, a real visual or facts ticket at the end) and only the copy's
+  lead, the `StagePill` + `.in-link` pair under the lead, copy only since 3 Dec 2026, see the next bullet) and only the copy's
   one-time entrance. Below the hero the pages load home's `ScrollReveals` ([data-reveal] blocks) beside the section
   titles' word rise; a block driven by GSAP never also carries the CSS reveal. Reused: `InsideFigures` (the four
   company figures counted once plus the published reviews: /about and /services; reviews alone on the night band:

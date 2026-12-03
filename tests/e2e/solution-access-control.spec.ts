@@ -58,8 +58,6 @@ for (const locale of ["en", "ar"] as const) {
 
   test(`${locale} access control page: sections link to built pages`, async ({ page, request }) => {
     await page.goto(path);
-    // Hero line-up: the hub card's access control product in front (owner review, 2 Dec 2026).
-    await expect(page.locator(".sl-item[data-lead] img")).toHaveAttribute("src", /speedface-v5l-qr/);
     // Door parts: six, each model code linked to its page; every link answers 200.
     const parts = page.locator(".t3-door-parts li");
     await expect(parts).toHaveCount(6);

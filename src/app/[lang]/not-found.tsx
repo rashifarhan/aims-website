@@ -7,7 +7,6 @@ import { POPULAR_SEARCHES, searchPath } from "@/lib/nav";
 import { PageIntro } from "@/components/page-intro/PageIntro";
 import "@/components/inside/skin.css";
 import { HeaderSearch } from "@/components/shell/HeaderSearch";
-import { DoorDenied } from "@/components/signature/DoorDenied";
 
 // A unique title instead of the homepage default (audit T10; CLAUDE.md §6).
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,16 +34,6 @@ export default async function NotFound() {
         lead={t.notFound.body}
         primary={{ href: href("/products"), label: t.notFound.cta }}
         secondary={{ href: href("/contact"), label: t.nav.contact }}
-        visual={
-          <DoorDenied
-            labels={{
-              alt: t.notFound.doorAlt,
-              denied: t.notFound.denied,
-              reader: t.home.door.reader,
-              lock: t.home.door.lock,
-            }}
-          />
-        }
       >
         <div className="pi-more">
           <label htmlFor="notfound-search" className="block text-sm font-semibold text-ink">

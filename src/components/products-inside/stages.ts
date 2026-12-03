@@ -1,6 +1,5 @@
 import type { FamilySlug } from "@/content/taxonomy";
 import { SHOWCASE, type Cutout } from "@/components/inside/showcase";
-import type { LocationMarket } from "@/lib/locationPages";
 
 /**
  * The product each products page stands on its stage (direction 2: a different real AIMS product on every stage).
@@ -43,37 +42,5 @@ export const FAMILY_STAGES: Record<FamilySlug, ProductStage> = {
   },
 };
 
-/**
- * A software page with no picture of its own shows a terminal it runs on, the Horus H1, a product no other page's first
- * screen shows (direction 2). The solution pages show their family's line-up instead (SolutionIntro).
- */
-export const SOFTWARE_STAGE: ProductStage = {
-  model: "Horus H1",
-  productSlug: "zkteco-horus-h1",
-  image: cut("zkteco-horus-h1", 514, 748),
-};
-
 /** The families in the client's order (handoff: access control first, time attendance second), as on the home page. */
 export const FAMILY_ORDER: readonly FamilySlug[] = SHOWCASE.map((f) => f.slug);
-
-/**
- * The location pages' stages (T7): the page's own hero model (lib/locationPages `hero`), lifted like the others.
- * Dubai is the showroom's terminal; Oman and Kenya are supplied from Dubai, so their products are the ones exported.
- */
-export const LOCATION_STAGES: Record<LocationMarket, ProductStage> = {
-  dubai: {
-    model: "ProFace X",
-    productSlug: "proface-x",
-    image: cut("proface-x", 534, 1200),
-  },
-  oman: {
-    model: "SpeedFace V5L-P",
-    productSlug: "speedface-v5l-p",
-    image: cut("speedface-v5l-p", 317, 728),
-  },
-  kenya: {
-    model: "BioPro MH30",
-    productSlug: "biopro-mh30",
-    image: cut("biopro-mh30", 676, 807),
-  },
-};

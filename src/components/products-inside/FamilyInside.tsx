@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { StagePill } from "@/components/inside/StagePill";
 import { Ticket } from "@/components/inside/Ticket";
 import { toCard } from "@/content/cards";
 import { productCutout, productsInFamily } from "@/content/catalogue";
@@ -112,9 +111,6 @@ export async function FamilyInside({
             </div>
           )}
         </div>
-      </div>
-      <div className="ps-bottom">
-        <StagePill href={listing}>{fmt(s.seeAll, { count: facts.total })}</StagePill>
       </div>
     </div>
   );

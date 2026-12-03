@@ -138,7 +138,7 @@ test.describe("no step before the choice", () => {
     ["/products", "main .product-card"],
     ["/software", "main .sw-card"],
     ["/quote", "main a[href$='/products']"],
-    ["/contact", "main .pi-tel"],
+    ["/contact", "main .co-contact a"],
   ] as const) {
     test(`${path} shows its first choice on the first screen`, async ({ page }) => {
       await page.goto(path, { waitUntil: "load" });

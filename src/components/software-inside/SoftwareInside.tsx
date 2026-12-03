@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { StagePill } from "@/components/inside/StagePill";
 import { Ticket } from "@/components/inside/Ticket";
 import type { Software } from "@/content/schema";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -7,16 +6,15 @@ import type { Dictionary } from "@/i18n/dictionaries";
 type Props = {
   software: Software;
   t: Dictionary;
-  jump: string;
   /** The page's Add to quote, on cream so its states keep their contrast. */
   addToQuote: ReactNode;
 };
 
 /**
  * The panel after a software page's intro (direction 2): the platform on a ticket (its name and types, from
- * content/software.json), its summary, Add to quote, and the way down to the terminals it works with.
+ * content/software.json), its summary, Add to quote. The way down to its terminals is the hero's action.
  */
-export function SoftwareInside({ software, t, jump, addToQuote }: Props) {
+export function SoftwareInside({ software, t, addToQuote }: Props) {
   const c = t.softwareCentre;
   const rows = [
     { label: t.product.brand, value: <span dir="ltr">ZKTeco</span> },
@@ -34,9 +32,6 @@ export function SoftwareInside({ software, t, jump, addToQuote }: Props) {
           <p className="in-lead">{software.summary}</p>
           <div className="ps-buy">{addToQuote}</div>
         </div>
-      </div>
-      <div className="ps-bottom">
-        <StagePill href="#terminals">{jump}</StagePill>
       </div>
     </div>
   );

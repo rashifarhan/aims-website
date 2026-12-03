@@ -95,7 +95,7 @@ function CompareView({
   if (items.length < 2) {
     return (
       <div className="wrap pb-(--section-space)">
-        <div className="ui-panel">
+        <div>
           <p className="text-lg font-semibold">{t.compare.empty}</p>
           <div className="mt-3">{backToResults}</div>
         </div>

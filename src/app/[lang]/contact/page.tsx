@@ -11,7 +11,7 @@ import { ScrollReveals } from "@/components/inside/ScrollReveals";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { alternates } from "@/lib/seo";
-import { CONTACT, LOCATIONS } from "@/lib/site";
+import { CONTACT } from "@/lib/site";
 import "@/components/signature/reach.css";
 import "@/components/home-inside/home-inside.css";
 
@@ -44,17 +44,6 @@ export default async function ContactPage() {
         title={t.contactPage.title}
         lead={t.contactPage.lead}
         compact
-        ticket={{
-          title: t.wordStage.contactTicket,
-          rows: LOCATIONS.map((l) => ({
-            label: t.contactPage.locations[l.id],
-            value: (
-              <a href={`tel:${CONTACT.lines[l.line].tel}`} dir="ltr" className="pi-tel">
-                {CONTACT.lines[l.line].display}
-              </a>
-            ),
-          })),
-        }}
       />
       {/* Section: the shared rhythm and the same content edges as the header and footer (taste House rule 4). */}
       <Section className="co-contact">
@@ -71,7 +60,7 @@ export default async function ContactPage() {
         lead={t.contactPage.reachLead}
         map={<ReachMap labels={t.home.reach} />}
       />
-      <InsideVisit id="branches" eyebrow={t.contactPage.visitKicker} fit />
+      <InsideVisit id="branches" eyebrow={t.contactPage.visitKicker} showLines={false} fit />
       <ClosePanel
         id="contact-close-title"
         heading={t.contactPage.closeHeading}

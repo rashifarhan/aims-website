@@ -8,8 +8,9 @@ import { DescribeItem } from "./DescribeItem";
  */
 export function EmptyQuote({ t, productsHref }: { t: Dictionary["quote"]; productsHref: string }) {
   return (
-    // `in-light`: the white panel takes the light ground's pill (inside.css), the one primary of every page.
-    <div className="ui-panel in-light mt-8">
+    // `in-light`: the page ground takes the light ground's pill (inside.css), the one primary of every page. No white
+    // card: it only wraps text and a button (CLAUDE.md, white cards).
+    <div className="in-light mt-8">
       <p className="text-lg font-semibold text-ink">{t.empty}</p>
       <StagePill href={productsHref} className="mt-4">
         {t.browse}

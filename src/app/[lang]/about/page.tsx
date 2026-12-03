@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
-import { fmt } from "@/i18n/format";
 import { alternates } from "@/lib/seo";
-import { products } from "@/content/catalogue";
-import { FAMILIES } from "@/content/taxonomy";
-import { COMPANY_NAME, CONTACT, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
+import { ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 import { AboutStory } from "@/components/company/AboutStory";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { PageIntro } from "@/components/page-intro/PageIntro";
@@ -26,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * About & showrooms (Master Plan 12 #7; Design Doc 10.1 T10: story, fact sheet, showrooms, partner status,
- * testimonials). Round 4 (owner, 2 Dec 2026), from home: the fact sheet on the hero's ticket, the products the story
+ * testimonials). Round 4 (owner, 2 Dec 2026), from home: the products the story
  * names as family tiles, the four company figures counted once with the published reviews (InsideFigures), the reach
  * map on the page's one dark band (SIGNAL, the dealt moment) and home's visit block. No team names or photos: AIMS
  * has not supplied them.
@@ -49,19 +46,6 @@ export default async function About() {
         primary={{ href: `${href("/about")}#showrooms`, label: c.primary }}
         secondary={{ href: href("/quote"), label: c.secondary }}
         fact={ZKTECO_AUTHORIZATION_CONFIRMED ? t.common.partnerConfirmed : t.common.partner}
-        ticket={{
-          // The fact sheet reads site.ts and the catalogue; the partner line stands under the actions.
-          title: c.factsHeading,
-          rows: [
-            { label: c.facts.company, value: <span dir="ltr">{COMPANY_NAME}</span> },
-            { label: c.facts.offices, value: c.facts.officesValue },
-            {
-              label: c.facts.catalogue,
-              value: fmt(c.facts.catalogueValue, { count: products().length, families: FAMILIES.length }),
-            },
-            { label: c.facts.email, value: <span dir="ltr">{CONTACT.email}</span> },
-          ],
-        }}
       />
       <AboutStory />
       <InsideFigures id="about-figures" fit />

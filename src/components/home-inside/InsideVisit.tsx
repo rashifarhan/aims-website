@@ -15,12 +15,15 @@ export async function InsideVisit({
   id = "showrooms",
   eyebrow,
   showAll = true,
+  showLines = true,
   fit = false,
 }: {
   id?: string;
   eyebrow?: string;
   /** The "See locations" link; left out on /locations itself. */
   showAll?: boolean;
+  /** Each branch's line and the WhatsApp and email links; /contact leaves them out because its router lists the lines. */
+  showLines?: boolean;
   /** On an inner page the section is as tall as its content (home-inside.css .in-fit). */
   fit?: boolean;
 } = {}) {
@@ -85,12 +88,14 @@ export async function InsideVisit({
                     </address>
                   </div>
                   <div className="hv-actions">
-                    <ContactLink kind="phone" href={`tel:${line.tel}`} className="hv-tel">
-                      <span className="sr-only">
-                        {l.call} {names[branch.id]}{" "}
-                      </span>
-                      <bdi dir="ltr">{line.display}</bdi>
-                    </ContactLink>
+                    {showLines && (
+                      <ContactLink kind="phone" href={`tel:${line.tel}`} className="hv-tel">
+                        <span className="sr-only">
+                          {l.call} {names[branch.id]}{" "}
+                        </span>
+                        <bdi dir="ltr">{line.display}</bdi>
+                      </ContactLink>
+                    )}
                     <ExternalLink
                       href={branch.map}
                       target="_blank"
@@ -105,16 +110,20 @@ export async function InsideVisit({
               );
             })}
             <li className="hv-more">
-              <ContactLink kind="whatsapp" href={whatsappUrl()} className="hv-tel">
-                <bdi dir="ltr">{CONTACT.lines.mobile.display}</bdi>
-                <span className="sr-only">
-                  {" "}
-                  {t.common.whatsapp}, {l.newTab}
-                </span>
-              </ContactLink>
-              <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="hv-tel">
-                <bdi dir="ltr">{CONTACT.email}</bdi>
-              </ContactLink>
+              {showLines && (
+                <>
+                  <ContactLink kind="whatsapp" href={whatsappUrl()} className="hv-tel">
+                    <bdi dir="ltr">{CONTACT.lines.mobile.display}</bdi>
+                    <span className="sr-only">
+                      {" "}
+                      {t.common.whatsapp}, {l.newTab}
+                    </span>
+                  </ContactLink>
+                  <ContactLink kind="email" href={`mailto:${CONTACT.email}`} className="hv-tel">
+                    <bdi dir="ltr">{CONTACT.email}</bdi>
+                  </ContactLink>
+                </>
+              )}
               {showAll && (
                 <Link href={localePath(locale, "/locations")} className="in-link">
                   {l.all}
