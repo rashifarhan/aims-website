@@ -4,7 +4,6 @@ import { localePath } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
 import { ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 import { AboutStory } from "@/components/company/AboutStory";
-import { ClosePanel } from "@/components/ui/ClosePanel";
 import { PageHero } from "@/components/ui/PageHero";
 import { ReachGlobe } from "@/components/reach/ReachGlobe";
 import { HomeVisit } from "@/components/home/HomeVisit";
@@ -32,7 +31,6 @@ export default async function About() {
   return (
     <main id="main" className="co-about w-full flex-1">
       <PageHero
-        variant="split"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/about"), label: c.crumb },
@@ -42,7 +40,6 @@ export default async function About() {
         lead={c.lead}
         primary={{ href: `${href("/about")}#showrooms`, label: c.primary }}
         secondary={{ href: href("/quote"), label: c.secondary }}
-        set="company"
       />
       <AboutStory />
       <FamilyRange id="about-range-title" />
@@ -50,13 +47,6 @@ export default async function About() {
       {/* Reach and the published reviews on one globe (owner, 28 Nov 2026). */}
       <ReachGlobe titleId="about-reach-title" />
       <HomeVisit id="showrooms" titleId="showrooms-title" kicker={t.common.kickers.visit} reveal detailed />
-      <ClosePanel
-        id="about-close-title"
-        heading={c.closeHeading}
-        body={c.closeBody}
-        action={{ href: href("/quote"), label: c.closeAction }}
-        secondary={{ href: href("/contact"), label: c.closeSecondary }}
-      />
     </main>
   );
 }

@@ -51,7 +51,6 @@ export default async function BlogArticle({ params }: PageProps<"/[lang]/blog/[s
   return (
     <main id="main" className="w-full flex-1">
       <PageHero
-        variant="compact"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/blog"), label: t.blog.crumb },

@@ -32,7 +32,7 @@ export async function EntranceOptions({ idPrefix }: { idPrefix: string }) {
       />
       <ul className="ep-options">
         {EP_OPTIONS.map((option) => (
-          <li key={option.key} className="ui-card ep-option">
+          <li key={option.key} className="ep-option">
             <span className="method-icon" aria-hidden="true">
               <svg
                 viewBox="0 0 32 32"

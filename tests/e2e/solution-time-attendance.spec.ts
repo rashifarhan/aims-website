@@ -105,19 +105,12 @@ test("phones scroll the terminals sideways without widening the page", async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-// T12: the hero's line-up leads with the hub card's iFace 990 Plus, preloaded as the LCP image (owner review, 2 Dec 2026).
-test("the hero shows the hub card's terminal leading a line-up beside the copy", async ({ page }) => {
+// T12: the hero is copy only (owner, 3 Dec 2026): no picture beside the title, and its entrance plays once and stands.
+test("the hero is copy only and its entrance plays once", async ({ page }) => {
   await page.goto(PATH);
-  const photo = page.locator(".hero-lineup-lead img");
-  await expect(photo).toBeVisible();
-  await expect(photo).toHaveAttribute("src", /iface-990-plus/);
-  await expect(page.locator(".hero-lineup-flank img")).toHaveAttribute("alt", "");
-  // Next 16's `preload` loads the lead early through a preload link; the flankers are not preloaded (CLAUDE.md §5).
-  await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="iface-990-plus"]')).toHaveCount(1);
-  await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="horus-h1"]')).toHaveCount(0);
-  // The entrance plays once and stands.
+  await expect(page.locator(".page-hero img")).toHaveCount(0);
   const iterations = await page
-    .locator(".page-hero-grid")
+    .locator(".page-hero-copy")
     .evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.effect?.getTiming().iterations));
   expect(iterations.every((n) => n === 1)).toBe(true);
 });
@@ -129,8 +122,7 @@ test("reduced motion: the hero is still and the story steps keep their natural h
   await expect(page.locator(".story")).toHaveAttribute("data-motion", "off");
   for (const step of await page.locator("[data-story-step]").all())
     expect((await step.boundingBox())?.height ?? 0).toBeLessThan(900 * 0.55 - 1);
-  for (const part of await page.locator(".hero-enter, .page-hero-media").all())
-    await expect(part).toHaveCSS("opacity", "1");
+  for (const part of await page.locator(".hero-enter").all()) await expect(part).toHaveCSS("opacity", "1");
 });
 
 test.describe("without JavaScript", () => {

@@ -86,9 +86,7 @@
     "body": "The page may have moved. Try searching for a model code, or browse all products.",
     "cta": "Browse products",
     "searchLabel": "Search by model code",
-    "popular": "Popular searches",
-    "denied": "Access denied",
-    "doorAlt": "A card is held to the door reader. Its light blinks red twice and the door stays shut: access denied."
+    "popular": "Popular searches"
   },
   "families": {
     "time-attendance": {
@@ -1025,7 +1023,6 @@
     },
     "guidanceLine": "Help me choose software for my terminals.",
     "askPlatform": "Ask about {name}",
-    "spotlightTitle": "Start with these four.",
     "faqInstall": {
       "q": "Does the quote include installation?",
       "a": "Tell AIMS which terminals you run and how many sites you have. The quote covers the software, licences and installation."
@@ -1342,7 +1339,7 @@
       "purposeBioSecurity": "A web platform with access control, visitor and parking modules."
     },
     "faq": {
-      "heading": "Entrance and parking questions.",
+      "heading": "Entrance questions.",
       "items": [
         {
           "q": "Can a turnstile come with its own reader?",
@@ -1776,11 +1773,7 @@
       "catalogue": "Catalogue",
       "catalogueValue": "{count} products in {families} families",
       "email": "Email"
-    },
-    "closeHeading": "See the systems in Deira, or send your list",
-    "closeBody": "Visit the showroom to see the terminals and locks, or send AIMS the models you need for a quotation.",
-    "closeAction": "Request a quote",
-    "closeSecondary": "All ways to contact AIMS"
+    }
   },
   "services": {
     "metaTitle": "ZKTeco installation and support",
@@ -1896,32 +1889,7 @@
     "closeHeading": "Planning a new system instead?",
     "closeBody": "Send AIMS the models or describe the site, and AIMS replies with a quotation.",
     "closeAction": "Request a quote",
-    "closeSecondary": "All ways to contact AIMS",
-    "ticket": {
-      "label": "At a glance",
-      "rows": [
-        {
-          "term": "Warranty",
-          "value": "One year, limited",
-          "note": "ZKTeco hardware"
-        },
-        {
-          "term": "Repair",
-          "value": "15 working days",
-          "note": "From receipt at ZKTeco"
-        },
-        {
-          "term": "Reach AIMS",
-          "value": "WhatsApp or email",
-          "note": "Send the model code"
-        },
-        {
-          "term": "Who helps",
-          "value": "AIMS's after-sales team",
-          "note": "Technical support"
-        }
-      ]
-    }
+    "closeSecondary": "All ways to contact AIMS"
   },
   "globe": {
     "kicker": "Customers and reach",

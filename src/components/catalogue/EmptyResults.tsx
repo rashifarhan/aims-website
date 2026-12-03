@@ -37,7 +37,7 @@ export function EmptyResults({
   relax = [],
 }: Props) {
   return (
-    <div className="ui-panel mt-6">
+    <div className="mt-6">
       <p className="text-lg font-semibold text-ink">{q ? fmt(t.noResultsFor, { q }) : t.noResults}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         {q && (

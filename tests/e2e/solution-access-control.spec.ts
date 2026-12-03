@@ -58,9 +58,6 @@ for (const locale of ["en", "ar"] as const) {
 
   test(`${locale} access control page: sections link to built pages`, async ({ page, request }) => {
     await page.goto(path);
-    // Hero line-up: the hub card's access control product leads, with another model from the family beside it.
-    await expect(page.locator(".hero-lineup-lead img")).toHaveAttribute("src", /cutouts%2Fspeedface-v5l\.png/);
-    await expect(page.locator(".hero-lineup-flank")).toHaveCount(1);
     // Door parts: six, each model code linked to its page; every link answers 200.
     const parts = page.locator(".t3-door-parts li");
     await expect(parts).toHaveCount(6);
@@ -140,8 +137,7 @@ test("reduced motion: the door rests drawn, open and granted, and nothing moves"
   for (const part of await door.locator(".door-trail, .door-verified path, .door-part").all())
     expect(await part.getAttribute("style")).toBeNull();
   await expect(door.locator(".door-pulse").first()).toHaveCSS("opacity", "0");
-  for (const part of await page.locator(".hero-enter, .page-hero-media").all())
-    await expect(part).toHaveCSS("opacity", "1");
+  for (const part of await page.locator(".hero-enter").all()) await expect(part).toHaveCSS("opacity", "1");
   expect(
     await page
       .locator("main")

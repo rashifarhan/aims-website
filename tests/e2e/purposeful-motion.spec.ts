@@ -158,13 +158,8 @@ test("T3-based heroes share the AIMS entrance, the header edges and a whole prod
     if (!shell || !hero) throw new Error("The shared header and solution hero must render");
     expect(hero.x).toBeCloseTo(shell.x, 0);
     expect(hero.width).toBeCloseTo(shell.width, 0);
-    if (path === "/about") {
-      await expect(page.locator(".page-hero-set .hero-set-piece")).toHaveCount(3);
-      await expect(page.locator(".page-hero-set .hero-set-model")).toHaveCount(3);
-      await expect(page.locator(".page-hero-media svg")).toHaveCount(0);
-    } else {
-      await expect(page.locator(".page-hero-media img")).toBeVisible();
-    }
+    // Copy only: no end-side visual on an inner hero (owner, 3 Dec 2026).
+    await expect(page.locator(".page-hero img, .page-hero-media")).toHaveCount(0);
     await expect(page.locator(".page-hero.aims-hero h1 .aims-headline")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }

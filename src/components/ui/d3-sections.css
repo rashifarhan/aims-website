@@ -13,7 +13,7 @@
    drops its top rhythm: the gap between them stays one --section-space instead of two (owner review, 2 Dec 2026:
    less empty space on inner pages). */
 .section:is(.section-paper, .section-band) + .section:is(.section-paper, .section-band),
-.page-hero:not(.page-hero-compact) + .section:is(.section-paper, .section-band) {
+.page-hero + .section:is(.section-paper, .section-band) {
   padding-block-start: 0;
 }
 .section .section-title,

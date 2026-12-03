@@ -4,12 +4,10 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ReachBand } from "@/components/ui/ReachBand";
 import { ReachMap } from "@/components/home/ReachMap";
 import { SolutionQuestions } from "@/components/solution/SolutionQuestions";
-import { productBySlug } from "@/content/catalogue";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { LOCATION_PAGES, type LocationMarket } from "@/lib/locationPages";
 import { alternates } from "@/lib/seo";
-import { CONTACT, ZKTECO_AUTHORIZATION_CONFIRMED } from "@/lib/site";
 import { LocationModels } from "./LocationModels";
 import { LocationOffices } from "./LocationOffices";
 import { LocationSteps } from "./LocationSteps";
@@ -37,21 +35,9 @@ export async function LocationPage({ market }: { market: LocationMarket }) {
   const c = t.locations[market];
   const common = t.locations.common;
   const id = { dubai: "ld", oman: "lo", kenya: "lk" }[market];
-  const photo = productBySlug(page.hero)?.images[0];
-  const fact =
-    market === "dubai" ? (
-      <span lang="en" dir="ltr">
-        {CONTACT.showroomAddress}
-      </span>
-    ) : ZKTECO_AUTHORIZATION_CONFIRMED ? (
-      t.common.partnerConfirmed
-    ) : (
-      t.common.partner
-    );
   return (
     <main id="main">
       <PageHero
-        variant="split"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/locations"), label: t.nav.locations },
@@ -62,8 +48,6 @@ export async function LocationPage({ market }: { market: LocationMarket }) {
         lead={c.lead}
         primary={{ href: href(page.quote), label: c.primary }}
         secondary={{ href: market === "dubai" ? "#visit" : "#models", label: c.secondary }}
-        fact={fact}
-        photo={photo}
       />
       {market === "dubai" && <LocationOffices id="visit" />}
       {/* Dubai's offices take the band above; Oman and Kenya open on the models, so those take it. */}

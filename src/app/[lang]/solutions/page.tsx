@@ -14,7 +14,6 @@ import { SolutionPlaces } from "@/components/solutions/SolutionPlaces";
 import { SolutionFaq } from "@/components/solutions/SolutionFaq";
 import { StepsBand } from "@/components/ui/StepsBand";
 import { ReviewsSection } from "@/components/ui/ReviewsSection";
-import { cutoutRow } from "@/content/cutouts";
 import "@/components/solutions/solutions.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,17 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Design Doc 10.1 T2; Master Plan 12: four needs, places and FAQs on the chalk, then the closing band. The hero is
- * the split one with the four cards' products standing in a row on the ground (owner, 2 Dec 2026: every page keeps a
- * hero of its own). The one dealt moment is the site plan, "One site, four systems" (SolutionSite; Design Doc 8
+ * copy only (owner, 3 Dec 2026). The one dealt moment is the site plan, "One site, four systems" (SolutionSite; Design Doc 8
  * SIGNAL), after the cards: they answer "what", the plan "where on my site". The home page's journey is the one dark
  * band mid-page and its reviews follow (owner, 2 Dec 2026: ground rhythm, reviews).
  */
-const HERO_ROW = [
-  "zkteco-iface-990-plus",
-  "speedface-v5l-p",
-  "zkteco-mars-b1200-double-swing-barrier-gate",
-  "zkteco-tl700-fingerprint-smart-door-lock",
-];
 export default async function SolutionsHub() {
   const t = await getDictionary();
   const locale = await getLocale();
@@ -47,7 +39,6 @@ export default async function SolutionsHub() {
   return (
     <main id="main">
       <PageHero
-        variant="split"
         crumbs={[
           { href: localePath(locale, "/"), label: t.common.home },
           { href: localePath(locale, "/solutions"), label: t.nav.solutions },
@@ -57,7 +48,6 @@ export default async function SolutionsHub() {
         // The site's one intro pair under the lead, the closing band's own actions (owner review, 2 Dec 2026).
         primary={{ href: localePath(locale, "/quote?need=install"), label: cta.action }}
         secondary={{ href: localePath(locale, "/contact"), label: cta.secondary }}
-        lineup={cutoutRow(HERO_ROW, "speedface-v5l-p")}
       />
       {/* Each card's h2 names its need; the grid itself needs no heading. */}
       <Section ground="band" className="solution-grid-section">

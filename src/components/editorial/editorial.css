@@ -389,10 +389,6 @@
   margin-block-start: 1.75rem;
   font-size: var(--text-home-card);
 }
-/* The article list sits on a band, so it keeps the section own top space (the compact hero rule drops it). */
-.page-hero-compact + .ed-list {
-  padding-block-start: var(--section-space);
-}
 @media (min-width: 640px) {
   .editorial-body h2 ~ h3,
   .editorial-body h4 {

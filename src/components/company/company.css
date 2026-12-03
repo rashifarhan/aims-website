@@ -202,9 +202,6 @@ main:not(.home-flood) .co-cover-band {
  * ====================================================================================================== */
 
 /* ---------- About: the fact sheet is the home tile's plinth card, its figures in the display face ---------- */
-.co-facts {
-  box-shadow: var(--shadow-plinth);
-}
 .co-facts-title {
   font-family: var(--font-display);
   font-stretch: var(--font-stretch-hero);
@@ -262,79 +259,4 @@ main:not(.home-flood) .co-cover-band {
 .co-process .verify-disc {
   background: var(--color-night-900);
   color: var(--color-lime);
-}
-
-/* ---------- Support: the hero's facts ticket (SupportTicket; round 4, 2 Dec 2026) ----------
-   A white ticket on the chalk ground, the home cards' plinth shadow; a dashed tear line under the head. */
-.page-hero-media.page-hero-ticket {
-  max-width: 26rem;
-}
-.co-ticket {
-  padding: 1.75rem;
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
-  box-shadow: var(--shadow-plinth);
-}
-.co-ticket-head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-block-end: 1.25rem;
-  border-block-end: 2px dashed var(--color-line);
-  font-family: var(--font-display);
-  font-size: var(--text-home-card);
-  font-weight: var(--font-weight-card);
-  color: var(--color-ink);
-}
-.co-ticket-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--color-ground-access);
-  color: var(--color-lime);
-}
-.co-ticket dl > div {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 1rem;
-  align-items: baseline;
-  padding-block: 1rem;
-}
-.co-ticket dl > div + div {
-  border-block-start: 1px solid var(--color-line);
-}
-.co-ticket dl > div:last-child {
-  padding-block-end: 0;
-}
-.co-ticket dt {
-  font-size: var(--text-caption);
-  font-weight: 600;
-  color: var(--color-ink-600);
-}
-.co-ticket dd {
-  display: grid;
-  gap: 0.125rem;
-}
-.co-ticket-value {
-  font-weight: 600;
-  color: var(--color-ink);
-  font-variant-numeric: tabular-nums;
-}
-.co-ticket-note {
-  font-size: var(--text-small);
-  color: var(--color-ink-600);
-}
-@media (min-width: 1024px) {
-  .page-hero-media.page-hero-ticket {
-    justify-self: end;
-    max-width: 28rem;
-  }
-  .co-ticket {
-    padding: 2.25rem;
-  }
-  .co-ticket-value {
-    font-size: var(--text-home-card);
-  }
 }

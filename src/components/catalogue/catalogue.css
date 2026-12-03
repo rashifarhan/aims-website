@@ -388,6 +388,17 @@
     color-mix(in srgb, var(--g) 12%, #ecebe4)
   );
 }
+/* A 320px phone: a narrower photo column, so the outline Add button fits the card and stays clear of the rail. */
+@media (max-width: 359px) {
+  .pc {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+  /* A longer label (Arabic) wraps inside the card rather than running past it. */
+  .pc-actions .home-button {
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+}
 .pc-photo {
   object-fit: contain;
   padding: 0.5rem;
@@ -458,6 +469,9 @@
 }
 .pc-facts dd {
   min-width: 0;
+  /* A long slash-joined spec ("Fingerprint/Password/Card - 100 sets each") stays inside the card on a 360px phone
+     instead of running past it, under the contact rail. */
+  overflow-wrap: anywhere;
   margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;

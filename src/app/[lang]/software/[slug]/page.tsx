@@ -49,7 +49,6 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
       {/* The h1 names the platform and its category, so no label sits above it (impeccable craft floor);
           the lead says what it does and where AIMS sets it up (the hard fact). */}
       <PageHero
-        variant="split"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/software"), label: c.software },
@@ -59,8 +58,6 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
         lead={page.lead}
         primary={addToQuote}
         secondary={{ href: "#terminals", label: page.jump }}
-        photo={software.image}
-        framed
       />
       <SoftwareFeatures slug={slug} />
       <SoftwareTerminals slug={slug} />

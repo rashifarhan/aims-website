@@ -10,7 +10,6 @@ import { SolutionQuestions } from "@/components/solution/SolutionQuestions";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { alternates } from "@/lib/seo";
-import { CONTACT } from "@/lib/site";
 import "@/components/signature/reach.css";
 import "@/components/locations/locations.css";
 
@@ -37,7 +36,6 @@ export default async function LocationsHub() {
   return (
     <main id="main">
       <PageHero
-        variant="split"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/locations"), label: t.nav.locations },
@@ -46,12 +44,6 @@ export default async function LocationsHub() {
         lead={c.lead}
         primary={{ href: "#delivery", label: c.primary }}
         secondary={{ href: "#uae", label: c.secondary }}
-        fact={
-          <span lang="en" dir="ltr">
-            {CONTACT.showroomAddress}
-          </span>
-        }
-        set="offices"
       />
       <HomeVisit id="uae" titleId="uae-title" kicker={t.common.kickers.visit} link={false} reveal detailed />
       <ReachBand

@@ -34,7 +34,6 @@ export default async function Blog() {
   return (
     <main id="main" className="w-full flex-1">
       <PageHero
-        variant="compact"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/blog"), label: t.blog.crumb },

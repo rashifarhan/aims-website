@@ -76,6 +76,25 @@ tests/e2e/               Playwright
   (`company/SupportTicket`, every row from existing copy), and the 404 pages moved onto the page-intro pattern and
   button pair. The hero sets now paint the chalk behind them, so the studio photos multiply away with no white boxes.
   On phones, intro buttons and the FAQ card's buttons keep `--rail-space` clear of the contact rail.
+- **No content under the contact rail on phones (owner, 3 Dec 2026):** the shared `.wrap` takes
+  `padding-inline-end: --rail-space` minus the gutter below 768px, so every section's text, links and buttons stop short
+  of the rail in both directions (full-bleed bands and images stay full-bleed). The home closing copy, the resting model
+  strip and long catalogue specs got the same clearance. The sliding model ticker is a moving row and still passes
+  beneath it. Checked by scrolling every built route and `/ar` at 390, 360 and 320px.
+- **Inner heroes are copy only (owner, 3 Dec 2026):** crumbs, H1, lead and the button pair; the cut-out line-ups, product
+  sets, software screen and support's facts ticket are gone (the ticket repeated the warranty and process sections),
+  so the H1 (about 20ch) and lead (about 60ch) take the content width. The product page, listing heads and home keep
+  theirs. `HeroLineup`, `HeroProducts`, `heroSets`, `solutionLineup`, `SupportTicket` and the 404's door were deleted.
+- **One FAQ layout and white-card discipline (owner, 3 Dec 2026):** every FAQ is stacked (kicker, one-line heading, lead,
+  then the accordion on hairlines at the content width, then a card-less "Still have a question?" with the hero button
+  pair; `ui/FaqSection`, `ui/Faq`). Cards removed because they only wrapped text or buttons: the FAQ accordion and its
+  help card, the empty-quote, empty-results and compare-empty panels, the software "system requirements" panel, the
+  About fact sheet and the entrance-and-parking option boxes. Kept: linked cards, the quote and purchase panels, form
+  panels, spec and compare tables, the office cards (call and directions actions), and the process-step cards (the
+  client's "verified path" nodes, option C), which are flagged for the owner's call.
+- **Every section answers a buying question (owner, 3 Dec 2026):** removed /software's "Start with these four" spotlight
+  (the full list below carries the same four first), and the closing bands on /about (repeated the hero pair and the
+  visit block above it) and /contact (repeated the router's quote and products links).
 - **"iface 990 plus" keeps its casing:** the catalogue has no properly cased name for it, and `content/*.json` is not
   hand-edited.
 - **Removed:** `HomeProof`, `HomeReviews`, `ReviewCard`, `SolutionIndustries`, `LocationCards` and their unused keys;

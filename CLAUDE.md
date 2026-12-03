@@ -42,11 +42,22 @@ accessories floating around it. Scrolling moves you from one flood to the next. 
   light header on chalk (breadcrumb, h1, lead, at most two actions), AIMS's photograph large and whole on a plain paper
   panel, and the facts and actions on the first screen. No giant word, no dark stage or frame around a product, no
   flood at the foot. The closing band may stay on dark green, without a giant word.
-- **Inner pages inherit home's depth** (owner, 2 Dec 2026): every main page has its own hero (crumbs, H1, lead, the
-  home button pair under the lead, a real visual on the end side, no hero animation) and reuses home's section
+- **Inner pages inherit home's depth** (owner, 2 Dec 2026): every main page has its own hero and reuses home's section
   components below it: kicker + heading + lead on every section, one dark mid-page band, the one count, reviews
   already in the copy, the visit block, software rows, the two-column FAQ, the closing band, and home's scroll reveals
   and hover layer.
+- **Inner heroes are copy only** (owner, 3 Dec 2026): crumbs, the H1, the lead and the home button pair under the lead,
+  on the start side, with the H1 and lead using the full content width at a reading measure (H1 about 20ch, lead about
+  60ch) and no visual or facts ticket on the end side. The exceptions are the product page, the product listing heads
+  and the home page. The hero keeps its one gentle entrance.
+- **Every section must help the buyer:** before adding or keeping a section, name the buying question it answers; no
+  filler, no repetition (owner, 3 Dec 2026).
+- **When a white card is right** (owner, 3 Dec 2026): a white card means "this is one object" the buyer picks, opens,
+  compares or fills in: linked cards (product, family, solution, software, place cards that link), the purchase card
+  and quote-list rows, form panels and data tables (the specs table). Never wrap in one a heading with text, a contact
+  prompt or pair of buttons, a note, an intro, a single call to action, a FAQ or a list of facts that is not a table:
+  those sit on the page ground. FAQs are stacked (heading on one line, the accordion below on hairlines, then a plain
+  "Still have a question?" with the site's button pair).
 - Before reusing any home component elsewhere, ask whether it helps that page's job; default to the plain header and
   the light ground. Details in README → Decisions.
 

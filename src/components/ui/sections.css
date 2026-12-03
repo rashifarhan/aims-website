@@ -79,6 +79,12 @@ main > .section-band:last-child {
   line-height: 1.6;
   text-wrap: pretty;
 }
+/* A 320px phone: the longest one-word headings ("Specifications") break rather than run under the contact rail. */
+@media (max-width: 359px) {
+  .section-title {
+    overflow-wrap: anywhere;
+  }
+}
 @media (max-width: 639px) {
   .section-heading {
     display: block;
@@ -146,26 +152,17 @@ main > .section-band:last-child {
     transition: none;
   }
 }
-/* ---------- Page hero (ui/PageHero.tsx): one hero for every family (Design Doc 9-10) ---------- */
+/* ---------- Page hero (ui/PageHero.tsx): copy only on every inner page (owner, 3 Dec 2026) ---------- */
+/* Crumbs, the h1, the lead and the home button pair, with no end-side visual: the title and lead take the content
+   width at a reading measure instead of a narrow column beside a picture. The product page (product.css) and the home
+   hero keep their own. */
 .page-hero {
-  /* The hero is its own stacking context on the opaque page ground (direction 3: plain chalk, no glow; owner review,
-     2 Dec 2026): the ridge motif (ui/ridges.css) sits on that ground and the product photograph multiplies onto
-     both, so the rings pass behind the product with no white box around it. */
+  /* The hero is its own stacking context on the opaque page ground (direction 3: plain chalk, no glow). */
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding-block: 1.5rem var(--section-space);
   background: var(--color-page);
-}
-.page-hero-compact {
-  padding-block-end: 2.5rem;
-}
-/* Split: copy beside the product photograph (audit T12); phones stack the photo under the actions. */
-.page-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: 2rem;
 }
 .page-hero-copy {
   padding-block-start: 2rem;
@@ -176,7 +173,8 @@ main > .section-band:last-child {
   color: var(--color-green-700);
 }
 .page-hero h1 {
-  max-width: 48rem;
+  /* About 18-20 characters a line, two lines at most on a desktop; ch is the h1's own font. */
+  max-width: 20ch;
   font-size: var(--text-page-title);
   line-height: 1.04;
   text-wrap: balance;
@@ -194,7 +192,7 @@ main > .section-band:last-child {
   line-height: 1.2;
 }
 .page-hero-lead {
-  max-width: 40rem;
+  max-width: 60ch;
   margin-block-start: 1.25rem;
   font-size: var(--text-home-lead);
   line-height: 1.55;
@@ -208,84 +206,9 @@ main > .section-band:last-child {
   gap: 1rem 1.75rem;
   margin-block-start: 2rem;
 }
-.page-hero-fact {
-  margin-block-start: 1.5rem;
-  font-size: var(--text-small);
-  color: var(--color-ink-600);
-}
-.page-hero-media {
-  justify-self: center;
-  width: 100%;
-  /* --photo-width (PageHero): never past the photograph's own pixels (taste photo-upscale). */
-  max-width: min(16rem, var(--photo-width, 100%));
-}
-.page-hero-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* AIMS's product shots are photographed on white, not cut out: multiplied onto the ground, their white takes the
-     page's white and the studio light instead of showing a white or grey box (the product stage does the same,
-     product.css). */
-  mix-blend-mode: multiply;
-}
-/* The photo blends with the hero's whole ground, not a box of its own: the studio box opens its isolation, so the
-   still light (z-index -1) joins the hero's stacking context above the ridge motif and the photo multiplies onto
-   the light, the rings and the white ground together. */
-.page-hero-media.aims-studio {
-  isolation: auto;
-}
-.page-hero-framed {
-  padding: 1.5rem;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-paper);
-}
-/* layout-v4.md 3: the split hero is exactly the first screen, the sticky header over its top (main is pulled up
-   under the header on these pages, below), so the next section starts on a whole screen. */
-main:has(> .page-hero-split) {
-  margin-block-start: calc(-1 * var(--home-header-block));
-}
-.page-hero-split {
-  padding-block-start: var(--home-header-block);
-}
-.page-hero-split,
-.page-hero-split > .wrap {
-  display: flex;
-  flex-direction: column;
-}
-/* Full first screen on desktop landscape only. On portrait tablets and phones a full-height hero centred its content
-   in a tall screen and left blank bands above and below it (client review, 23 Nov 2026), so there it takes its
-   content's height. */
-@media (min-width: 1024px) and (orientation: landscape) {
-  .page-hero-split {
-    min-height: 100svh;
-  }
-}
-.page-hero-split > .wrap,
-.page-hero-split .page-hero-grid {
-  flex: 1;
-}
-.page-hero-split .page-hero-grid {
-  align-content: center;
-}
 @media (min-width: 1024px) {
-  .page-hero-grid {
-    align-items: start;
-  }
-  .page-hero-grid .page-hero-copy {
-    padding-block-start: 0;
-  }
-  /* The column runs to the content's right edge (SR-8); the photograph keeps its size, centred in it. */
-  .page-hero-media {
-    justify-self: stretch;
-    max-width: none;
-  }
-  .page-hero-media img {
-    max-width: min(30rem, var(--photo-width, 100%));
-    margin-inline: auto;
-  }
-  .page-hero-framed {
-    padding: 2rem;
+  .page-hero-copy {
+    padding-block-start: 1rem;
   }
 }
 @media (max-width: 639px) {
@@ -299,8 +222,6 @@ main:has(> .page-hero-split) {
   .page-hero-actions {
     flex-direction: column;
     align-items: stretch;
-    /* Full-width buttons stop short of the fixed contact rail's lane (owner, 2 Dec 2026). */
-    margin-inline-end: var(--rail-space);
   }
   .page-hero-actions .home-secondary {
     justify-content: center;
@@ -336,14 +257,6 @@ main:has(> .page-hero-split) {
     animation-delay: 440ms;
   }
   .hero-enter-media {
-    animation: hero-device-in var(--duration-hero-device) 150ms var(--ease-aims) both;
-  }
-  /* A studio photo settles by itself while its light stays still (entrance.css): an animated box would group the
-     photo and show its white as a box over the ridge motif while it moved. */
-  .page-hero-media.hero-enter-media.aims-studio {
-    animation: none;
-  }
-  .page-hero-media.hero-enter-media.aims-studio img {
     animation: hero-device-in var(--duration-hero-device) 150ms var(--ease-aims) both;
   }
 }
@@ -388,16 +301,13 @@ main:has(> .page-hero-split) {
 }
 
 /* ---------- FAQ (ui/Faq.tsx, ui/FaqSection.tsx): one look for every family (owner, 2 Dec 2026) ---------- */
-/* Large rows on one white card: the question at 17-18px, a +/- sign in a ring, the answer at a reading measure. */
-.ui-faq-split {
-  display: grid;
-  gap: 4rem;
-  align-items: start;
-}
+/* Stacked like common FAQ pages (owner, 3 Dec 2026): heading on top, then large rows divided by hairlines on the page
+   ground (a FAQ is not a white card): the question at 17-18px, a +/- sign in a ring, the answer at a reading measure. */
 .ui-faq {
-  padding-inline: 2rem;
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
+  border-block: 1px solid var(--color-chalk-line);
+}
+.ui-faq-intro + .ui-faq {
+  margin-block-start: 2.5rem;
 }
 .ui-faq details + details {
   border-block-start: 1px solid var(--color-chalk-line);
@@ -487,7 +397,7 @@ main:has(> .page-hero-split) {
 .ui-faq details[open] .ui-faq-answer {
   animation: aims-disclose var(--duration-dropdown) var(--ease-aims) both;
 }
-/* The start column: kicker, heading, one line, then the white "Still have a question?" card. */
+/* The heading block: kicker, heading on one line, one line of intro. */
 .ui-faq-intro .section-kicker + .section-title {
   margin-block-start: 1.375rem;
 }
@@ -500,8 +410,7 @@ main:has(> .page-hero-split) {
   font-size: 1.125rem;
 }
 .ui-faq-help {
-  margin-block-start: 2.5rem;
-  padding: var(--card-pad);
+  margin-block-start: 3rem;
 }
 .ui-faq-help h3 {
   font-family: var(--font-display);
@@ -518,22 +427,17 @@ main:has(> .page-hero-split) {
 .ui-faq-help-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-block-start: 1.25rem;
-}
-.ui-faq-help-actions .home-button {
-  flex: 1 1 9rem;
-  justify-content: center;
-}
-@media (min-width: 1024px) {
-  .ui-faq-intro {
-    position: sticky;
-    inset-block-start: 6.5rem;
-  }
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-block-start: 1.5rem;
 }
 @media (max-width: 639px) {
-  .ui-faq {
-    padding-inline: 1.25rem;
+  .ui-faq-help-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ui-faq-help-actions :is(.home-button, .home-secondary) {
+    justify-content: center;
   }
   .ui-faq summary {
     min-height: 4.25rem;
@@ -542,9 +446,6 @@ main:has(> .page-hero-split) {
   }
   .ui-faq-answer {
     padding-inline-end: 0;
-  }
-  .ui-faq-help-actions {
-    margin-inline-end: var(--rail-space);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -607,12 +508,6 @@ main:has(> .page-hero-split) {
 :lang(ar) .ui-close-title {
   letter-spacing: 0;
   line-height: 1.25;
-}
-@media (max-width: 1023px) {
-  .ui-faq-split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
 }
 @media (max-width: 639px) {
   .method-card {
@@ -774,10 +669,6 @@ main:has(> .page-hero-split) {
     grid-column: 1 / -1;
   }
 }
-/* A compact hero already leaves its own gap below the lead, so the first section does not add another. */
-.page-hero-compact + .section {
-  padding-block-start: 0;
-}
 
 /*
  * The one split line (layout-v4.md 2, SR-8): every shared split on a desktop puts its right column on the same line,
@@ -785,22 +676,15 @@ main:has(> .page-hero-split) {
  * the FAQ and the reach band line up with each other on every page.
  */
 @media (min-width: 1024px) {
-  :is(.page-hero-grid, .ui-faq-split, .ui-reach-grid) {
+  :is(.ui-reach-grid) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1.5rem;
   }
-  :is(.page-hero-grid, .ui-faq-split, .ui-reach-grid) > :first-child {
+  :is(.ui-reach-grid) > :first-child {
     grid-column: span 7;
   }
-  :is(.page-hero-grid, .ui-faq-split, .ui-reach-grid) > :last-child:not(:first-child) {
+  :is(.ui-reach-grid) > :last-child:not(:first-child) {
     grid-column: span 5;
-  }
-  /* The questions are the FAQ's content, so they take the wide side; the intro keeps the start column. */
-  .ui-faq-split > .ui-faq-intro {
-    grid-column: span 5;
-  }
-  .ui-faq-split > .ui-faq:last-child {
-    grid-column: 7 / span 6;
   }
 }
 
@@ -829,28 +713,12 @@ main:has(> .page-hero-split) {
     font-size: var(--text-base);
   }
 }
-/* A product set (ui/HeroProducts) has no one pixel size to respect, so it takes its column at a set measure. */
-.page-hero-media.page-hero-set {
-  max-width: 22rem;
-}
-@media (min-width: 1024px) {
-  .page-hero-media.page-hero-set {
-    max-width: 30rem;
-  }
-}
-.ui-faq-action {
+.flood-link.ui-faq-action {
   margin-block-start: 1.25rem;
+  /* The link may wrap on a 320px phone instead of running under the contact rail. */
+  white-space: normal;
 }
 /* The 404's search and popular codes under its intro pair ([lang]/not-found; round 4: one hero pattern). */
 .nf-search {
   margin-block-start: 2.5rem;
-}
-.page-hero-media.page-hero-door {
-  max-width: 20rem;
-}
-@media (min-width: 1024px) {
-  .page-hero-media.page-hero-door {
-    max-width: 28rem;
-    justify-self: end;
-  }
 }

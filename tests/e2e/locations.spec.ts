@@ -141,8 +141,7 @@ test("reduced motion: hero and map rest at their final frame, nothing hidden or 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/zkteco-distributors-in-kenya");
   await expect(page.locator("html")).not.toHaveAttribute("data-effects", "on");
-  for (const part of await page.locator(".hero-enter, .page-hero-media").all())
-    await expect(part).toHaveCSS("opacity", "1");
+  for (const part of await page.locator(".hero-enter").all()) await expect(part).toHaveCSS("opacity", "1");
   await expectReachResting(page.locator(".ui-reach-map"));
   await expect(page.locator(".reach-arrive")).toHaveCSS("opacity", "0.3");
   expect(

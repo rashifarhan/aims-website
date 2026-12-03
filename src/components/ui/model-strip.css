@@ -108,3 +108,10 @@
     display: none;
   }
 }
+/* The resting wrapped list keeps clear of the fixed contact rail at the page's end edge (the rail follows the page
+   direction), so no code runs under it. The sliding ticker is a moving row and passes beneath it. */
+@media (prefers-reduced-motion: reduce) {
+  .model-strip {
+    padding-inline-end: var(--rail-space);
+  }
+}

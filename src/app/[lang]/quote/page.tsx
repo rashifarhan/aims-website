@@ -39,7 +39,6 @@ export default async function QuotePage() {
   return (
     <main id="main" data-quote-page className="w-full flex-1">
       <PageHero
-        variant="compact"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/quote"), label: t.quote.metaTitle },

@@ -32,7 +32,6 @@ export default async function ComparePage({ searchParams }: PageProps<"/[lang]/p
   return (
     <main id="main" className="flex-1">
       <PageHero
-        variant="compact"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/products"), label: t.catalogue.allTitle },
@@ -93,7 +92,7 @@ function CompareView({
   if (items.length < 2) {
     return (
       <div className="wrap pb-(--section-space)">
-        <div className="ui-panel">
+        <div>
           <p className="text-lg font-semibold">{t.compare.empty}</p>
           <div className="mt-3">{backToResults}</div>
         </div>

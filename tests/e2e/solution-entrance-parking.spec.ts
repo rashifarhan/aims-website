@@ -34,9 +34,6 @@ for (const locale of ["en", "ar"] as const) {
 
   test(`${locale} entrance and parking page: sections link to built pages`, async ({ page, request }) => {
     await page.goto(path);
-    // Hero line-up: the hub card's swing barrier leads, a parking barrier beside it.
-    await expect(page.locator(".hero-lineup-lead img")).toHaveAttribute("src", /mars-b1200/);
-    await expect(page.locator(".hero-lineup-flank img")).toHaveAttribute("src", /bgm-1060/);
     // Lanes moment: a labelled drawing and its four steps as the text equivalent.
     await expect(page.locator(".ep-lanes svg[role=img]")).toHaveAttribute("aria-label", /.+/);
     await expect(page.locator(".ep-steps li")).toHaveCount(4);
@@ -109,8 +106,7 @@ test("reduced motion: the lanes rest drawn, open and read, and nothing moves", a
   // The boom is up and the panels are open (their final transforms, not the closed state).
   await expect(lanes.locator(".ep-boom")).not.toHaveCSS("transform", "none");
   await expect(lanes.locator(".ep-panel").first()).not.toHaveCSS("transform", "none");
-  for (const part of await page.locator(".hero-enter, .page-hero-media").all())
-    await expect(part).toHaveCSS("opacity", "1");
+  for (const part of await page.locator(".hero-enter").all()) await expect(part).toHaveCSS("opacity", "1");
   expect(
     await page
       .locator("main")

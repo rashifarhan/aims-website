@@ -21,7 +21,6 @@ export async function LegalPage({ slug }: { slug: LegalSlug }) {
   return (
     <main id="main" className="w-full flex-1">
       <PageHero
-        variant="compact"
         crumbs={[
           { href: localePath(locale, "/"), label: t.common.home },
           { href: localePath(locale, `/${slug}`), label: c[slug] },

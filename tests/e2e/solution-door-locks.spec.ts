@@ -34,9 +34,6 @@ for (const locale of ["en", "ar"] as const) {
 
   test(`${locale} door locks page: sections link to built pages`, async ({ page, request }) => {
     await page.goto(path);
-    // Hero line-up: the hub card's door lock leads, a hotel lock beside it.
-    await expect(page.locator(".hero-lineup-lead img")).toHaveAttribute("src", /tl700/);
-    await expect(page.locator(".hero-lineup-flank img")).toHaveAttribute("src", /lh6500/);
     // The unlock moment's text equivalent: four steps.
     await expect(page.locator(".lk-steps li")).toHaveCount(4);
     // Door guide: smart and hotel filters, the glass door lock, door hardware; every link answers 200.
@@ -103,8 +100,7 @@ test("reduced motion: the lock rests unlocked, the door open, and nothing moves"
   for (const line of await moment.locator(".lk-ring, .lk-signal").all())
     await expect(line).toHaveCSS("stroke-dashoffset", "0px");
   await expect(moment.locator(".lk-leaf")).toHaveCSS("transform", /^matrix\(0\.74,/);
-  for (const part of await page.locator(".hero-enter, .page-hero-media").all())
-    await expect(part).toHaveCSS("opacity", "1");
+  for (const part of await page.locator(".hero-enter").all()) await expect(part).toHaveCSS("opacity", "1");
   expect(
     await page
       .locator("main")

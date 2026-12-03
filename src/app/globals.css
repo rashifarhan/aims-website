@@ -236,6 +236,14 @@
     width: calc(100% - 2 * var(--page-gutter));
     max-width: calc(var(--container-page) - 2 * var(--page-gutter));
     margin-inline: auto;
+    /* On phones the content line stops short of the fixed contact rail's lane, so no text, link or button runs
+       under the rail (owner, 3 Dec 2026). The rail ends 3.25rem from the edge; the gutter already supplies part of
+       that. Zero from 768px, where --rail-space is 0 and the desktop gutters sit beside the rail. */
+    padding-inline-end: max(0px, calc(var(--rail-space) - var(--page-gutter)));
+  }
+  /* The sticky header sits above the rail (z 30) and keeps its full-width bar. */
+  header .wrap {
+    padding-inline-end: 0;
   }
 }
 

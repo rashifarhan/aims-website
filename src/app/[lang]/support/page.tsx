@@ -4,7 +4,6 @@ import { ContactLink } from "@/components/contact/ContactLink";
 import { ClosePanel } from "@/components/ui/ClosePanel";
 import { SUPPORT_SECTIONS, SupportSections } from "@/components/company/SupportSections";
 import { PageHero } from "@/components/ui/PageHero";
-import { SupportTicket } from "@/components/company/SupportTicket";
 import { OnThisPage } from "@/components/editorial/OnThisPage";
 import { MomentTrigger } from "@/components/ui/MomentTrigger";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -24,8 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * Support & warranty (Master Plan 12 #10, T10; Design Doc 10.1): /zkteco-warranty-policy and /faq 301
  * here (#warranty, #faq). The intro's pair is WhatsApp, AIMS's published channel, and the contact page; AIMS names
  * no support phone line, so none is chosen for it (CLAUDE.md open questions). Its dealt moment is the support
- * route in the process section (SupportRoute): the two published channels draw into AIMS's support team. The hero's
- * end side is a facts ticket of the warranty's terms (SupportTicket).
+ * route in the process section (SupportRoute): the two published channels draw into AIMS's support team.
  */
 export default async function Support() {
   const t = await getDictionary();
@@ -36,7 +34,6 @@ export default async function Support() {
   return (
     <main id="main" className="w-full flex-1">
       <PageHero
-        variant="split"
         crumbs={[
           { href: href("/"), label: t.common.home },
           { href: href("/support"), label: c.crumb },
@@ -52,8 +49,6 @@ export default async function Support() {
         // The site's one intro pair (owner review, 2 Dec 2026: at most two actions). The email stays one tap away on
         // the contact rail and the contact page.
         secondary={{ href: href("/contact"), label: c.closeSecondary }}
-        // Support has no product subject: the end side states the warranty's terms at a glance (round 4).
-        media={<SupportTicket />}
       />
       <div className="ed-layout wrap">
         <OnThisPage
