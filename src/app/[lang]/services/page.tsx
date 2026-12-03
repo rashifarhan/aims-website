@@ -37,11 +37,9 @@ export default async function Services() {
           { href: href("/"), label: t.common.home },
           { href: href("/services"), label: c.crumb },
         ]}
-        eyebrow={c.eyebrow}
         title={c.title}
         lead={c.lead}
         primary={{ href: href("/quote?need=install"), label: c.primary }}
-        secondary={{ href: `${href("/support")}#warranty`, label: c.secondary }}
       />
       <ServicesList />
       <ServicesProcess />
@@ -53,7 +51,6 @@ export default async function Services() {
         heading={c.closeHeading}
         body={c.closeBody}
         action={{ href: href("/quote?need=install"), label: c.closeAction }}
-        secondary={{ href: href("/contact"), label: c.closeSecondary }}
       />
       <MomentTrigger />
     </main>

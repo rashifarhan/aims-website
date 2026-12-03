@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { fmt } from "@/i18n/format";
+import { FAMILIES } from "@/content/taxonomy";
 import { localePath } from "@/i18n/config";
 import { productCount } from "@/content/catalogue";
 import { ArrowIcon } from "@/components/icons";
@@ -31,7 +33,7 @@ export async function FamilyRange({
       <SectionHeader
         id={id}
         kicker={kicker ?? t.nav.products}
-        title={title ?? t.home.families.heading.replace("{count}", String(productCount()))}
+        title={title ?? fmt(t.home.families.heading, { count: productCount(), families: FAMILIES.length })}
         lead={lead}
         link={
           <Link href={localePath(locale, "/products")} className="flood-link">

@@ -10,6 +10,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/config";
 import { alternates } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/site";
+import { whatsappPrefill } from "@/lib/whatsappPrefill";
 import "@/components/editorial/editorial.css";
 import "@/components/signature/verify-moment.css";
 import "@/components/company/company.css";
@@ -41,7 +42,11 @@ export default async function Support() {
         title={c.title}
         lead={c.lead}
         primary={
-          <ContactLink kind="whatsapp" href={whatsappUrl()} className="home-button">
+          <ContactLink
+            kind="whatsapp"
+            href={whatsappUrl(whatsappPrefill(t.contactRail, { support: true }))}
+            className="home-button"
+          >
             {c.whatsapp}
             <ArrowIcon width="18" height="18" className="home-action-arrow rtl:-scale-x-100" />
           </ContactLink>

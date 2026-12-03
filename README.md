@@ -54,6 +54,27 @@ tests/e2e/               Playwright
 
 ## Decisions
 
+### Round 6: honest wording and quote request items (owner, 3 Dec 2026; Direction 3)
+
+- **Request items feel like something added.** A quote line with no photograph (the software guidance request, a
+  described item, a site to install) shows its kind in the picture slot, in the site's line-icon style on the ground
+  colour (software window, pencil on a note, tool). Requests have no quantity: no stepper, no "× 1" in the message,
+  and they do not count as units in the tray or the summary. Each carries an optional note (stored with the line in
+  `aims.quote.v1`; lists saved without one still load) that goes under its line in the message. The tray button reads
+  "Review quote request" and the page's email button "Open email with this request", because neither sends.
+  "Quote list" is the one term for the list.
+- **Wording audit.** Nothing downloads, so the nav and software centre say "Software centre". The GCC/East Africa
+  lines name `DELIVERY_MARKETS` (Oman, Bahrain, Kuwait and markets in Africa). Warranty is stated as ZKTeco's policy
+  ("one year, limited. Ask AIMS how it applies to your order"); **AIMS must confirm this wording.** Services lost its
+  repeated triad (eyebrow, secondary link, close link) and keeps one warranty link. The solutions hub FAQ lost its
+  head link, so the help pair is the section's one set of actions.
+- **Page-aware WhatsApp** (`lib/whatsappPrefill.ts`): the FAQ help link names the solution family or software
+  platform; support opens "Hi AIMS, I need support with: ". The contact rail and footer sit in the layout with no page
+  context and keep the generic greeting. The home journey's support step has no link in this direction, so nothing
+  was pointed at `/support#warranty`.
+- **Open copy to review:** the home slider's "See {count} products" omits the family name (the heading beside it
+  names it), and "Delivered from Dubai" now heads the reach-and-reviews globe on /contact and /about.
+
 ### Round 4: inner pages get the home page's depth (owner, 2 Dec 2026; Direction 3)
 
 - **Home's sections reused, not copied.** The main inner pages now share the home page's components: the journey

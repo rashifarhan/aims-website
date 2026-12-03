@@ -96,7 +96,7 @@ test("AT-05: empty send → focused error summary, invalid fields marked, entrie
   await seed(page, installerLines);
   await page.goto("/quote");
   await page.getByRole("textbox", { name: "Company (optional)" }).fill("Northgate Technical");
-  await page.getByRole("button", { name: "Send by email" }).click();
+  await page.getByRole("button", { name: "Open email with this request" }).click();
 
   const summary = page.getByRole("region", { name: /Fix \d+ things? before sending/ });
   await expect(summary).toBeFocused();
@@ -135,7 +135,7 @@ test("AT-07: send opens the email app addressed to AIMS, with no third-party req
   await page.goto("/quote");
   await page.getByRole("textbox", { name: "Name" }).fill("Rashid Khan");
   await page.getByRole("textbox", { name: "Mobile or WhatsApp" }).fill("+971 50 123 4567");
-  await page.getByRole("button", { name: "Send by email" }).click();
+  await page.getByRole("button", { name: "Open email with this request" }).click();
 
   const receipt = page.getByRole("heading", { name: "Request ready" });
   await expect(receipt).toBeFocused();
@@ -166,7 +166,7 @@ test("AT-08: the quote can be completed with the keyboard alone", async ({ page,
   await page.keyboard.press("Tab"); // company
   await page.keyboard.press("Tab"); // phone
   await page.keyboard.type("+971 50 123 4567");
-  await page.getByRole("button", { name: "Send by email" }).focus();
+  await page.getByRole("button", { name: "Open email with this request" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Request ready" })).toBeFocused();
 });

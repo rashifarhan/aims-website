@@ -1,4 +1,6 @@
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { fmt } from "@/i18n/format";
+import { FAMILIES } from "@/content/taxonomy";
 import { localePath } from "@/i18n/config";
 import { productCount } from "@/content/catalogue";
 import { FamilyTile } from "@/components/families/FamilyTile";
@@ -15,7 +17,7 @@ export async function HomeFamilies() {
       <FloodHead
         id="families-title"
         kicker={t.nav.products}
-        title={t.home.families.heading.replace("{count}", String(productCount()))}
+        title={fmt(t.home.families.heading, { count: productCount(), families: FAMILIES.length })}
         link={{ href: localePath(locale, "/products"), label: t.home.families.all }}
       />
       <ul className="hfam-grid">

@@ -40,7 +40,7 @@ export function CompareTray({ items, compareHref, max, labels, onRemove, onClear
     >
       <div className="wrap flex flex-wrap items-center gap-3 py-3">
         <p className="flex-1 text-sm font-semibold text-ink tabular-nums sm:flex-none">
-          {fmt(labels.compareCount, { count: items.length })}
+          {fmt(labels.compareCount, { count: items.length, max })}
         </p>
         <ul className="hidden min-w-0 flex-1 flex-wrap gap-2 sm:flex">
           {items.map((i) => (
@@ -65,7 +65,9 @@ export function CompareTray({ items, compareHref, max, labels, onRemove, onClear
           ))}
         </ul>
         {items.length >= max && (
-          <p className="order-last w-full text-xs text-ink-600 sm:order-none sm:w-auto">{labels.compareMax}</p>
+          <p className="order-last w-full text-xs text-ink-600 sm:order-none sm:w-auto">
+            {fmt(labels.compareMax, { max })}
+          </p>
         )}
         <div className="flex items-center gap-2">
           <button type="button" onClick={onClear} className="home-button home-button-quiet home-button-sm">

@@ -1,5 +1,5 @@
 import type { QuoteContext } from "./context";
-import { isSoftwareLine, type QuoteLine } from "./store";
+import { requestKind, type QuoteLine } from "./store";
 
 /**
  * Builds the text AIMS receives (WhatsApp draft and enquiry summary). The
@@ -9,6 +9,9 @@ import { isSoftwareLine, type QuoteLine } from "./store";
 export type MessageLabels = {
   greeting: string; // "Hi AIMS, quote request (ref {ref}):"
   custom: string; // "Not listed: {text}"
+  site: string; // "Site: {text}"
+  request: string; // "Request: {text}"
+  note: string; // "Note: {text}"
   need: string;
   timing: string;
   buyer: string;
@@ -47,7 +50,17 @@ export function buildQuoteMessage(input: {
       const p = products[line.slug];
       out.push(`• ${p ? `${p.name} (${p.model})` : line.slug} × ${line.qty}`);
     } else {
-      out.push(`• ${isSoftwareLine(line) ? line.text : fill(L.custom, { text: line.text })} × ${line.qty}`);
+      // A request has no quantity, so no "× n" (owner, 3 Dec 2026); its note sits under it, indented.
+      const kind = requestKind(line);
+      const label = kind === "install" ? L.site : kind === "export" ? L.request : L.custom;
+      out.push(`• ${kind === "software" ? line.text : fill(label, { text: line.text })}`);
+      const note = line.note?.trim();
+      if (note)
+        out.push(
+          ...fill(L.note, { text: note })
+            .split("\n")
+            .map((row) => `  ${row}`),
+        );
     }
   }
 

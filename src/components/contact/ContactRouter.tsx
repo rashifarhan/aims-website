@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
-import { dispatchQuote } from "@/lib/quote/useQuote";
 import { CONTACT, NEED_CHANNELS, whatsappUrl, type ContactNeed } from "@/lib/site";
 import { ContactAdviceForm } from "./ContactAdviceForm";
 import { ContactLink } from "./ContactLink";
@@ -33,7 +31,6 @@ const lineFor = (need: ContactNeed) => LINE_KEYS.find((k) => CONTACT.lines[k] ==
  * published routing (src/lib/site.ts NEED_CHANNELS).
  */
 export function ContactRouter({ t, hrefs, showroom }: Props) {
-  const router = useRouter();
   const [need, setNeed] = useState<ContactNeed>("sales");
   const line = NEED_CHANNELS[need];
   const lineKey = lineFor(need);
@@ -122,17 +119,10 @@ export function ContactRouter({ t, hrefs, showroom }: Props) {
           )}
           {need === "export" && (
             <p>
-              {t.exportNext}{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  dispatchQuote({ type: "setContext", patch: { need: "export" } });
-                  router.push(hrefs.products);
-                }}
-                className="ui-link"
-              >
+              {t.exportNext} {/* The quote page reads ?need=export, as the location pages' links do. */}
+              <Link href={`${hrefs.quote}?need=export`} className="ui-link">
                 {t.exportCta}
-              </button>
+              </Link>
             </p>
           )}
         </div>

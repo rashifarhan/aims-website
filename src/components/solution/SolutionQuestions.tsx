@@ -1,5 +1,6 @@
 import { getDictionary } from "@/i18n/dictionaries";
 import { FaqSection } from "@/components/ui/FaqSection";
+import type { FamilySlug } from "@/content/taxonomy";
 import type { FaqCopy } from "./types";
 
 /**
@@ -10,12 +11,15 @@ export async function SolutionQuestions({
   idPrefix,
   copy,
   ground = "paper",
+  family,
 }: {
   idPrefix: string;
   copy: FaqCopy & { lead?: string };
   ground?: "paper" | "band";
+  /** A solution page names its family, so the help links open WhatsApp about it. */
+  family?: FamilySlug;
 }) {
-  const { common } = await getDictionary();
+  const { common, families } = await getDictionary();
   return (
     <FaqSection
       id={`${idPrefix}-faq-title`}
@@ -23,6 +27,7 @@ export async function SolutionQuestions({
       lead={copy.lead ?? common.faqIntro}
       items={copy.items}
       ground={ground}
+      topic={family && families[family].name}
     />
   );
 }

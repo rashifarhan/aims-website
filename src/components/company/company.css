@@ -149,11 +149,6 @@ main:not(.home-flood) .co-cover-band {
 .co-support > section {
   scroll-margin-block-start: calc(var(--home-header-block) + 1rem);
 }
-.co-support-note {
-  margin-block: 0.5rem 1.5rem;
-  font-size: var(--text-small);
-  color: var(--color-ink-600);
-}
 /*
  * Support's dealt moment (SupportRoute): the channels' lines draw in, the support node appears, the route
  * continues and the check strokes in, once, about 1.7 s. Resting styles are the finished route, so reduced

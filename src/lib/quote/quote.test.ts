@@ -4,7 +4,7 @@ import { needFromSearch } from "./context";
 import { messageLabels } from "./labels";
 import { buildQuoteMessage, makeReference } from "./message";
 import { EMPTY_CONTACT, normalisePhone, validateRequest, type Contact } from "./request";
-import { EMPTY_QUOTE, quoteReducer, type QuoteLine } from "./store";
+import { EMPTY_QUOTE, parseStored, quoteReducer, requestKind, unitCount, type QuoteLine } from "./store";
 
 const lines: QuoteLine[] = [
   { kind: "product", slug: "f18", qty: 12 },
@@ -80,7 +80,7 @@ describe("message (AT-02)", () => {
         "Hi AIMS, quote request (ref Q-2611-0042):",
         "• ZKTeco F18 (F18) × 12",
         "• Alpha AL M280 (AL M280) × 12",
-        "• Not listed: XYZ-999 × 2",
+        "• Not listed: XYZ-999",
         "Need: Delivery abroad · Kenya · Mombasa",
         "Timing: Within 2 weeks",
         "Buyer: Distributor abroad · Nairobi Secure Ltd",
@@ -88,6 +88,38 @@ describe("message (AT-02)", () => {
         "Reply by: WhatsApp",
       ].join("\n"),
     );
+  });
+
+  it("requests carry no quantity and show their note under the line", () => {
+    const msg = buildQuoteMessage({
+      reference: "Q-2611-0002",
+      lines: [
+        {
+          kind: "custom",
+          id: "software-guidance",
+          text: "Help me choose software.",
+          qty: 1,
+          note: "20 F18, two sites",
+        },
+        { kind: "custom", id: "c2", text: "6 doors, Dubai office", qty: 1, variant: "install" },
+        { kind: "custom", id: "c3", text: "Gate sensor", qty: 1, note: "First line\nSecond line" },
+      ],
+      products,
+      context: {},
+      labels,
+    });
+    expect(msg).toBe(
+      [
+        "Hi AIMS, quote request (ref Q-2611-0002):",
+        "• Help me choose software.",
+        "  Note: 20 F18, two sites",
+        "• Site: 6 doors, Dubai office",
+        "• Not listed: Gate sensor",
+        "  Note: First line",
+        "  Second line",
+      ].join("\n"),
+    );
+    expect(msg).not.toContain("×");
   });
 
   it("installation lists the site facts that were given, and nothing else", () => {
@@ -122,6 +154,40 @@ describe("store context and undo", () => {
   it("clearing the list also clears the context", () => {
     const s = quoteReducer({ ...EMPTY_QUOTE, context: { need: "supply" } }, { type: "clear" });
     expect(s.context).toBeUndefined();
+  });
+});
+
+describe("request lines", () => {
+  it("keep a note, drop it when emptied, and ignore a quantity", () => {
+    let s = quoteReducer(EMPTY_QUOTE, {
+      type: "addCustom",
+      id: "c1",
+      text: "Gate",
+      qty: 5,
+      preset: { need: "install" },
+    });
+    expect(s.lines[0]).toMatchObject({ qty: 1, variant: "install" });
+    s = quoteReducer(s, { type: "setNote", key: "c1", note: "At the car park" });
+    expect(s.lines[0]).toMatchObject({ note: "At the car park" });
+    s = quoteReducer(s, { type: "setQty", key: "c1", qty: 7 });
+    expect(s.lines[0]).toMatchObject({ qty: 1 });
+    s = quoteReducer(s, { type: "setNote", key: "c1", note: "  " });
+    expect(s.lines[0]).not.toHaveProperty("note", expect.any(String));
+  });
+
+  it("counts units from products only and names each request's kind", () => {
+    const all: QuoteLine[] = [
+      ...lines,
+      { kind: "custom", id: "software-guidance", text: "x", qty: 1 },
+      { kind: "custom", id: "c9", text: "y", qty: 1, variant: "install" },
+    ];
+    expect(unitCount(all)).toBe(24);
+    expect(all.map(requestKind)).toEqual([undefined, undefined, "describe", "software", "install"]);
+  });
+
+  it("loads a list saved without notes", () => {
+    const raw = JSON.stringify({ v: 1, updatedAt: 1, lines: [{ kind: "custom", id: "c1", text: "Old", qty: 2 }] });
+    expect(parseStored(raw, 2).lines).toHaveLength(1);
   });
 });
 

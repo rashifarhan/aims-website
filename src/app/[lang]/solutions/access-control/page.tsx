@@ -46,7 +46,7 @@ export default async function AccessControlSolution() {
       <SolutionProducts idPrefix="ac" page={PAGE} copy={c.products} />
       <SolutionProcess idPrefix="ac" copy={c.process} />
       <SolutionSoftware idPrefix="ac" copy={c.software} items={software} />
-      <SolutionQuestions idPrefix="ac" copy={c.faq} />
+      <SolutionQuestions idPrefix="ac" copy={c.faq} family={PAGE.family} />
       <ClosePanel
         id="ac-cta-title"
         heading={c.cta.heading}

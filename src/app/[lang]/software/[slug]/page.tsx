@@ -62,7 +62,7 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/softwa
       <SoftwareFeatures slug={slug} />
       <SoftwareTerminals slug={slug} />
       <SoftwareSetup slug={slug} />
-      <FaqSection id="sw-faq-title" title={c.setup.faqTitle} items={c.setup.faq} />
+      <FaqSection id="sw-faq-title" title={c.setup.faqTitle} items={c.setup.faq} topic={software.name} />
       {/* The hero's main action again, worded the same, and one link (Design Doc 2). */}
       <ClosePanel
         id="sw-close-title"

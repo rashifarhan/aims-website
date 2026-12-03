@@ -78,7 +78,7 @@ test.describe("product page (T5)", () => {
       await hero.getByRole("button", { name: "Add to quote" }).click({ timeout: 1000 });
       await expect(live).toContainText("ZKTeco F18 added to quote. Quantity: 1", { timeout: 1000 });
     }).toPass();
-    await expect(hero.getByText("On your list")).toBeVisible();
+    await expect(hero.getByText("In your quote list")).toBeVisible();
     // Focus moves to "+", not to "−", which at 1 would take the product straight back out.
     await expect(hero.getByRole("button", { name: "Increase quantity" })).toBeFocused();
     await page.keyboard.press("Enter");
@@ -117,7 +117,7 @@ test.describe("product page (T5)", () => {
     const lock = fitted.getByRole("listitem").filter({ hasText: "AL M280" });
     await expect(async () => {
       await lock.getByRole("button", { name: "Add to quote" }).click({ timeout: 1000 });
-      await expect(lock.getByText("On your list")).toBeVisible({ timeout: 1000 });
+      await expect(lock.getByText("In your quote list")).toBeVisible({ timeout: 1000 });
     }).toPass();
     await lock.getByRole("button", { name: "Increase quantity" }).click();
     await fitted.getByRole("button", { name: "Add all to quote" }).click();

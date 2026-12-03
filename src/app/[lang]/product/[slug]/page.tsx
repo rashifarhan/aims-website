@@ -72,7 +72,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   const grounds = productGrounds({ connects: hasConnects, fitted: fitted.length > 0 });
   const similar = similarModels(p, products()).map(toCard);
   // The compare page takes MAX_COMPARE products: this one and the closest of the similar models.
-  const compareItems = [p.slug, ...similar.slice(0, MAX_COMPARE - 1).map((c) => c.slug)].join(",");
+  const compareSlugs = [p.slug, ...similar.slice(0, MAX_COMPARE - 1).map((c) => c.slug)];
+  const compareItems = compareSlugs.join(",");
   const typeLabels = t.catalogue.types as Record<string, string>;
 
   return (
@@ -147,7 +148,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         heading={t.product.similar}
         compare={{
           href: href(`/products/compare?items=${compareItems}&from=${encodeURIComponent(href(`/products/${family}`))}`),
-          label: t.product.compareThese,
+          label: fmt(t.product.compareThese, { count: compareSlugs.length }),
         }}
         productHref={(slug) => href(`/product/${slug}`)}
         subtitle={(c) => (c.types[0] ? typeLabels[c.types[0]] : undefined) ?? familyName}

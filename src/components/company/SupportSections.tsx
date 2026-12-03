@@ -29,7 +29,6 @@ export async function SupportSections() {
         <h2 id="warranty-title" className="section-title" data-heading-reveal>
           {c.warrantyHeading}
         </h2>
-        <p className="co-support-note">{c.warrantyNote}</p>
         <EditorialBlocks blocks={warrantyPage().blocks} level={3} />
       </section>
       {/* The page's one dealt moment (CLAUDE.md §3): the route draws once this section is in view. */}
@@ -48,7 +47,6 @@ export async function SupportSections() {
         <h2 id="faq-title" className="section-title" data-heading-reveal>
           {c.faqHeading}
         </h2>
-        <p className="co-support-note">{c.faqNote}</p>
         <Faq
           lang="en"
           dir="ltr"

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { getDictionary } from "@/i18n/dictionaries";
 import { CONTACT, whatsappUrl } from "@/lib/site";
+import { whatsappPrefill } from "@/lib/whatsappPrefill";
 import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 import { ContactLink } from "@/components/contact/ContactLink";
 import { Faq } from "./Faq";
@@ -22,6 +23,7 @@ export async function FaqSection({
   items,
   ground = "paper",
   action,
+  topic,
   lang,
   dir,
 }: {
@@ -33,6 +35,8 @@ export async function FaqSection({
   ground?: "paper" | "band";
   /** One text link under the intro (a page's own next step, e.g. "Discuss your requirements"). */
   action?: ReactNode;
+  /** What the page is about (a solution, a software platform): the WhatsApp chat opens with it. */
+  topic?: string;
   lang?: string;
   dir?: "ltr" | "rtl";
 }) {
@@ -54,7 +58,11 @@ export async function FaqSection({
         <h3>{help.title}</h3>
         <p>{help.body}</p>
         <div className="ui-faq-help-actions">
-          <ContactLink kind="whatsapp" href={whatsappUrl(t.contactRail.message)} className="home-button">
+          <ContactLink
+            kind="whatsapp"
+            href={whatsappUrl(whatsappPrefill(t.contactRail, { topic }))}
+            className="home-button"
+          >
             <WhatsAppIcon width="18" height="18" aria-hidden="true" />
             {t.common.whatsapp}
             <span className="sr-only"> · {help.whatsappLabel}</span>

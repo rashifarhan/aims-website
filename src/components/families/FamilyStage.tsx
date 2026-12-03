@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { fmt } from "@/i18n/format";
 import type { FamilySlide } from "./familySlides";
 import { FloodFrame } from "./FloodFrame";
 
@@ -50,7 +51,7 @@ export function FamilyStage({
           </span>
         </Link>
         <Link href={slide.href} className="fam-range">
-          <span className="fam-range-label">{labels.range}</span>
+          <span className="fam-range-label">{fmt(labels.range, { count: slide.count })}</span>
           <small>{slide.rangeLine}</small>
         </Link>
       </div>

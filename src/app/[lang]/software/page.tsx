@@ -84,7 +84,7 @@ export default async function SoftwareCentre() {
           { href: href("/software"), label: t.softwarePage.software },
         ]}
         title={c.title}
-        lead={c.lead}
+        lead={fmt(c.lead, { count: items.length })}
         primary={<SoftwareEnquiryButton slug="guidance" label={c.primary} quoteHref={href("/quote")} />}
         // The site's one intro pair (owner review, 2 Dec 2026): the guided enquiry, then a person.
         secondary={{ href: href("/contact"), label: t.common.talkFirst }}

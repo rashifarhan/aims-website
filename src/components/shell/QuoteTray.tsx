@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowIcon, ListIcon } from "@/components/icons";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { countLabel } from "@/i18n/format";
+import { unitCount } from "@/lib/quote/store";
 import { useQuote } from "@/lib/quote/useQuote";
 import "./quote-tray.css";
 
@@ -57,7 +58,7 @@ export function QuoteTray({ href, labels }: Props) {
       narrow.removeEventListener("change", check);
     };
   }, []);
-  const units = lines.reduce((sum, line) => sum + line.qty, 0);
+  const units = unitCount(lines);
   const on = lines.length > 0 && eligible && !atFooter;
   // Keyboard focus is never hidden under the tray (WCAG 2.4.11): scrolling to a focused control leaves its height.
   useEffect(() => {
@@ -73,7 +74,9 @@ export function QuoteTray({ href, labels }: Props) {
         <span className="quote-tray-meta tabular-nums">
           <span>
             {countLabel(lines.length, labels.itemOne, labels.itemMany)}
-            <span className="quote-tray-units"> · {countLabel(units, labels.unitOne, labels.unitMany)}</span>
+            {units > 0 && (
+              <span className="quote-tray-units"> · {countLabel(units, labels.unitOne, labels.unitMany)}</span>
+            )}
           </span>
         </span>
       </p>

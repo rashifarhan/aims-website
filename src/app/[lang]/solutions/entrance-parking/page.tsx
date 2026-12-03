@@ -45,7 +45,7 @@ export default async function EntranceParkingSolution() {
       <SolutionProducts idPrefix="ep" page={PAGE} copy={c.products} />
       <SolutionProcess idPrefix="ep" copy={c.process} />
       <SolutionSoftware idPrefix="ep" copy={c.software} items={software} />
-      <SolutionQuestions idPrefix="ep" copy={c.faq} />
+      <SolutionQuestions idPrefix="ep" copy={c.faq} family={PAGE.family} />
       <ClosePanel
         id="ep-cta-title"
         heading={c.cta.heading}

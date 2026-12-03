@@ -133,3 +133,19 @@ export const KeyIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="m10.8 12.2 8.7-8.7M16 7l2.5 2.5M13.5 9.5 15.5 11.5" />
   </Icon>
 );
+
+/* Kind icons for the quote list's request items (owner, 3 Dec 2026): a request has no photograph, so its kind shows. */
+export const SoftwareIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <rect x="3" y="4.5" width="18" height="13" rx="1.5" />
+    <path d="M3 8.5h18M8 21h8M12 17.5V21" />
+    <path d="m9.5 11.5-1.8 1.6 1.8 1.6M14.5 11.5l1.8 1.6-1.8 1.6" />
+  </Icon>
+);
+export const NotePencilIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <path d="M11 4.5H5.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V13" />
+    <path d="M7.5 9h4M7.5 12.5h3" />
+    <path d="m17.2 3.8 3 3-7 7-3.6.6.6-3.6Z" />
+  </Icon>
+);

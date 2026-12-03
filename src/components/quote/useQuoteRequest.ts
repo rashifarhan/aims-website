@@ -8,7 +8,7 @@ import { messageLabels } from "@/lib/quote/labels";
 import { buildQuoteMessage, makeReference } from "@/lib/quote/message";
 import { EMPTY_CONTACT, validateRequest, type Contact, type FieldError } from "@/lib/quote/request";
 import { dispatchQuote, useQuote } from "@/lib/quote/useQuote";
-import { getQuote } from "@/lib/quote/store";
+import { getQuote, unitCount } from "@/lib/quote/store";
 import { destinationFromSearch, needFromSearch, presetPatch } from "@/lib/quote/context";
 import { CONTACT, NEED_CHANNELS, whatsappUrl } from "@/lib/site";
 import type { CatalogEntry } from "./QuoteItems";
@@ -90,12 +90,11 @@ export function useQuoteRequest(
     });
   const message = buildMessage("whatsapp");
 
-  const units = quote.lines.reduce((n, l) => n + l.qty, 0);
-  // Each count takes its own singular or plural, so one line of one unit reads "1 item · 1 unit".
-  const countText = fmt(t.itemsSummary, {
-    items: countLabel(quote.lines.length, t.itemOne, t.itemMany),
-    units: countLabel(units, t.unitOne, t.unitMany),
-  });
+  const units = unitCount(quote.lines);
+  // Each count takes its own singular or plural, so one line of one unit reads "1 item · 1 unit". Requests have no
+  // quantity, so a list of requests alone shows its items only.
+  const items = countLabel(quote.lines.length, t.itemOne, t.itemMany);
+  const countText = units ? fmt(t.itemsSummary, { items, units: countLabel(units, t.unitOne, t.unitMany) }) : items;
   const fail = (mode: "enquiry" | "whatsapp") => {
     setAttempt(mode);
     if (validateRequest(quote.lines, context, contact, mode).length) {

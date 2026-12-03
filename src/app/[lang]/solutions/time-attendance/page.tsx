@@ -41,7 +41,7 @@ export default async function TimeAttendanceSolution() {
       <SolutionProducts idPrefix="ta" page={PAGE} copy={c.products} />
       <SolutionProcess idPrefix="ta" copy={c.process} />
       <SolutionSoftware idPrefix="ta" copy={c.software} items={software} />
-      <SolutionQuestions idPrefix="ta" copy={c.faq} />
+      <SolutionQuestions idPrefix="ta" copy={c.faq} family={PAGE.family} />
       <ClosePanel
         id="ta-cta-title"
         heading={c.cta.heading}

@@ -135,7 +135,7 @@ for (const locale of ["en", "ar"]) {
   });
 }
 
-// Every "Explore the components" line must name something its catalogue listing and its solution page contain (CLAUDE.md §1).
+// Every "Includes" line must name something its catalogue listing and its solution page contain (CLAUDE.md §1).
 test("component lines match the catalogue and the solution pages", async ({ page, isMobile }) => {
   test.skip(isMobile, "content check, one viewport is enough");
   const expectations: [string, RegExp][] = [

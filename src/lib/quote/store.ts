@@ -10,6 +10,7 @@ export const QUOTE_KEY = "aims.quote.v1";
 export const QUOTE_EVENT = "aims:quote-change";
 export const QUOTE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 export const MAX_QTY = 9999;
+export const NOTE_MAX = 500;
 
 const ProductLine = z.object({
   kind: z.literal("product"),
@@ -20,7 +21,12 @@ const CustomLine = z.object({
   kind: z.literal("custom"),
   id: z.string(),
   text: z.string().max(200),
+  // A request has no quantity: qty stays stored as 1 so lists saved before this still load.
   qty: z.number().int(),
+  /** What the buyer wants AIMS to know about this request (owner, 3 Dec 2026). Lists saved before it load without. */
+  note: z.string().max(NOTE_MAX).optional(),
+  /** Which kind of request a described line is; lines saved before it count as "describe". */
+  variant: z.enum(["install", "export"]).optional(),
 });
 const QuoteSchema = z.object({
   v: z.literal(1),
@@ -35,7 +41,15 @@ export type QuoteState = z.infer<typeof QuoteSchema>;
 export type QuoteAction =
   | { type: "add"; slug: string; qty: number; preset?: Partial<QuoteContext> }
   | { type: "requestSoftware"; slug: string; text: string }
-  | { type: "addCustom"; id: string; text: string; qty: number; preset?: Partial<QuoteContext> }
+  | {
+      type: "addCustom";
+      id: string;
+      text: string;
+      qty: number;
+      preset?: Partial<QuoteContext>;
+      variant?: "install" | "export";
+    }
+  | { type: "setNote"; key: string; note: string }
   | { type: "setQty"; key: string; qty: number }
   | { type: "remove"; key: string }
   /** Undo a removal (Design Doc 9: removed line, undo 5 s). */
@@ -47,6 +61,14 @@ export const EMPTY_QUOTE: QuoteState = { v: 1, updatedAt: 0, lines: [] };
 
 // Named platform requests already use these IDs in saved v1 baskets.
 export const isSoftwareLine = (line: QuoteLine) => line.kind === "custom" && line.id.startsWith("software-");
+
+/** The kind a request line shows its icon and placeholder for: software, a described item or a site to install. */
+export type RequestKind = "software" | "describe" | "install" | "export";
+export const requestKind = (line: QuoteLine): RequestKind | undefined =>
+  line.kind !== "custom" ? undefined : isSoftwareLine(line) ? "software" : (line.variant ?? "describe");
+
+/** Units are products only: a request (software, a described item, a site) has no quantity. */
+export const unitCount = (lines: QuoteLine[]) => lines.reduce((n, l) => n + (l.kind === "product" ? l.qty : 0), 0);
 
 export const lineKey = (l: QuoteLine) => (l.kind === "product" ? l.slug : l.id);
 const clampQty = (n: number) => Math.min(MAX_QTY, Math.max(1, Math.round(Number.isFinite(n) ? n : 1)));
@@ -78,10 +100,25 @@ export function quoteReducer(state: QuoteState, action: QuoteAction, now = Date.
     case "addCustom": {
       const text = action.text.trim().slice(0, 200);
       if (!text) return state;
-      return next([...state.lines, { kind: "custom", id: action.id, text, qty: clampQty(action.qty) }]);
+      const variant =
+        action.variant ??
+        (action.preset?.need === "install" || action.preset?.need === "export" ? action.preset.need : undefined);
+      return next([...state.lines, { kind: "custom", id: action.id, text, qty: 1, ...(variant && { variant }) }]);
+    }
+    case "setNote": {
+      const note = action.note.slice(0, NOTE_MAX);
+      return next(
+        state.lines.map((l) =>
+          lineKey(l) === action.key && l.kind === "custom" ? { ...l, note: note.trim() ? note : undefined } : l,
+        ),
+      );
     }
     case "setQty":
-      return next(state.lines.map((l) => (lineKey(l) === action.key ? { ...l, qty: clampQty(action.qty) } : l)));
+      return next(
+        state.lines.map((l) =>
+          lineKey(l) === action.key && l.kind === "product" ? { ...l, qty: clampQty(action.qty) } : l,
+        ),
+      );
     case "remove":
       return next(state.lines.filter((l) => lineKey(l) !== action.key));
     case "restore": {
